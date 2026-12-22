@@ -1,0 +1,149 @@
+{
+ "bye_teams": [],
+ "games": [
+  {
+   "away": "ATL",
+   "game_id": "g60",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "ARI",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "BUF",
+   "game_id": "g61",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "BAL",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "CHI",
+   "game_id": "g62",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "CAR",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "CLE",
+   "game_id": "g63",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "CIN",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "DEN",
+   "game_id": "g64",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "DAL",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "GB",
+   "game_id": "g65",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "DET",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "IND",
+   "game_id": "g66",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "HOU",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "KC",
+   "game_id": "g67",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "JAX",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "LAR",
+   "game_id": "g68",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "LAC",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "MIA",
+   "game_id": "g69",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "LV",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "NE",
+   "game_id": "g610",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "MIN",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "NYG",
+   "game_id": "g611",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "NO",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "PHI",
+   "game_id": "g612",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "NYJ",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "SEA",
+   "game_id": "g613",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "PIT",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "TB",
+   "game_id": "g614",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "SF",
+   "status": "scheduled",
+   "week": 6
+  },
+  {
+   "away": "WAS",
+   "game_id": "g615",
+   "gameday": "2026-10-18",
+   "gametime": "18:00:00",
+   "home": "TEN",
+   "status": "scheduled",
+   "week": 6
+  }
+ ]
+}

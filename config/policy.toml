@@ -1,0 +1,24 @@
+[league]
+league_id = "1000000000000000001"
+user_roster_id = 1
+
+[defaults]
+sims = 10000
+seed = 20261216
+trade_scan_sims = 5000
+trade_scan_prefilter = 25
+bootstrap_samples = 500
+
+[freshness]
+state_hours = 24
+projection_hours = 24
+injury_hours = 6
+schedule_hours = 24
+news_hours = 24
+weather_hours = 6.0
+min_projection_sources = 2
+
+[model]
+lambda_n0 = 20.0
+min_games_for_volatility = 5
+correlation_shrink_k = 200.0

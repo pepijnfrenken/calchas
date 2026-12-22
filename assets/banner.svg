@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="260" viewBox="0 0 1280 260" role="img" aria-label="calchas — a typed weekly decision system for one fantasy football league">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1020"/><stop offset="100%" stop-color="#101b33"/></linearGradient></defs>
+  <rect width="1280" height="260" fill="url(#bg)"/>
+  <rect x="0" y="0" width="8" height="260" fill="#58a6ff"/>
+  <text x="56" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" letter-spacing="4" fill="#7d8aa3">HELDOUT RESEARCH</text>
+  <text x="56" y="140" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="64" font-weight="700" fill="#f0f6fc">calchas</text>
+  <text x="56" y="188" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#9fb0c8">A typed weekly decision system for one fantasy football league.</text>
+  <text x="1224" y="236" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#5a6b85">github.com/pepijnfrenken/calchas</text>
+</svg>

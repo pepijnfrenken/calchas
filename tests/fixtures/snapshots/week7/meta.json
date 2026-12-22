@@ -1,0 +1,43 @@
+{
+ "created_at": "2026-10-25T12:00:00Z",
+ "season": 2026,
+ "sources": {
+  "injuries": {
+   "fetched_at": "2026-10-25T15:00:00Z",
+   "source_week": null
+  },
+  "projections_fantasypros": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": 7
+  },
+  "projections_sleeper": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": 7
+  },
+  "schedule": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": 7
+  },
+  "sleeper_league": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": null
+  },
+  "sleeper_matchups": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": 7
+  },
+  "sleeper_players": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": null
+  },
+  "sleeper_rosters": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": null
+  },
+  "sleeper_state": {
+   "fetched_at": "2026-10-25T12:00:00Z",
+   "source_week": null
+  }
+ },
+ "week": 7
+}

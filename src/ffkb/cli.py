@@ -1,0 +1,375 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from ffkb.config import ConfigError, Policy, load_policy
+from ffkb.decide.lineup import decide_lineup
+from ffkb.decide.trade import evaluate_trade, scan_trades
+from ffkb.decide.waiver import decide_waivers
+from ffkb.decide.weekly import run_weekly
+from ffkb.domain.models import Recommendation
+from ffkb.eval.backtest import run_backtest
+from ffkb.ingest.freshness import validate_snapshot
+from ffkb.ingest.http import HttpxClient
+from ffkb.ingest.snapshot import SnapshotStore, parse_datetime
+from ffkb.ledger import build_scorecard, settle, sync_ledger
+from ffkb.model.calibrate import CalibrationRow, calibrate
+from ffkb.model.distribution import DistributionModel
+from ffkb.report.artifacts import (
+    artifact_directory,
+    make_manifest,
+    write_blocked,
+    write_decisions,
+    write_manifest,
+    write_report,
+)
+from ffkb.report.markdown import render_weekly_report
+
+
+def _add_decision_args(parser: Any) -> None:
+    parser.add_argument("--snapshot-id", required=True)
+    parser.add_argument("--as-of", default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--sims", type=int, default=None)
+    parser.add_argument("--out", default="runs")
+    parser.add_argument("--model", default=None)
+
+
+def build_parser() -> Any:
+    parser = argparse.ArgumentParser(prog="ffkb")
+    parser.add_argument("--root", default=".", help="repository root")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    ingest = subparsers.add_parser("ingest")
+    ingest.add_argument("--season", type=int, required=True)
+    ingest.add_argument("--week", type=int, required=True)
+    ingest.add_argument("--as-of", default=None)
+
+    snapshot = subparsers.add_parser("snapshot")
+    snapshot_sub = snapshot.add_subparsers(dest="snapshot_command", required=True)
+    snapshot_import = snapshot_sub.add_parser("import")
+    snapshot_import.add_argument("--from", dest="from_dir", required=True)
+    snapshot_import.add_argument("--id", dest="snapshot_id", required=True)
+    snapshot_validate = snapshot_sub.add_parser("validate")
+    snapshot_validate.add_argument("--id", dest="snapshot_id", required=True)
+    snapshot_validate.add_argument("--as-of", default=None)
+
+    calibrate_cmd = subparsers.add_parser("calibrate")
+    calibrate_cmd.add_argument("--seasons", type=int, nargs="+", required=True)
+    calibrate_cmd.add_argument("--through-week", type=int, required=True)
+    calibrate_cmd.add_argument("--out", required=True)
+    calibrate_cmd.add_argument("--dataset", default="tests/fixtures/backtest")
+
+    backtest_cmd = subparsers.add_parser("backtest")
+    backtest_cmd.add_argument("--dataset", default="tests/fixtures/backtest")
+    backtest_cmd.add_argument("--out", default=None)
+
+    weekly = subparsers.add_parser("weekly")
+    _add_decision_args(weekly)
+    weekly.add_argument("--trade-sims", type=int, default=None)
+
+    lineup = subparsers.add_parser("lineup")
+    _add_decision_args(lineup)
+
+    waiver = subparsers.add_parser("waiver")
+    _add_decision_args(waiver)
+
+    trade = subparsers.add_parser("trade")
+    trade_sub = trade.add_subparsers(dest="trade_command", required=True)
+    trade_scan = trade_sub.add_parser("scan")
+    _add_decision_args(trade_scan)
+    trade_evaluate = trade_sub.add_parser("evaluate")
+    _add_decision_args(trade_evaluate)
+    trade_evaluate.add_argument("--give", action="append", required=True)
+    trade_evaluate.add_argument("--get", action="append", required=True)
+
+    ledger_cmd = subparsers.add_parser("ledger")
+    ledger_sub = ledger_cmd.add_subparsers(dest="ledger_command", required=True)
+    ledger_sync = ledger_sub.add_parser("sync")
+    ledger_sync.add_argument("--run-id", required=True)
+    ledger_sync.add_argument("--out", default="runs")
+    ledger_sync.add_argument("--ledger", default=None)
+
+    settle_cmd = subparsers.add_parser("settle")
+    settle_cmd.add_argument("--season", type=int, required=True)
+    settle_cmd.add_argument("--week", type=int, required=True)
+    settle_cmd.add_argument("--snapshot-id", required=True)
+    settle_cmd.add_argument("--ledger", default=None)
+
+    scorecard_cmd = subparsers.add_parser("scorecard")
+    scorecard_cmd.add_argument("--season", type=int, required=True)
+    scorecard_cmd.add_argument("--ledger", default="ledger/")
+    scorecard_cmd.add_argument("--out", default=None)
+    return parser
+
+
+def _clean_artifacts(directory: Path) -> None:
+    if not directory.exists():
+        return
+    for name in ("manifest.json", "decisions.json", "report.md", "BLOCKED.md"):
+        path = directory / name
+        if path.exists():
+            path.unlink()
+
+
+def _resolve_model(root: Path, model_arg: str | None) -> Path:
+    if model_arg is None:
+        return root / "models" / "distribution_v1.json"
+    path = Path(model_arg)
+    return path if path.is_absolute() else root / path
+
+
+def _resolve_out(root: Path, out_arg: str) -> Path:
+    path = Path(out_arg)
+    return path if path.is_absolute() else root / path
+
+
+def _parse_ids(values: list[str]) -> list[str]:
+    ids: list[str] = []
+    for value in values:
+        for part in value.split(","):
+            cleaned = part.strip()
+            if cleaned:
+                ids.append(cleaned)
+    return ids
+
+
+def _run_single_decision(
+    *,
+    root: Path,
+    policy: Policy,
+    command: str,
+    snapshot_id: str,
+    as_of: datetime,
+    seed: int,
+    sims: int,
+    out_arg: str,
+    model_arg: str | None,
+    runner: Any,
+) -> int:
+    store = SnapshotStore(root, policy)
+    snapshot = store.load(snapshot_id)
+    run_id = f"{command}-{snapshot_id}-s{seed}"
+    artifact_dir = artifact_directory(
+        _resolve_out(root, out_arg), snapshot.season, snapshot.week, snapshot_id, run_id
+    )
+    blocked = validate_snapshot(snapshot, as_of, policy)
+    if blocked:
+        _clean_artifacts(artifact_dir)
+        write_blocked(artifact_dir, blocked)
+        print(artifact_dir)
+        print(f"run_id={run_id}")
+        return 2
+    resolved_model = _resolve_model(root, model_arg)
+    if not resolved_model.exists():
+        raise ConfigError(f"model artifact not found: {resolved_model}")
+    model = DistributionModel.from_file(resolved_model)
+    result = runner(snapshot, model, as_of, sims, seed, run_id)
+    decisions: list[Recommendation] = (
+        [result] if isinstance(result, Recommendation) else list(result)
+    )
+    manifest = make_manifest(
+        command=command,
+        run_id=run_id,
+        root=root,
+        snapshot_id=snapshot_id,
+        season=snapshot.season,
+        week=snapshot.week,
+        policy=policy,
+        model_artifact_hash=model.artifact.content_hash,
+        model_path=str(resolved_model),
+        seed=seed,
+        sims=sims,
+        trade_sims=None,
+        as_of=as_of,
+        decision_count=len(decisions),
+    )
+    report = render_weekly_report(
+        snapshot=snapshot,
+        as_of=as_of,
+        decisions=decisions,
+        manifest=manifest,
+        blocked_reasons=[],
+    )
+    _clean_artifacts(artifact_dir)
+    write_manifest(artifact_dir, manifest)
+    write_decisions(artifact_dir, decisions)
+    write_report(artifact_dir, report)
+    print(artifact_dir)
+    print(f"run_id={run_id}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    root = Path(args.root).resolve()
+    try:
+        policy = load_policy(root / "config" / "policy.toml")
+        store = SnapshotStore(root, policy)
+    except ConfigError as exc:
+        print(f"invalid configuration: {exc}", file=sys.stderr)
+        return 3
+    try:
+        if args.command == "ingest":
+            http = HttpxClient()
+            manifest = store.ingest(args.season, args.week, None, http)
+            print(manifest.snapshot_id)
+            if not manifest.complete:
+                for reason in manifest.blocked_reasons:
+                    print(reason, file=sys.stderr)
+                return 1
+            return 0
+        if args.command == "snapshot" and args.snapshot_command == "import":
+            manifest = store.import_dir(Path(args.from_dir), args.snapshot_id)
+            print(manifest.snapshot_id)
+            return 0
+        if args.command == "ledger":
+            rows = sync_ledger(root, args.run_id, args.out, args.ledger)
+            print(len(rows))
+            return 0
+        if args.command == "settle":
+            events = settle(
+                root,
+                args.season,
+                args.week,
+                args.snapshot_id,
+                ledger_arg=args.ledger,
+                policy=policy,
+            )
+            print(len(events))
+            return 0
+        if args.command == "scorecard":
+            out_path = args.out or f"reports/scorecard-{args.season}.md"
+            text, _has_settled = build_scorecard(root, args.season, args.ledger, out_path)
+            print(text, end="")
+            return 0
+        if args.command == "snapshot" and args.snapshot_command == "validate":
+            as_of = parse_datetime(args.as_of) if args.as_of else datetime.now(UTC)
+            blocked = store.validate(args.snapshot_id, as_of)
+            if blocked:
+                for reason in blocked:
+                    print(f"{reason.code}: {reason.message}", file=sys.stderr)
+                return 2
+            print("VALID")
+            return 0
+        if args.command == "calibrate":
+            dataset_dir = Path(args.dataset)
+            if not dataset_dir.is_absolute():
+                dataset_dir = root / dataset_dir
+            payload = json.loads((dataset_dir / "dataset.json").read_text())
+            history = [CalibrationRow.model_validate(row) for row in payload.get("history", [])]
+            artifact = calibrate(
+                history,
+                train_seasons=list(args.seasons),
+                through_week=int(args.through_week),
+                out_path=Path(args.out),
+                scoring_settings=payload.get("scoring_settings"),
+            )
+            print(artifact.content_hash)
+            return 0
+        if args.command == "backtest":
+            dataset_dir = Path(args.dataset)
+            if not dataset_dir.is_absolute():
+                dataset_dir = root / dataset_dir
+            out_path = Path(args.out) if args.out else None
+            result = run_backtest(dataset_dir, out_path, policy)
+            for gate in result.gates:
+                print(f"{'PASS' if gate.passed else 'FAIL'} {gate.name}: {gate.detail}")
+            if result.report_path:
+                print(result.report_path)
+            return 0 if result.passed else 1
+        if args.command in ("weekly", "lineup", "waiver", "trade"):
+            seed = args.seed if args.seed is not None else policy.defaults.seed
+            sims = args.sims if args.sims is not None else policy.defaults.sims
+            as_of = parse_datetime(args.as_of) if args.as_of else datetime.now(UTC)
+            if args.command == "weekly":
+                trade_sims = getattr(args, "trade_sims", None)
+                result = run_weekly(
+                    args.snapshot_id,
+                    as_of,
+                    seed,
+                    sims,
+                    args.out,
+                    root=root,
+                    policy=policy,
+                    model_path=_resolve_model(root, args.model),
+                    trade_sims=trade_sims,
+                )
+                print(result.artifact_dir)
+                print(f"run_id={result.run_id}")
+                if result.exit_code != 0:
+                    for reason in result.blocked_reasons:
+                        print(f"{reason.code}: {reason.message}", file=sys.stderr)
+                return result.exit_code
+            if args.command == "lineup":
+                return _run_single_decision(
+                    root=root,
+                    policy=policy,
+                    command="lineup",
+                    snapshot_id=args.snapshot_id,
+                    as_of=as_of,
+                    seed=seed,
+                    sims=sims,
+                    out_arg=args.out,
+                    model_arg=args.model,
+                    runner=lambda s, m, a, n, sd, rid: decide_lineup(s, m, a, n, sd, run_id=rid),
+                )
+            if args.command == "waiver":
+                return _run_single_decision(
+                    root=root,
+                    policy=policy,
+                    command="waiver",
+                    snapshot_id=args.snapshot_id,
+                    as_of=as_of,
+                    seed=seed,
+                    sims=sims,
+                    out_arg=args.out,
+                    model_arg=args.model,
+                    runner=lambda s, m, a, n, sd, rid: decide_waivers(s, m, a, n, sd, run_id=rid),
+                )
+            if args.trade_command == "scan":
+                return _run_single_decision(
+                    root=root,
+                    policy=policy,
+                    command="trade-scan",
+                    snapshot_id=args.snapshot_id,
+                    as_of=as_of,
+                    seed=seed,
+                    sims=sims,
+                    out_arg=args.out,
+                    model_arg=args.model,
+                    runner=lambda s, m, a, n, sd, rid: scan_trades(s, m, a, n, sd, run_id=rid),
+                )
+            give_ids = _parse_ids(args.give)
+            get_ids = _parse_ids(args.get)
+            return _run_single_decision(
+                root=root,
+                policy=policy,
+                command="trade-evaluate",
+                snapshot_id=args.snapshot_id,
+                as_of=as_of,
+                seed=seed,
+                sims=sims,
+                out_arg=args.out,
+                model_arg=args.model,
+                runner=lambda s, m, a, n, sd, rid: evaluate_trade(
+                    s, m, give_ids, get_ids, n, sd, run_id=rid
+                ),
+            )
+    except FileNotFoundError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    except ConfigError as exc:
+        print(f"invalid configuration: {exc}", file=sys.stderr)
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

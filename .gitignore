@@ -1,0 +1,12 @@
+/archive/
+/data/
+/runs/
+/reports/
+/scratch/
+/.worktrees/
+.venv/
+__pycache__/
+.env*
+!.env.example
+.pytest_cache/
+.ruff_cache/

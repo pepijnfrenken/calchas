@@ -1,0 +1,1010 @@
+[
+ {
+  "name": "Player 000",
+  "points": 17.7852,
+  "position": "QB",
+  "provider_id": "p000",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ARI",
+  "week": 8
+ },
+ {
+  "name": "Player 001",
+  "points": 12.4187,
+  "position": "RB",
+  "provider_id": "p001",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ARI",
+  "week": 8
+ },
+ {
+  "name": "Player 002",
+  "points": 11.2001,
+  "position": "RB",
+  "provider_id": "p002",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ARI",
+  "week": 8
+ },
+ {
+  "name": "Player 003",
+  "points": 7.4354,
+  "position": "RB",
+  "provider_id": "p003",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ATL",
+  "week": 8
+ },
+ {
+  "name": "Player 004",
+  "points": 9.501,
+  "position": "RB",
+  "provider_id": "p004",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ATL",
+  "week": 8
+ },
+ {
+  "name": "Player 005",
+  "points": 0.3628,
+  "position": "RB",
+  "provider_id": "p005",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ATL",
+  "week": 8
+ },
+ {
+  "name": "Player 006",
+  "points": 12.4399,
+  "position": "WR",
+  "provider_id": "p006",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BAL",
+  "week": 8
+ },
+ {
+  "name": "Player 007",
+  "points": 10.8722,
+  "position": "WR",
+  "provider_id": "p007",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BAL",
+  "week": 8
+ },
+ {
+  "name": "Player 008",
+  "points": 6.9826,
+  "position": "WR",
+  "provider_id": "p008",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BAL",
+  "week": 8
+ },
+ {
+  "name": "Player 009",
+  "points": 0.3949,
+  "position": "WR",
+  "provider_id": "p009",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BUF",
+  "week": 8
+ },
+ {
+  "name": "Player 010",
+  "points": 12.5119,
+  "position": "TE",
+  "provider_id": "p010",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BUF",
+  "week": 8
+ },
+ {
+  "name": "Player 011",
+  "points": -0.0971,
+  "position": "TE",
+  "provider_id": "p011",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BUF",
+  "week": 8
+ },
+ {
+  "name": "Player 012",
+  "points": 6.9379,
+  "position": "K",
+  "provider_id": "p012",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CAR",
+  "week": 8
+ },
+ {
+  "name": "Player 013",
+  "points": 6.2887,
+  "position": "DEF",
+  "provider_id": "p013",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CAR",
+  "week": 8
+ },
+ {
+  "name": "Player 014",
+  "points": 17.5593,
+  "position": "QB",
+  "provider_id": "p014",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CAR",
+  "week": 8
+ },
+ {
+  "name": "Player 015",
+  "points": 12.0159,
+  "position": "RB",
+  "provider_id": "p015",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CHI",
+  "week": 8
+ },
+ {
+  "name": "Player 016",
+  "points": 10.4306,
+  "position": "RB",
+  "provider_id": "p016",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CHI",
+  "week": 8
+ },
+ {
+  "name": "Player 017",
+  "points": 8.3498,
+  "position": "RB",
+  "provider_id": "p017",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CHI",
+  "week": 8
+ },
+ {
+  "name": "Player 018",
+  "points": 7.4152,
+  "position": "RB",
+  "provider_id": "p018",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CIN",
+  "week": 8
+ },
+ {
+  "name": "Player 019",
+  "points": 0.711,
+  "position": "RB",
+  "provider_id": "p019",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CIN",
+  "week": 8
+ },
+ {
+  "name": "Player 020",
+  "points": 14.6685,
+  "position": "WR",
+  "provider_id": "p020",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CIN",
+  "week": 8
+ },
+ {
+  "name": "Player 021",
+  "points": 9.0276,
+  "position": "WR",
+  "provider_id": "p021",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CLE",
+  "week": 8
+ },
+ {
+  "name": "Player 022",
+  "points": 7.2495,
+  "position": "WR",
+  "provider_id": "p022",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CLE",
+  "week": 8
+ },
+ {
+  "name": "Player 023",
+  "points": -1.337,
+  "position": "WR",
+  "provider_id": "p023",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CLE",
+  "week": 8
+ },
+ {
+  "name": "Player 024",
+  "points": 12.3974,
+  "position": "TE",
+  "provider_id": "p024",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DAL",
+  "week": 8
+ },
+ {
+  "name": "Player 025",
+  "points": 1.9609,
+  "position": "TE",
+  "provider_id": "p025",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DAL",
+  "week": 8
+ },
+ {
+  "name": "Player 026",
+  "points": 8.5381,
+  "position": "K",
+  "provider_id": "p026",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DAL",
+  "week": 8
+ },
+ {
+  "name": "Player 027",
+  "points": 5.3596,
+  "position": "DEF",
+  "provider_id": "p027",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DEN",
+  "week": 8
+ },
+ {
+  "name": "Player 028",
+  "points": 18.4089,
+  "position": "QB",
+  "provider_id": "p028",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DEN",
+  "week": 8
+ },
+ {
+  "name": "Player 029",
+  "points": 13.3615,
+  "position": "RB",
+  "provider_id": "p029",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DEN",
+  "week": 8
+ },
+ {
+  "name": "Player 030",
+  "points": 10.9694,
+  "position": "RB",
+  "provider_id": "p030",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DET",
+  "week": 8
+ },
+ {
+  "name": "Player 031",
+  "points": 9.1511,
+  "position": "RB",
+  "provider_id": "p031",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DET",
+  "week": 8
+ },
+ {
+  "name": "Player 032",
+  "points": 7.697,
+  "position": "RB",
+  "provider_id": "p032",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "DET",
+  "week": 8
+ },
+ {
+  "name": "Player 033",
+  "points": -0.2604,
+  "position": "RB",
+  "provider_id": "p033",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "GB",
+  "week": 8
+ },
+ {
+  "name": "Player 034",
+  "points": 11.2919,
+  "position": "WR",
+  "provider_id": "p034",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "GB",
+  "week": 8
+ },
+ {
+  "name": "Player 035",
+  "points": 8.9197,
+  "position": "WR",
+  "provider_id": "p035",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "GB",
+  "week": 8
+ },
+ {
+  "name": "Player 036",
+  "points": 7.082,
+  "position": "WR",
+  "provider_id": "p036",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "HOU",
+  "week": 8
+ },
+ {
+  "name": "Player 037",
+  "points": 0.2664,
+  "position": "WR",
+  "provider_id": "p037",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "HOU",
+  "week": 8
+ },
+ {
+  "name": "Player 038",
+  "points": 14.612,
+  "position": "TE",
+  "provider_id": "p038",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "HOU",
+  "week": 8
+ },
+ {
+  "name": "Player 039",
+  "points": -0.2093,
+  "position": "TE",
+  "provider_id": "p039",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "IND",
+  "week": 8
+ },
+ {
+  "name": "Player 040",
+  "points": 7.1475,
+  "position": "K",
+  "provider_id": "p040",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "IND",
+  "week": 8
+ },
+ {
+  "name": "Player 041",
+  "points": 4.4556,
+  "position": "DEF",
+  "provider_id": "p041",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "IND",
+  "week": 8
+ },
+ {
+  "name": "Player 042",
+  "points": 17.8937,
+  "position": "QB",
+  "provider_id": "p042",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "JAX",
+  "week": 8
+ },
+ {
+  "name": "Player 043",
+  "points": 13.1265,
+  "position": "RB",
+  "provider_id": "p043",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "JAX",
+  "week": 8
+ },
+ {
+  "name": "Player 044",
+  "points": 12.0506,
+  "position": "RB",
+  "provider_id": "p044",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "JAX",
+  "week": 8
+ },
+ {
+  "name": "Player 045",
+  "points": 10.41,
+  "position": "RB",
+  "provider_id": "p045",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "KC",
+  "week": 8
+ },
+ {
+  "name": "Player 046",
+  "points": 9.4994,
+  "position": "RB",
+  "provider_id": "p046",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "KC",
+  "week": 8
+ },
+ {
+  "name": "Player 047",
+  "points": 1.6077,
+  "position": "RB",
+  "provider_id": "p047",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "KC",
+  "week": 8
+ },
+ {
+  "name": "Player 048",
+  "points": 10.3089,
+  "position": "WR",
+  "provider_id": "p048",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LAC",
+  "week": 8
+ },
+ {
+  "name": "Player 049",
+  "points": 8.9985,
+  "position": "WR",
+  "provider_id": "p049",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LAC",
+  "week": 8
+ },
+ {
+  "name": "Player 050",
+  "points": 8.5521,
+  "position": "WR",
+  "provider_id": "p050",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LAC",
+  "week": 8
+ },
+ {
+  "name": "Player 051",
+  "points": 0.1336,
+  "position": "WR",
+  "provider_id": "p051",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LAR",
+  "week": 8
+ },
+ {
+  "name": "Player 052",
+  "points": 15.1476,
+  "position": "TE",
+  "provider_id": "p052",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LAR",
+  "week": 8
+ },
+ {
+  "name": "Player 053",
+  "points": 0.4926,
+  "position": "TE",
+  "provider_id": "p053",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LAR",
+  "week": 8
+ },
+ {
+  "name": "Player 054",
+  "points": 7.789,
+  "position": "K",
+  "provider_id": "p054",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LV",
+  "week": 8
+ },
+ {
+  "name": "Player 055",
+  "points": 4.6983,
+  "position": "DEF",
+  "provider_id": "p055",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LV",
+  "week": 8
+ },
+ {
+  "name": "Player 056",
+  "points": 17.6888,
+  "position": "QB",
+  "provider_id": "p056",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "LV",
+  "week": 8
+ },
+ {
+  "name": "Player 057",
+  "points": 12.6937,
+  "position": "RB",
+  "provider_id": "p057",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "MIA",
+  "week": 8
+ },
+ {
+  "name": "Player 058",
+  "points": 12.0595,
+  "position": "RB",
+  "provider_id": "p058",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "MIA",
+  "week": 8
+ },
+ {
+  "name": "Player 059",
+  "points": 7.6284,
+  "position": "RB",
+  "provider_id": "p059",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "MIA",
+  "week": 8
+ },
+ {
+  "name": "Player 060",
+  "points": 9.4548,
+  "position": "RB",
+  "provider_id": "p060",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "MIN",
+  "week": 8
+ },
+ {
+  "name": "Player 061",
+  "points": 0.1956,
+  "position": "RB",
+  "provider_id": "p061",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "MIN",
+  "week": 8
+ },
+ {
+  "name": "Player 062",
+  "points": 11.521,
+  "position": "WR",
+  "provider_id": "p062",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "MIN",
+  "week": 8
+ },
+ {
+  "name": "Player 063",
+  "points": 8.5734,
+  "position": "WR",
+  "provider_id": "p063",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NE",
+  "week": 8
+ },
+ {
+  "name": "Player 064",
+  "points": 7.3817,
+  "position": "WR",
+  "provider_id": "p064",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NE",
+  "week": 8
+ },
+ {
+  "name": "Player 065",
+  "points": 1.06,
+  "position": "WR",
+  "provider_id": "p065",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NE",
+  "week": 8
+ },
+ {
+  "name": "Player 066",
+  "points": 12.9977,
+  "position": "TE",
+  "provider_id": "p066",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NO",
+  "week": 8
+ },
+ {
+  "name": "Player 067",
+  "points": 0.6815,
+  "position": "TE",
+  "provider_id": "p067",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NO",
+  "week": 8
+ },
+ {
+  "name": "Player 068",
+  "points": 6.1774,
+  "position": "K",
+  "provider_id": "p068",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NO",
+  "week": 8
+ },
+ {
+  "name": "Player 069",
+  "points": 4.3482,
+  "position": "DEF",
+  "provider_id": "p069",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NYG",
+  "week": 8
+ },
+ {
+  "name": "Player 070",
+  "points": 16.757,
+  "position": "QB",
+  "provider_id": "p070",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NYG",
+  "week": 8
+ },
+ {
+  "name": "Player 071",
+  "points": 13.2069,
+  "position": "RB",
+  "provider_id": "p071",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NYG",
+  "week": 8
+ },
+ {
+  "name": "Player 072",
+  "points": 12.5727,
+  "position": "RB",
+  "provider_id": "p072",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NYJ",
+  "week": 8
+ },
+ {
+  "name": "Player 073",
+  "points": 10.0641,
+  "position": "RB",
+  "provider_id": "p073",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NYJ",
+  "week": 8
+ },
+ {
+  "name": "Player 074",
+  "points": 8.6905,
+  "position": "RB",
+  "provider_id": "p074",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "NYJ",
+  "week": 8
+ },
+ {
+  "name": "Player 075",
+  "points": -0.6059,
+  "position": "RB",
+  "provider_id": "p075",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "PHI",
+  "week": 8
+ },
+ {
+  "name": "Player 076",
+  "points": 12.2409,
+  "position": "WR",
+  "provider_id": "p076",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "PHI",
+  "week": 8
+ },
+ {
+  "name": "Player 077",
+  "points": 9.3762,
+  "position": "WR",
+  "provider_id": "p077",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "PHI",
+  "week": 8
+ },
+ {
+  "name": "Player 078",
+  "points": 9.86,
+  "position": "WR",
+  "provider_id": "p078",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "PIT",
+  "week": 8
+ },
+ {
+  "name": "Player 079",
+  "points": -0.231,
+  "position": "WR",
+  "provider_id": "p079",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "PIT",
+  "week": 8
+ },
+ {
+  "name": "Player 080",
+  "points": 11.9933,
+  "position": "TE",
+  "provider_id": "p080",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "PIT",
+  "week": 8
+ },
+ {
+  "name": "Player 081",
+  "points": 3.0792,
+  "position": "TE",
+  "provider_id": "p081",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "SEA",
+  "week": 8
+ },
+ {
+  "name": "Player 082",
+  "points": 6.7456,
+  "position": "K",
+  "provider_id": "p082",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "SEA",
+  "week": 8
+ },
+ {
+  "name": "Player 083",
+  "points": 6.3763,
+  "position": "DEF",
+  "provider_id": "p083",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "SEA",
+  "week": 8
+ },
+ {
+  "name": "Player 084",
+  "points": 19.1191,
+  "position": "QB",
+  "provider_id": "p084",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "SF",
+  "week": 8
+ },
+ {
+  "name": "Player 085",
+  "points": 10.9263,
+  "position": "RB",
+  "provider_id": "p085",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "SF",
+  "week": 8
+ },
+ {
+  "name": "Player 086",
+  "points": 10.0787,
+  "position": "RB",
+  "provider_id": "p086",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "SF",
+  "week": 8
+ },
+ {
+  "name": "Player 087",
+  "points": 8.9048,
+  "position": "RB",
+  "provider_id": "p087",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "TB",
+  "week": 8
+ },
+ {
+  "name": "Player 088",
+  "points": 8.2768,
+  "position": "RB",
+  "provider_id": "p088",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "TB",
+  "week": 8
+ },
+ {
+  "name": "Player 089",
+  "points": -0.881,
+  "position": "RB",
+  "provider_id": "p089",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "TB",
+  "week": 8
+ },
+ {
+  "name": "Player 090",
+  "points": 11.6568,
+  "position": "WR",
+  "provider_id": "p090",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "TEN",
+  "week": 8
+ },
+ {
+  "name": "Player 091",
+  "points": 9.1833,
+  "position": "WR",
+  "provider_id": "p091",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "TEN",
+  "week": 8
+ },
+ {
+  "name": "Player 092",
+  "points": 10.7425,
+  "position": "WR",
+  "provider_id": "p092",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "TEN",
+  "week": 8
+ },
+ {
+  "name": "Player 093",
+  "points": 0.1541,
+  "position": "WR",
+  "provider_id": "p093",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "WAS",
+  "week": 8
+ },
+ {
+  "name": "Player 094",
+  "points": 13.5006,
+  "position": "TE",
+  "provider_id": "p094",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "WAS",
+  "week": 8
+ },
+ {
+  "name": "Player 095",
+  "points": 1.7017,
+  "position": "TE",
+  "provider_id": "p095",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "WAS",
+  "week": 8
+ },
+ {
+  "name": "Player 096",
+  "points": 5.4574,
+  "position": "K",
+  "provider_id": "p096",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ARI",
+  "week": 8
+ },
+ {
+  "name": "Player 097",
+  "points": 5.2977,
+  "position": "DEF",
+  "provider_id": "p097",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ARI",
+  "week": 8
+ },
+ {
+  "name": "Player 098",
+  "points": 17.5195,
+  "position": "QB",
+  "provider_id": "p098",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ARI",
+  "week": 8
+ },
+ {
+  "name": "Player 099",
+  "points": 13.6802,
+  "position": "RB",
+  "provider_id": "p099",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ATL",
+  "week": 8
+ },
+ {
+  "name": "Player 100",
+  "points": 11.8787,
+  "position": "RB",
+  "provider_id": "p100",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ATL",
+  "week": 8
+ },
+ {
+  "name": "Player 101",
+  "points": 7.7153,
+  "position": "RB",
+  "provider_id": "p101",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "ATL",
+  "week": 8
+ },
+ {
+  "name": "Player 102",
+  "points": 7.581,
+  "position": "RB",
+  "provider_id": "p102",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BAL",
+  "week": 8
+ },
+ {
+  "name": "Player 103",
+  "points": 0.1129,
+  "position": "RB",
+  "provider_id": "p103",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BAL",
+  "week": 8
+ },
+ {
+  "name": "Player 104",
+  "points": 12.2321,
+  "position": "WR",
+  "provider_id": "p104",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BAL",
+  "week": 8
+ },
+ {
+  "name": "Player 105",
+  "points": 9.7863,
+  "position": "WR",
+  "provider_id": "p105",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BUF",
+  "week": 8
+ },
+ {
+  "name": "Player 106",
+  "points": 9.346,
+  "position": "WR",
+  "provider_id": "p106",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BUF",
+  "week": 8
+ },
+ {
+  "name": "Player 107",
+  "points": 0.0431,
+  "position": "WR",
+  "provider_id": "p107",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "BUF",
+  "week": 8
+ },
+ {
+  "name": "Player 108",
+  "points": 13.0201,
+  "position": "TE",
+  "provider_id": "p108",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CAR",
+  "week": 8
+ },
+ {
+  "name": "Player 109",
+  "points": 1.315,
+  "position": "TE",
+  "provider_id": "p109",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CAR",
+  "week": 8
+ },
+ {
+  "name": "Player 110",
+  "points": 8.2704,
+  "position": "K",
+  "provider_id": "p110",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CAR",
+  "week": 8
+ },
+ {
+  "name": "Player 111",
+  "points": 4.163,
+  "position": "DEF",
+  "provider_id": "p111",
+  "scoring_note": "ffkb-scoring:a83960dc33a9477a",
+  "team": "CHI",
+  "week": 8
+ }
+]

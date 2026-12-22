@@ -1,0 +1,1101 @@
+{
+ "10213": {
+  "full_name": "Tre Tucker",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "LV"
+ },
+ "10232": {
+  "full_name": "Michael Wilson",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "ARI"
+ },
+ "10235": {
+  "full_name": "Roschon Johnson",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "CHI"
+ },
+ "10859": {
+  "full_name": "Sam LaPorta",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "DET"
+ },
+ "11435": {
+  "full_name": "Emanuel Wilson",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "SEA"
+ },
+ "11559": {
+  "full_name": "Michael Penix Jr.",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "ATL"
+ },
+ "11560": {
+  "full_name": "Caleb Williams",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "CHI"
+ },
+ "11563": {
+  "full_name": "Bo Nix",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "DEN"
+ },
+ "11564": {
+  "full_name": "Drake Maye",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Mystery",
+  "team": "NE"
+ },
+ "11565": {
+  "full_name": "J.J. McCarthy",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "NYG"
+ },
+ "11576": {
+  "full_name": "Braelon Allen",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "NYJ"
+ },
+ "11584": {
+  "full_name": "Bucky Irving",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "TB"
+ },
+ "11586": {
+  "full_name": "Blake Corum",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "LAR"
+ },
+ "11603": {
+  "full_name": "AJ Barner",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "SEA"
+ },
+ "11604": {
+  "full_name": "Brock Bowers",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "LV"
+ },
+ "11610": {
+  "full_name": "Malik Washington",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "MIA"
+ },
+ "11620": {
+  "full_name": "Rome Odunze",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CHI"
+ },
+ "11624": {
+  "full_name": "Xavier Worthy",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "KC"
+ },
+ "11632": {
+  "full_name": "Malik Nabers",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "NYG"
+ },
+ "11646": {
+  "full_name": "Jalen Coker",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CAR"
+ },
+ "1166": {
+  "full_name": "Kirk Cousins",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "LV"
+ },
+ "11792": {
+  "full_name": "Will Reichard",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "11834": {
+  "full_name": "Devaughn Vele",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "NO"
+ },
+ "12185": {
+  "full_name": "Spencer Shrader",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "IND"
+ },
+ "12474": {
+  "full_name": "Woody Marks",
+  "injury_status": "Questionable",
+  "position": "RB",
+  "status": "Active",
+  "team": "HOU"
+ },
+ "12489": {
+  "full_name": "RJ Harvey",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "DEN"
+ },
+ "12495": {
+  "full_name": "Ollie Gordon II",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "MIA"
+ },
+ "12501": {
+  "full_name": "Matthew Golden",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "GB"
+ },
+ "12506": {
+  "full_name": "Harold Fannin Jr.",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "CLE"
+ },
+ "12512": {
+  "full_name": "Quinshon Judkins",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "CLE"
+ },
+ "12517": {
+  "full_name": "Colston Loveland",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "CHI"
+ },
+ "12519": {
+  "full_name": "Luther Burden III",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CHI"
+ },
+ "12522": {
+  "full_name": "Cam Ward",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "TEN"
+ },
+ "12526": {
+  "full_name": "Tetairoa McMillan",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CAR"
+ },
+ "12527": {
+  "full_name": "Ashton Jeanty",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "LV"
+ },
+ "12529": {
+  "full_name": "TreVeyon Henderson",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "NE"
+ },
+ "12536": {
+  "full_name": "Jaylin Noel",
+  "injury_status": "Questionable",
+  "position": "WR",
+  "status": "Active",
+  "team": "HOU"
+ },
+ "12545": {
+  "full_name": "Tyler Shough",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "NO"
+ },
+ "12961": {
+  "full_name": "Ryan Fitzgerald",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "CAR"
+ },
+ "13150": {
+  "full_name": "Darius Cooper",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "PHI"
+ },
+ "13274": {
+  "full_name": "Germie Bernard",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "13276": {
+  "full_name": "Omar Cooper Jr.",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "NYJ"
+ },
+ "13279": {
+  "full_name": "Carnell Tate",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "TEN"
+ },
+ "13294": {
+  "full_name": "Makai Lemon",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "PHI"
+ },
+ "13296": {
+  "full_name": "Caleb Douglas",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "MIA"
+ },
+ "13298": {
+  "full_name": "KC Concepcion Jr.",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CLE"
+ },
+ "13317": {
+  "full_name": "Ted Hurst III",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "TB"
+ },
+ "13345": {
+  "full_name": "Jonah Coleman",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "DEN"
+ },
+ "13346": {
+  "full_name": "Denzel Boston",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CLE"
+ },
+ "1373": {
+  "full_name": "Geno Smith",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "NYJ"
+ },
+ "1466": {
+  "full_name": "Travis Kelce",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "KC"
+ },
+ "1479": {
+  "full_name": "Keenan Allen",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "IND"
+ },
+ "1945": {
+  "full_name": "Chris Boswell",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "2197": {
+  "full_name": "Brandin Cooks",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "SF"
+ },
+ "2747": {
+  "full_name": "Jason Myers",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "SEA"
+ },
+ "3163": {
+  "full_name": "Jared Goff",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "DET"
+ },
+ "3198": {
+  "full_name": "Derrick Henry",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "BAL"
+ },
+ "3214": {
+  "full_name": "Hunter Henry",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "NE"
+ },
+ "3257": {
+  "full_name": "Jacoby Brissett",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "ARI"
+ },
+ "3271": {
+  "full_name": "Tyler Higbee",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "LAR"
+ },
+ "3294": {
+  "full_name": "Dak Prescott",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "DAL"
+ },
+ "3451": {
+  "full_name": "Ka'imi Fairbairn",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "HOU"
+ },
+ "4017": {
+  "full_name": "Deshaun Watson",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "CLE"
+ },
+ "4034": {
+  "full_name": "Christian McCaffrey",
+  "injury_status": "Questionable",
+  "position": "RB",
+  "status": "Active",
+  "team": "SF"
+ },
+ "4035": {
+  "full_name": "Alvin Kamara",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "NO"
+ },
+ "4037": {
+  "full_name": "Chris Godwin Jr.",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "TB"
+ },
+ "4046": {
+  "full_name": "Patrick Mahomes",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "KC"
+ },
+ "4199": {
+  "full_name": "Aaron Jones Sr.",
+  "injury_status": "Questionable",
+  "position": "RB",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "421": {
+  "full_name": "Matthew Stafford",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "LAR"
+ },
+ "4217": {
+  "full_name": "George Kittle",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "SF"
+ },
+ "4454": {
+  "full_name": "Kendrick Bourne",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "ARI"
+ },
+ "4866": {
+  "full_name": "Saquon Barkley",
+  "injury_status": "Questionable",
+  "position": "RB",
+  "status": "Active",
+  "team": "PHI"
+ },
+ "4892": {
+  "full_name": "Baker Mayfield",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "TB"
+ },
+ "4943": {
+  "full_name": "Sam Darnold",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "SEA"
+ },
+ "4950": {
+  "full_name": "Christian Kirk",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "SF"
+ },
+ "4993": {
+  "full_name": "Mike Gesicki",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "CIN"
+ },
+ "5001": {
+  "full_name": "Dalton Schultz",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "HOU"
+ },
+ "5012": {
+  "full_name": "Mark Andrews",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "BAL"
+ },
+ "5022": {
+  "full_name": "Dallas Goedert",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "PHI"
+ },
+ "5045": {
+  "full_name": "Courtland Sutton",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "DEN"
+ },
+ "5189": {
+  "full_name": "Eddy Pineiro",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "SF"
+ },
+ "5844": {
+  "full_name": "T.J. Hockenson",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "5846": {
+  "full_name": "DK Metcalf",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "5849": {
+  "full_name": "Kyler Murray",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "5850": {
+  "full_name": "Josh Jacobs",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "GB"
+ },
+ "5859": {
+  "full_name": "A.J. Brown",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "NE"
+ },
+ "5870": {
+  "full_name": "Daniel Jones",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "IND"
+ },
+ "5967": {
+  "full_name": "Tony Pollard",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "TEN"
+ },
+ "5995": {
+  "full_name": "Justice Hill",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "BAL"
+ },
+ "6083": {
+  "full_name": "Matt Gay",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "LV"
+ },
+ "6650": {
+  "full_name": "Chase McLaughlin",
+  "injury_status": null,
+  "position": "K",
+  "status": "Active",
+  "team": "TB"
+ },
+ "6770": {
+  "full_name": "Joe Burrow",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "CIN"
+ },
+ "6786": {
+  "full_name": "CeeDee Lamb",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "DAL"
+ },
+ "6790": {
+  "full_name": "D'Andre Swift",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "CHI"
+ },
+ "6794": {
+  "full_name": "Justin Jefferson",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "6801": {
+  "full_name": "Tee Higgins",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CIN"
+ },
+ "6804": {
+  "full_name": "Jordan Love",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "GB"
+ },
+ "6806": {
+  "full_name": "J.K. Dobbins",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "DEN"
+ },
+ "6813": {
+  "full_name": "Jonathan Taylor",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "IND"
+ },
+ "7002": {
+  "full_name": "Juwan Johnson",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "NO"
+ },
+ "7021": {
+  "full_name": "Rico Dowdle",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "7083": {
+  "full_name": "Tyler Huntley",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "BAL"
+ },
+ "7526": {
+  "full_name": "Jaylen Waddle",
+  "injury_status": "Questionable",
+  "position": "WR",
+  "status": "Active",
+  "team": "DEN"
+ },
+ "7547": {
+  "full_name": "Amon-Ra St. Brown",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "DET"
+ },
+ "7553": {
+  "full_name": "Kyle Pitts Sr.",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "ATL"
+ },
+ "7564": {
+  "full_name": "Ja'Marr Chase",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "CIN"
+ },
+ "7569": {
+  "full_name": "Nico Collins",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "HOU"
+ },
+ "7588": {
+  "full_name": "Javonte Williams",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "DAL"
+ },
+ "7594": {
+  "full_name": "Chuba Hubbard",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "CAR"
+ },
+ "7600": {
+  "full_name": "Pat Freiermuth",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "7611": {
+  "full_name": "Rhamondre Stevenson",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "NE"
+ },
+ "8110": {
+  "full_name": "Jake Ferguson",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "DAL"
+ },
+ "8111": {
+  "full_name": "Cade Otton",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "TB"
+ },
+ "8112": {
+  "full_name": "Drake London",
+  "injury_status": "Questionable",
+  "position": "WR",
+  "status": "Active",
+  "team": "ATL"
+ },
+ "8126": {
+  "full_name": "Wan'Dale Robinson",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "TEN"
+ },
+ "8130": {
+  "full_name": "Trey McBride",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "ARI"
+ },
+ "8131": {
+  "full_name": "Isaiah Likely",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "NYG"
+ },
+ "8132": {
+  "full_name": "Tyler Allgeier",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "ARI"
+ },
+ "8137": {
+  "full_name": "George Pickens",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "DAL"
+ },
+ "8144": {
+  "full_name": "Chris Olave",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "NO"
+ },
+ "8146": {
+  "full_name": "Garrett Wilson",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "NYJ"
+ },
+ "8148": {
+  "full_name": "Jameson Williams",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "DET"
+ },
+ "8150": {
+  "full_name": "Kyren Williams",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "LAR"
+ },
+ "8151": {
+  "full_name": "Kenneth Walker III",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "KC"
+ },
+ "8161": {
+  "full_name": "Malik Willis",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "MIA"
+ },
+ "8167": {
+  "full_name": "Christian Watson",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "GB"
+ },
+ "8183": {
+  "full_name": "Brock Purdy",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "SF"
+ },
+ "8228": {
+  "full_name": "Jaylen Warren",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "8408": {
+  "full_name": "Jordan Mason",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "8676": {
+  "full_name": "Rashid Shaheed",
+  "injury_status": "Out",
+  "position": "WR",
+  "status": "Active",
+  "team": "SEA"
+ },
+ "9221": {
+  "full_name": "Jahmyr Gibbs",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "DET"
+ },
+ "9224": {
+  "full_name": "Chase Brown",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "CIN"
+ },
+ "9228": {
+  "full_name": "Bryce Young",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "CAR"
+ },
+ "9230": {
+  "full_name": "Tanner McKee",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "PHI"
+ },
+ "9484": {
+  "full_name": "Tucker Kraft",
+  "injury_status": null,
+  "position": "TE",
+  "status": "Active",
+  "team": "GB"
+ },
+ "9488": {
+  "full_name": "Jaxon Smith-Njigba",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "SEA"
+ },
+ "9493": {
+  "full_name": "Puka Nacua",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "LAR"
+ },
+ "9500": {
+  "full_name": "Josh Downs",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "IND"
+ },
+ "9501": {
+  "full_name": "DeMario Douglas",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "NE"
+ },
+ "9509": {
+  "full_name": "Bijan Robinson",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "ATL"
+ },
+ "96": {
+  "full_name": "Aaron Rodgers",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "9756": {
+  "full_name": "Jordan Addison",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "9757": {
+  "full_name": "Kendre Miller",
+  "injury_status": null,
+  "position": "RB",
+  "status": "Active",
+  "team": "NO"
+ },
+ "9758": {
+  "full_name": "C.J. Stroud",
+  "injury_status": null,
+  "position": "QB",
+  "status": "Active",
+  "team": "HOU"
+ },
+ "9997": {
+  "full_name": "Zay Flowers",
+  "injury_status": null,
+  "position": "WR",
+  "status": "Active",
+  "team": "BAL"
+ },
+ "BAL": {
+  "full_name": "Baltimore Ravens",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "BAL"
+ },
+ "CLE": {
+  "full_name": "Cleveland Browns",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "CLE"
+ },
+ "DAL": {
+  "full_name": "Dallas Cowboys",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "DAL"
+ },
+ "DEN": {
+  "full_name": "Denver Broncos",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "DEN"
+ },
+ "HOU": {
+  "full_name": "Houston Texans",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "HOU"
+ },
+ "MIN": {
+  "full_name": "Minnesota Vikings",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "MIN"
+ },
+ "NYJ": {
+  "full_name": "New York Jets",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "NYJ"
+ },
+ "PHI": {
+  "full_name": "Philadelphia Eagles",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "PHI"
+ },
+ "PIT": {
+  "full_name": "Pittsburgh Steelers",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "PIT"
+ },
+ "SEA": {
+  "full_name": "Seattle Seahawks",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "SEA"
+ },
+ "SF": {
+  "full_name": "San Francisco 49ers",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "SF"
+ },
+ "TEN": {
+  "full_name": "Tennessee Titans",
+  "injury_status": null,
+  "position": "DEF",
+  "status": "Active",
+  "team": "TEN"
+ }
+}

@@ -1,0 +1,2871 @@
+[
+ {
+  "name": "Tre Tucker",
+  "position": "WR",
+  "provider_id": "10213",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 2.83,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.28,
+   "rec_td": 0.23,
+   "rec_yd": 40.47,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 2.22
+  },
+  "team": "LV",
+  "week": 7
+ },
+ {
+  "name": "Michael Wilson",
+  "position": "WR",
+  "provider_id": "10232",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.58,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.46,
+   "rec_td": 0.49,
+   "rec_yd": 59.04,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.22
+  },
+  "team": "ARI",
+  "week": 7
+ },
+ {
+  "name": "Roschon Johnson",
+  "position": "RB",
+  "provider_id": "10235",
+  "stats": {
+   "fum": 0.0,
+   "fum_lost": 0.0,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.02,
+   "rush_yd": 1.36
+  },
+  "team": "CHI",
+  "week": 7
+ },
+ {
+  "name": "Sam LaPorta",
+  "position": "TE",
+  "provider_id": "10859",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.95,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.5,
+   "rec_td": 0.39,
+   "rec_yd": 54.51,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.25
+  },
+  "team": "DET",
+  "week": 7
+ },
+ {
+  "name": "Emanuel Wilson",
+  "position": "RB",
+  "provider_id": "11435",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.03,
+   "rec": 0.74,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.07,
+   "rec_td": 0.04,
+   "rec_yd": 5.28,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.07,
+   "rush_td": 0.28,
+   "rush_yd": 24.84
+  },
+  "team": "SEA",
+  "week": 7
+ },
+ {
+  "name": "Michael Penix Jr.",
+  "position": "QB",
+  "provider_id": "11559",
+  "stats": {
+   "fum": 0.38,
+   "fum_lost": 0.17,
+   "pass_2pt": 0.06,
+   "pass_cmp_40p": 0.35,
+   "pass_int": 0.36,
+   "pass_td": 1.15,
+   "pass_yd": 214.03,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.15,
+   "rush_yd": 10.42
+  },
+  "team": "ATL",
+  "week": 7
+ },
+ {
+  "name": "Caleb Williams",
+  "position": "QB",
+  "provider_id": "11560",
+  "stats": {
+   "fum": 0.46,
+   "fum_lost": 0.2,
+   "pass_2pt": 0.08,
+   "pass_cmp_40p": 0.43,
+   "pass_int": 0.27,
+   "pass_td": 1.18,
+   "pass_yd": 217.97,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.06,
+   "rush_td": 0.3,
+   "rush_yd": 28.6
+  },
+  "team": "CHI",
+  "week": 7
+ },
+ {
+  "name": "Bo Nix",
+  "position": "QB",
+  "provider_id": "11563",
+  "stats": {
+   "fum": 0.47,
+   "fum_lost": 0.2,
+   "pass_2pt": 0.09,
+   "pass_cmp_40p": 0.46,
+   "pass_int": 0.51,
+   "pass_td": 2.11,
+   "pass_yd": 248.21,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.05,
+   "rush_td": 0.19,
+   "rush_yd": 20.28
+  },
+  "team": "DEN",
+  "week": 7
+ },
+ {
+  "name": "Drake Maye",
+  "position": "QB",
+  "provider_id": "11564",
+  "stats": {
+   "fum": 0.43,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.09,
+   "pass_cmp_40p": 0.45,
+   "pass_int": 1.28,
+   "pass_td": 1.34,
+   "pass_yd": 274.75,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.06,
+   "rush_td": 0.25,
+   "rush_yd": 37.81
+  },
+  "team": "NE",
+  "week": 7
+ },
+ {
+  "name": "J.J. McCarthy",
+  "position": "QB",
+  "provider_id": "11565",
+  "stats": {
+   "fum": 0.0,
+   "fum_lost": 0.0,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.03,
+   "rush_yd": 1.72
+  },
+  "team": "NYG",
+  "week": 7
+ },
+ {
+  "name": "Braelon Allen",
+  "position": "RB",
+  "provider_id": "11576",
+  "stats": {
+   "fum": 0.08,
+   "fum_lost": 0.04,
+   "rec": 1.52,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.15,
+   "rec_td": 0.08,
+   "rec_yd": 10.62,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.08,
+   "rush_td": 0.24,
+   "rush_yd": 29.31
+  },
+  "team": "NYJ",
+  "week": 7
+ },
+ {
+  "name": "Bucky Irving",
+  "position": "RB",
+  "provider_id": "11584",
+  "stats": {
+   "fum": 0.17,
+   "fum_lost": 0.07,
+   "rec": 3.25,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.32,
+   "rec_td": 0.11,
+   "rec_yd": 19.89,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.15,
+   "rush_td": 0.48,
+   "rush_yd": 78.28
+  },
+  "team": "TB",
+  "week": 7
+ },
+ {
+  "name": "Blake Corum",
+  "position": "RB",
+  "provider_id": "11586",
+  "stats": {
+   "fum": 0.1,
+   "fum_lost": 0.04,
+   "rec": 0.66,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.07,
+   "rec_td": 0.05,
+   "rec_yd": 5.36,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.1,
+   "rush_td": 0.27,
+   "rush_yd": 46.32
+  },
+  "team": "LAR",
+  "week": 7
+ },
+ {
+  "name": "AJ Barner",
+  "position": "TE",
+  "provider_id": "11603",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.02,
+   "rec": 3.15,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.32,
+   "rec_td": 0.18,
+   "rec_yd": 31.32,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.06,
+   "rush_yd": 1.78
+  },
+  "team": "SEA",
+  "week": 7
+ },
+ {
+  "name": "Brock Bowers",
+  "position": "TE",
+  "provider_id": "11604",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.02,
+   "rec": 5.88,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.59,
+   "rec_td": 0.59,
+   "rec_yd": 64.53,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.92
+  },
+  "team": "LV",
+  "week": 7
+ },
+ {
+  "name": "Malik Washington",
+  "position": "WR",
+  "provider_id": "11610",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.57,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.36,
+   "rec_td": 0.18,
+   "rec_yd": 41.61,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.02,
+   "rush_td": 0.04,
+   "rush_yd": 5.52
+  },
+  "team": "MIA",
+  "week": 7
+ },
+ {
+  "name": "Rome Odunze",
+  "position": "WR",
+  "provider_id": "11620",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.72,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.37,
+   "rec_td": 0.2,
+   "rec_yd": 53.16,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.05
+  },
+  "team": "CHI",
+  "week": 7
+ },
+ {
+  "name": "Xavier Worthy",
+  "position": "WR",
+  "provider_id": "11624",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.42,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.34,
+   "rec_td": 0.24,
+   "rec_yd": 35.63,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.04,
+   "rush_yd": 4.95
+  },
+  "team": "KC",
+  "week": 7
+ },
+ {
+  "name": "Malik Nabers",
+  "position": "WR",
+  "provider_id": "11632",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 5.22,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.52,
+   "rec_td": 0.26,
+   "rec_yd": 67.44,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.83
+  },
+  "team": "NYG",
+  "week": 7
+ },
+ {
+  "name": "Jalen Coker",
+  "position": "WR",
+  "provider_id": "11646",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.85,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.49,
+   "rec_td": 0.5,
+   "rec_yd": 62.29,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.33
+  },
+  "team": "CAR",
+  "week": 7
+ },
+ {
+  "name": "Kirk Cousins",
+  "position": "QB",
+  "provider_id": "1166",
+  "stats": {
+   "fum": 0.42,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.11,
+   "pass_cmp_40p": 0.42,
+   "pass_int": 0.86,
+   "pass_td": 1.65,
+   "pass_yd": 213.89,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.02,
+   "rush_td": 0.07,
+   "rush_yd": 6.92
+  },
+  "team": "LV",
+  "week": 7
+ },
+ {
+  "name": "Will Reichard",
+  "position": "K",
+  "provider_id": "11792",
+  "stats": {
+   "fgm_20_29": 0.35,
+   "fgm_30_39": 0.52,
+   "fgm_40_49": 0.52,
+   "xpm": 2.76,
+   "xpmiss": 0.07
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "Devaughn Vele",
+  "position": "WR",
+  "provider_id": "11834",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.99,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.4,
+   "rec_td": 0.26,
+   "rec_yd": 48.68,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.21
+  },
+  "team": "NO",
+  "week": 7
+ },
+ {
+  "name": "Spencer Shrader",
+  "position": "K",
+  "provider_id": "12185",
+  "stats": {
+   "fgm_20_29": 0.37,
+   "fgm_30_39": 0.49,
+   "fgm_40_49": 0.55,
+   "xpm": 2.45,
+   "xpmiss": 0.06
+  },
+  "team": "IND",
+  "week": 7
+ },
+ {
+  "name": "Woody Marks",
+  "position": "RB",
+  "provider_id": "12474",
+  "stats": {
+   "fum": 0.11,
+   "fum_lost": 0.05,
+   "rec": 1.55,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.16,
+   "rec_td": 0.08,
+   "rec_yd": 9.49,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.11,
+   "rush_td": 0.39,
+   "rush_yd": 44.69
+  },
+  "team": "HOU",
+  "week": 7
+ },
+ {
+  "name": "RJ Harvey",
+  "position": "RB",
+  "provider_id": "12489",
+  "stats": {
+   "fum": 0.09,
+   "fum_lost": 0.04,
+   "rec": 3.5,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.35,
+   "rec_td": 0.24,
+   "rec_yd": 27.06,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.07,
+   "rush_td": 0.18,
+   "rush_yd": 29.01
+  },
+  "team": "DEN",
+  "week": 7
+ },
+ {
+  "name": "Ollie Gordon II",
+  "position": "RB",
+  "provider_id": "12495",
+  "stats": {
+   "fum": 0.13,
+   "fum_lost": 0.06,
+   "rec": 1.94,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.19,
+   "rec_td": 0.09,
+   "rec_yd": 12.19,
+   "rush_2pt": 0.03,
+   "rush_40p": 0.13,
+   "rush_td": 0.5,
+   "rush_yd": 63.66
+  },
+  "team": "MIA",
+  "week": 7
+ },
+ {
+  "name": "Matthew Golden",
+  "position": "WR",
+  "provider_id": "12501",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.6,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.46,
+   "rec_td": 0.38,
+   "rec_yd": 71.18,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.01,
+   "rush_yd": 0.9
+  },
+  "team": "GB",
+  "week": 7
+ },
+ {
+  "name": "Harold Fannin Jr.",
+  "position": "TE",
+  "provider_id": "12506",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 4.24,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.42,
+   "rec_td": 0.43,
+   "rec_yd": 41.78,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.34
+  },
+  "team": "CLE",
+  "week": 7
+ },
+ {
+  "name": "Quinshon Judkins",
+  "position": "RB",
+  "provider_id": "12512",
+  "stats": {
+   "fum": 0.15,
+   "fum_lost": 0.07,
+   "rec": 2.12,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.21,
+   "rec_td": 0.07,
+   "rec_yd": 13.48,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.15,
+   "rush_td": 0.44,
+   "rush_yd": 50.07
+  },
+  "team": "CLE",
+  "week": 7
+ },
+ {
+  "name": "Colston Loveland",
+  "position": "TE",
+  "provider_id": "12517",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.09,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.41,
+   "rec_td": 0.29,
+   "rec_yd": 39.18,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.2
+  },
+  "team": "CHI",
+  "week": 7
+ },
+ {
+  "name": "Luther Burden III",
+  "position": "WR",
+  "provider_id": "12519",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.58,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.46,
+   "rec_td": 0.24,
+   "rec_yd": 56.85,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.03,
+   "rush_yd": 3.58
+  },
+  "team": "CHI",
+  "week": 7
+ },
+ {
+  "name": "Cam Ward",
+  "position": "QB",
+  "provider_id": "12522",
+  "stats": {
+   "fum": 0.4,
+   "fum_lost": 0.18,
+   "pass_2pt": 0.06,
+   "pass_cmp_40p": 0.37,
+   "pass_int": 0.46,
+   "pass_td": 0.97,
+   "pass_yd": 192.22,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.04,
+   "rush_td": 0.23,
+   "rush_yd": 15.95
+  },
+  "team": "TEN",
+  "week": 7
+ },
+ {
+  "name": "Tetairoa McMillan",
+  "position": "WR",
+  "provider_id": "12526",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.97,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.5,
+   "rec_td": 0.38,
+   "rec_yd": 76.42,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.33
+  },
+  "team": "CAR",
+  "week": 7
+ },
+ {
+  "name": "Ashton Jeanty",
+  "position": "RB",
+  "provider_id": "12527",
+  "stats": {
+   "fum": 0.17,
+   "fum_lost": 0.07,
+   "rec": 3.95,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.39,
+   "rec_td": 0.38,
+   "rec_yd": 27.92,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.15,
+   "rush_td": 0.1,
+   "rush_yd": 55.96
+  },
+  "team": "LV",
+  "week": 7
+ },
+ {
+  "name": "Jaylin Noel",
+  "position": "WR",
+  "provider_id": "12536",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 2.23,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.22,
+   "rec_td": 0.19,
+   "rec_yd": 31.74,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.0,
+   "rush_yd": 0.43
+  },
+  "team": "HOU",
+  "week": 7
+ },
+ {
+  "name": "Tyler Shough",
+  "position": "QB",
+  "provider_id": "12545",
+  "stats": {
+   "fum": 0.43,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.08,
+   "pass_cmp_40p": 0.44,
+   "pass_int": 1.02,
+   "pass_td": 1.31,
+   "pass_yd": 254.09,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.04,
+   "rush_td": 0.13,
+   "rush_yd": 18.19
+  },
+  "team": "NO",
+  "week": 7
+ },
+ {
+  "name": "Ryan Fitzgerald",
+  "position": "K",
+  "provider_id": "12961",
+  "stats": {
+   "fgm_20_29": 0.32,
+   "fgm_30_39": 0.42,
+   "fgm_40_49": 0.42,
+   "xpm": 2.26,
+   "xpmiss": 0.06
+  },
+  "team": "CAR",
+  "week": 7
+ },
+ {
+  "name": "Darius Cooper",
+  "position": "WR",
+  "provider_id": "13150",
+  "stats": {
+   "fum": 0.01,
+   "fum_lost": 0.0,
+   "rec": 1.0,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.1,
+   "rec_td": 0.12,
+   "rec_yd": 12.65
+  },
+  "team": "PHI",
+  "week": 7
+ },
+ {
+  "name": "Germie Bernard",
+  "position": "WR",
+  "provider_id": "13274",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.45,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.34,
+   "rec_td": 0.31,
+   "rec_yd": 38.34,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.24
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Omar Cooper Jr.",
+  "position": "WR",
+  "provider_id": "13276",
+  "stats": {
+   "fum": 0.02,
+   "fum_lost": 0.01,
+   "rec": 2.17,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.22,
+   "rec_td": 0.14,
+   "rec_yd": 25.84,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.9
+  },
+  "team": "NYJ",
+  "week": 7
+ },
+ {
+  "name": "Carnell Tate",
+  "position": "WR",
+  "provider_id": "13279",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 5.16,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.52,
+   "rec_td": 0.21,
+   "rec_yd": 62.77,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.1
+  },
+  "team": "TEN",
+  "week": 7
+ },
+ {
+  "name": "Makai Lemon",
+  "position": "WR",
+  "provider_id": "13294",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 2.75,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.27,
+   "rec_td": 0.16,
+   "rec_yd": 25.44,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.43
+  },
+  "team": "PHI",
+  "week": 7
+ },
+ {
+  "name": "Caleb Douglas",
+  "position": "WR",
+  "provider_id": "13296",
+  "stats": {
+   "fum": 0.02,
+   "fum_lost": 0.01,
+   "rec": 2.7,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.27,
+   "rec_td": 0.14,
+   "rec_yd": 35.61,
+   "rush_td": 0.0,
+   "rush_yd": 0.23
+  },
+  "team": "MIA",
+  "week": 7
+ },
+ {
+  "name": "KC Concepcion Jr.",
+  "position": "WR",
+  "provider_id": "13298",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.09,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.41,
+   "rec_td": 0.22,
+   "rec_yd": 40.64,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.03,
+   "rush_yd": 2.65
+  },
+  "team": "CLE",
+  "week": 7
+ },
+ {
+  "name": "Ted Hurst III",
+  "position": "WR",
+  "provider_id": "13317",
+  "stats": {
+   "fum": 0.01,
+   "fum_lost": 0.01,
+   "rec": 1.47,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.15,
+   "rec_td": 0.14,
+   "rec_yd": 21.29,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.42
+  },
+  "team": "TB",
+  "week": 7
+ },
+ {
+  "name": "Jonah Coleman",
+  "position": "RB",
+  "provider_id": "13345",
+  "stats": {
+   "fum": 0.02,
+   "fum_lost": 0.01,
+   "rec": 0.6,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.06,
+   "rec_td": 0.04,
+   "rec_yd": 4.56,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.04,
+   "rush_yd": 5.12
+  },
+  "team": "DEN",
+  "week": 7
+ },
+ {
+  "name": "Denzel Boston",
+  "position": "WR",
+  "provider_id": "13346",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.22,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.32,
+   "rec_td": 0.36,
+   "rec_yd": 53.84,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.6
+  },
+  "team": "CLE",
+  "week": 7
+ },
+ {
+  "name": "Geno Smith",
+  "position": "QB",
+  "provider_id": "1373",
+  "stats": {
+   "fum": 0.37,
+   "fum_lost": 0.16,
+   "pass_2pt": 0.07,
+   "pass_cmp_40p": 0.39,
+   "pass_int": 0.59,
+   "pass_td": 1.41,
+   "pass_yd": 232.34,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.03,
+   "rush_td": 0.09,
+   "rush_yd": 12.2
+  },
+  "team": "NYJ",
+  "week": 7
+ },
+ {
+  "name": "Travis Kelce",
+  "position": "TE",
+  "provider_id": "1466",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.5,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.45,
+   "rec_td": 0.34,
+   "rec_yd": 52.65
+  },
+  "team": "KC",
+  "week": 7
+ },
+ {
+  "name": "Keenan Allen",
+  "position": "WR",
+  "provider_id": "1479",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.0,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.3,
+   "rec_td": 0.14,
+   "rec_yd": 30.14
+  },
+  "team": "IND",
+  "week": 7
+ },
+ {
+  "name": "Chris Boswell",
+  "position": "K",
+  "provider_id": "1945",
+  "stats": {
+   "fgm_20_29": 0.3,
+   "fgm_30_39": 0.45,
+   "fgm_40_49": 0.4,
+   "xpm": 2.28,
+   "xpmiss": 0.06
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Brandin Cooks",
+  "position": "WR",
+  "provider_id": "2197",
+  "stats": {
+   "fum": 0.01,
+   "fum_lost": 0.0,
+   "rec": 0.48,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.05,
+   "rec_td": 0.05,
+   "rec_yd": 7.8
+  },
+  "team": "SF",
+  "week": 7
+ },
+ {
+  "name": "Jason Myers",
+  "position": "K",
+  "provider_id": "2747",
+  "stats": {
+   "fgm_20_29": 0.36,
+   "fgm_30_39": 0.46,
+   "fgm_40_49": 0.46,
+   "xpm": 2.66,
+   "xpmiss": 0.13
+  },
+  "team": "SEA",
+  "week": 7
+ },
+ {
+  "name": "Jared Goff",
+  "position": "QB",
+  "provider_id": "3163",
+  "stats": {
+   "fum": 0.5,
+   "fum_lost": 0.22,
+   "pass_2pt": 0.13,
+   "pass_cmp_40p": 0.51,
+   "pass_int": 0.39,
+   "pass_td": 1.92,
+   "pass_yd": 275.81,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.02,
+   "rush_td": 0.06,
+   "rush_yd": 4.59
+  },
+  "team": "DET",
+  "week": 7
+ },
+ {
+  "name": "Derrick Henry",
+  "position": "RB",
+  "provider_id": "3198",
+  "stats": {
+   "fum": 0.17,
+   "fum_lost": 0.08,
+   "rec": 1.43,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.14,
+   "rec_td": 0.07,
+   "rec_yd": 13.75,
+   "rush_2pt": 0.07,
+   "rush_40p": 0.18,
+   "rush_td": 1.01,
+   "rush_yd": 88.01
+  },
+  "team": "BAL",
+  "week": 7
+ },
+ {
+  "name": "Hunter Henry",
+  "position": "TE",
+  "provider_id": "3214",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.4,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.34,
+   "rec_td": 0.24,
+   "rec_yd": 42.95
+  },
+  "team": "NE",
+  "week": 7
+ },
+ {
+  "name": "Jacoby Brissett",
+  "position": "QB",
+  "provider_id": "3257",
+  "stats": {
+   "fum": 0.44,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.09,
+   "pass_cmp_40p": 0.43,
+   "pass_int": 0.4,
+   "pass_td": 1.46,
+   "pass_yd": 188.29,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.12,
+   "rush_yd": 12.76
+  },
+  "team": "ARI",
+  "week": 7
+ },
+ {
+  "name": "Tyler Higbee",
+  "position": "TE",
+  "provider_id": "3271",
+  "stats": {
+   "fum": 0.01,
+   "fum_lost": 0.0,
+   "rec": 0.76,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.08,
+   "rec_td": 0.07,
+   "rec_yd": 7.87
+  },
+  "team": "LAR",
+  "week": 7
+ },
+ {
+  "name": "Dak Prescott",
+  "position": "QB",
+  "provider_id": "3294",
+  "stats": {
+   "fum": 0.47,
+   "fum_lost": 0.21,
+   "pass_2pt": 0.11,
+   "pass_cmp_40p": 0.47,
+   "pass_int": 0.55,
+   "pass_td": 1.36,
+   "pass_yd": 249.1,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.07,
+   "rush_yd": 13.43
+  },
+  "team": "DAL",
+  "week": 7
+ },
+ {
+  "name": "Ka'imi Fairbairn",
+  "position": "K",
+  "provider_id": "3451",
+  "stats": {
+   "fgm_20_29": 0.37,
+   "fgm_30_39": 0.48,
+   "fgm_40_49": 0.53,
+   "xpm": 2.5,
+   "xpmiss": 0.06
+  },
+  "team": "HOU",
+  "week": 7
+ },
+ {
+  "name": "Deshaun Watson",
+  "position": "QB",
+  "provider_id": "4017",
+  "stats": {
+   "fum": 0.35,
+   "fum_lost": 0.15,
+   "pass_2pt": 0.07,
+   "pass_cmp_40p": 0.36,
+   "pass_int": 0.45,
+   "pass_td": 1.12,
+   "pass_yd": 215.47,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.03,
+   "rush_td": 0.09,
+   "rush_yd": 13.59
+  },
+  "team": "CLE",
+  "week": 7
+ },
+ {
+  "name": "Christian McCaffrey",
+  "position": "RB",
+  "provider_id": "4034",
+  "stats": {
+   "fum": 0.19,
+   "fum_lost": 0.08,
+   "rec": 4.71,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.47,
+   "rec_td": 0.24,
+   "rec_yd": 34.67,
+   "rush_2pt": 0.06,
+   "rush_40p": 0.16,
+   "rush_td": 0.8,
+   "rush_yd": 64.68
+  },
+  "team": "SF",
+  "week": 7
+ },
+ {
+  "name": "Alvin Kamara",
+  "position": "RB",
+  "provider_id": "4035",
+  "stats": {
+   "fum": 0.1,
+   "fum_lost": 0.04,
+   "rec": 2.18,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.22,
+   "rec_td": 0.09,
+   "rec_yd": 12.54,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.09,
+   "rush_td": 0.38,
+   "rush_yd": 35.31
+  },
+  "team": "NO",
+  "week": 7
+ },
+ {
+  "name": "Chris Godwin Jr.",
+  "position": "WR",
+  "provider_id": "4037",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.89,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.39,
+   "rec_td": 0.23,
+   "rec_yd": 41.97,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.48
+  },
+  "team": "TB",
+  "week": 7
+ },
+ {
+  "name": "Patrick Mahomes",
+  "position": "QB",
+  "provider_id": "4046",
+  "stats": {
+   "fum": 0.44,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.09,
+   "pass_cmp_40p": 0.43,
+   "pass_int": 0.82,
+   "pass_td": 1.42,
+   "pass_yd": 221.05,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.04,
+   "rush_td": 0.19,
+   "rush_yd": 20.39
+  },
+  "team": "KC",
+  "week": 7
+ },
+ {
+  "name": "Aaron Jones Sr.",
+  "position": "RB",
+  "provider_id": "4199",
+  "stats": {
+   "fum": 0.11,
+   "fum_lost": 0.05,
+   "rec": 1.9,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.19,
+   "rec_td": 0.09,
+   "rec_yd": 13.82,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.1,
+   "rush_td": 0.29,
+   "rush_yd": 41.9
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "Matthew Stafford",
+  "position": "QB",
+  "provider_id": "421",
+  "stats": {
+   "fum": 0.46,
+   "fum_lost": 0.2,
+   "pass_2pt": 0.1,
+   "pass_cmp_40p": 0.46,
+   "pass_int": 0.58,
+   "pass_td": 1.88,
+   "pass_yd": 267.54,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.03,
+   "rush_yd": 4.67
+  },
+  "team": "LAR",
+  "week": 7
+ },
+ {
+  "name": "George Kittle",
+  "position": "TE",
+  "provider_id": "4217",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 5.06,
+   "rec_2pt": 0.04,
+   "rec_40p": 0.51,
+   "rec_td": 0.59,
+   "rec_yd": 64.75
+  },
+  "team": "SF",
+  "week": 7
+ },
+ {
+  "name": "Kendrick Bourne",
+  "position": "WR",
+  "provider_id": "4454",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.39,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.34,
+   "rec_td": 0.15,
+   "rec_yd": 36.56
+  },
+  "team": "ARI",
+  "week": 7
+ },
+ {
+  "name": "Saquon Barkley",
+  "position": "RB",
+  "provider_id": "4866",
+  "stats": {
+   "fum": 0.17,
+   "fum_lost": 0.07,
+   "rec": 2.05,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.21,
+   "rec_td": 0.12,
+   "rec_yd": 14.38,
+   "rush_2pt": 0.03,
+   "rush_40p": 0.17,
+   "rush_td": 0.4,
+   "rush_yd": 85.43
+  },
+  "team": "PHI",
+  "week": 7
+ },
+ {
+  "name": "Baker Mayfield",
+  "position": "QB",
+  "provider_id": "4892",
+  "stats": {
+   "fum": 0.4,
+   "fum_lost": 0.18,
+   "pass_2pt": 0.07,
+   "pass_cmp_40p": 0.39,
+   "pass_int": 1.03,
+   "pass_td": 1.09,
+   "pass_yd": 206.51,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.21,
+   "rush_yd": 20.36
+  },
+  "team": "TB",
+  "week": 7
+ },
+ {
+  "name": "Sam Darnold",
+  "position": "QB",
+  "provider_id": "4943",
+  "stats": {
+   "fum": 0.42,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.08,
+   "pass_cmp_40p": 0.41,
+   "pass_int": 0.71,
+   "pass_td": 1.16,
+   "pass_yd": 221.93,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.13,
+   "rush_yd": 11.52
+  },
+  "team": "SEA",
+  "week": 7
+ },
+ {
+  "name": "Mike Gesicki",
+  "position": "TE",
+  "provider_id": "4993",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 2.89,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.29,
+   "rec_td": 0.3,
+   "rec_yd": 32.85
+  },
+  "team": "CIN",
+  "week": 7
+ },
+ {
+  "name": "Dalton Schultz",
+  "position": "TE",
+  "provider_id": "5001",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.77,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.38,
+   "rec_td": 0.16,
+   "rec_yd": 36.56
+  },
+  "team": "HOU",
+  "week": 7
+ },
+ {
+  "name": "Mark Andrews",
+  "position": "TE",
+  "provider_id": "5012",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.07,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.41,
+   "rec_td": 0.36,
+   "rec_yd": 45.18,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.01,
+   "rush_yd": 1.07
+  },
+  "team": "BAL",
+  "week": 7
+ },
+ {
+  "name": "Dallas Goedert",
+  "position": "TE",
+  "provider_id": "5022",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.69,
+   "rec_2pt": 0.04,
+   "rec_40p": 0.37,
+   "rec_td": 0.62,
+   "rec_yd": 45.26
+  },
+  "team": "PHI",
+  "week": 7
+ },
+ {
+  "name": "Courtland Sutton",
+  "position": "WR",
+  "provider_id": "5045",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.01,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.3,
+   "rec_td": 0.37,
+   "rec_yd": 45.21
+  },
+  "team": "DEN",
+  "week": 7
+ },
+ {
+  "name": "Eddy Pineiro",
+  "position": "K",
+  "provider_id": "5189",
+  "stats": {
+   "fgm_20_29": 0.33,
+   "fgm_30_39": 0.5,
+   "fgm_40_49": 0.45,
+   "xpm": 2.75,
+   "xpmiss": 0.13
+  },
+  "team": "SF",
+  "week": 7
+ },
+ {
+  "name": "T.J. Hockenson",
+  "position": "TE",
+  "provider_id": "5844",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.48,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.45,
+   "rec_td": 0.29,
+   "rec_yd": 45.41
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "DK Metcalf",
+  "position": "WR",
+  "provider_id": "5846",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.85,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.39,
+   "rec_td": 0.48,
+   "rec_yd": 53.75,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.7
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Kyler Murray",
+  "position": "QB",
+  "provider_id": "5849",
+  "stats": {
+   "fum": 0.43,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.06,
+   "pass_cmp_40p": 0.42,
+   "pass_int": 0.5,
+   "pass_td": 1.02,
+   "pass_yd": 210.48,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.07,
+   "rush_td": 0.4,
+   "rush_yd": 38.11
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "Josh Jacobs",
+  "position": "RB",
+  "provider_id": "5850",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 0.55,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.06,
+   "rec_td": 0.04,
+   "rec_yd": 4.17,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.1,
+   "rush_yd": 11.36
+  },
+  "team": "GB",
+  "week": 7
+ },
+ {
+  "name": "A.J. Brown",
+  "position": "WR",
+  "provider_id": "5859",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.11,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.41,
+   "rec_td": 0.3,
+   "rec_yd": 69.52,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0
+  },
+  "team": "NE",
+  "week": 7
+ },
+ {
+  "name": "Daniel Jones",
+  "position": "QB",
+  "provider_id": "5870",
+  "stats": {
+   "fum": 0.36,
+   "fum_lost": 0.16,
+   "pass_2pt": 0.05,
+   "pass_cmp_40p": 0.37,
+   "pass_int": 0.59,
+   "pass_td": 0.59,
+   "pass_yd": 176.05,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.15,
+   "rush_yd": 13.07
+  },
+  "team": "IND",
+  "week": 7
+ },
+ {
+  "name": "Tony Pollard",
+  "position": "RB",
+  "provider_id": "5967",
+  "stats": {
+   "fum": 0.11,
+   "fum_lost": 0.05,
+   "rec": 1.63,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.16,
+   "rec_td": 0.06,
+   "rec_yd": 8.38,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.11,
+   "rush_td": 0.31,
+   "rush_yd": 56.67
+  },
+  "team": "TEN",
+  "week": 7
+ },
+ {
+  "name": "Justice Hill",
+  "position": "RB",
+  "provider_id": "5995",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 1.88,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.19,
+   "rec_td": 0.1,
+   "rec_yd": 16.83,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.11,
+   "rush_yd": 17.54
+  },
+  "team": "BAL",
+  "week": 7
+ },
+ {
+  "name": "Matt Gay",
+  "position": "K",
+  "provider_id": "6083",
+  "stats": {
+   "fgm_20_29": 0.42,
+   "fgm_30_39": 0.56,
+   "fgm_40_49": 0.63,
+   "xpm": 2.33,
+   "xpmiss": 0.13
+  },
+  "team": "LV",
+  "week": 7
+ },
+ {
+  "name": "Chase McLaughlin",
+  "position": "K",
+  "provider_id": "6650",
+  "stats": {
+   "fgm_20_29": 0.29,
+   "fgm_30_39": 0.44,
+   "fgm_40_49": 0.39,
+   "xpm": 2.4,
+   "xpmiss": 0.12
+  },
+  "team": "TB",
+  "week": 7
+ },
+ {
+  "name": "Joe Burrow",
+  "position": "QB",
+  "provider_id": "6770",
+  "stats": {
+   "fum": 0.48,
+   "fum_lost": 0.21,
+   "pass_2pt": 0.11,
+   "pass_cmp_40p": 0.5,
+   "pass_int": 0.54,
+   "pass_td": 1.82,
+   "pass_yd": 261.46,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.13,
+   "rush_yd": 11.31
+  },
+  "team": "CIN",
+  "week": 7
+ },
+ {
+  "name": "CeeDee Lamb",
+  "position": "WR",
+  "provider_id": "6786",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.03,
+   "rec": 6.37,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.64,
+   "rec_td": 0.44,
+   "rec_yd": 89.03,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 1.91
+  },
+  "team": "DAL",
+  "week": 7
+ },
+ {
+  "name": "D'Andre Swift",
+  "position": "RB",
+  "provider_id": "6790",
+  "stats": {
+   "fum": 0.15,
+   "fum_lost": 0.06,
+   "rec": 2.42,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.24,
+   "rec_td": 0.09,
+   "rec_yd": 15.98,
+   "rush_2pt": 0.05,
+   "rush_40p": 0.14,
+   "rush_td": 0.88,
+   "rush_yd": 58.27
+  },
+  "team": "CHI",
+  "week": 7
+ },
+ {
+  "name": "Justin Jefferson",
+  "position": "WR",
+  "provider_id": "6794",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.03,
+   "rec": 5.97,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.6,
+   "rec_td": 0.54,
+   "rec_yd": 84.34,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.5
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "Tee Higgins",
+  "position": "WR",
+  "provider_id": "6801",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.9,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.49,
+   "rec_td": 0.39,
+   "rec_yd": 78.87,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.24
+  },
+  "team": "CIN",
+  "week": 7
+ },
+ {
+  "name": "Jordan Love",
+  "position": "QB",
+  "provider_id": "6804",
+  "stats": {
+   "fum": 0.45,
+   "fum_lost": 0.2,
+   "pass_2pt": 0.11,
+   "pass_cmp_40p": 0.46,
+   "pass_int": 0.58,
+   "pass_td": 1.89,
+   "pass_yd": 268.24,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.02,
+   "rush_td": 0.08,
+   "rush_yd": 11.58
+  },
+  "team": "GB",
+  "week": 7
+ },
+ {
+  "name": "J.K. Dobbins",
+  "position": "RB",
+  "provider_id": "6806",
+  "stats": {
+   "fum": 0.12,
+   "fum_lost": 0.05,
+   "rec": 1.15,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.12,
+   "rec_td": 0.08,
+   "rec_yd": 7.17,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.13,
+   "rush_td": 0.22,
+   "rush_yd": 56.86
+  },
+  "team": "DEN",
+  "week": 7
+ },
+ {
+  "name": "Jonathan Taylor",
+  "position": "RB",
+  "provider_id": "6813",
+  "stats": {
+   "fum": 0.18,
+   "fum_lost": 0.08,
+   "rec": 2.34,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.23,
+   "rec_td": 0.09,
+   "rec_yd": 16.38,
+   "rush_2pt": 0.06,
+   "rush_40p": 0.18,
+   "rush_td": 1.04,
+   "rush_yd": 75.31
+  },
+  "team": "IND",
+  "week": 7
+ },
+ {
+  "name": "Juwan Johnson",
+  "position": "TE",
+  "provider_id": "7002",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.25,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.43,
+   "rec_td": 0.35,
+   "rec_yd": 48.52
+  },
+  "team": "NO",
+  "week": 7
+ },
+ {
+  "name": "Rico Dowdle",
+  "position": "RB",
+  "provider_id": "7021",
+  "stats": {
+   "fum": 0.09,
+   "fum_lost": 0.04,
+   "rec": 1.27,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.13,
+   "rec_td": 0.09,
+   "rec_yd": 8.54,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.09,
+   "rush_td": 0.31,
+   "rush_yd": 34.17
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Jaylen Waddle",
+  "position": "WR",
+  "provider_id": "7526",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 4.66,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.47,
+   "rec_td": 0.38,
+   "rec_yd": 68.82,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 1.33
+  },
+  "team": "DEN",
+  "week": 7
+ },
+ {
+  "name": "Amon-Ra St. Brown",
+  "position": "WR",
+  "provider_id": "7547",
+  "stats": {
+   "fum": 0.07,
+   "fum_lost": 0.03,
+   "rec": 6.78,
+   "rec_2pt": 0.05,
+   "rec_40p": 0.68,
+   "rec_td": 0.77,
+   "rec_yd": 80.87,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 1.44
+  },
+  "team": "DET",
+  "week": 7
+ },
+ {
+  "name": "Kyle Pitts Sr.",
+  "position": "TE",
+  "provider_id": "7553",
+  "stats": {
+   "fum": 0.02,
+   "fum_lost": 0.01,
+   "rec": 2.6,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.26,
+   "rec_td": 0.31,
+   "rec_yd": 30.12
+  },
+  "team": "ATL",
+  "week": 7
+ },
+ {
+  "name": "Ja'Marr Chase",
+  "position": "WR",
+  "provider_id": "7564",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.03,
+   "rec": 6.33,
+   "rec_2pt": 0.04,
+   "rec_40p": 0.63,
+   "rec_td": 0.68,
+   "rec_yd": 78.1,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.96
+  },
+  "team": "CIN",
+  "week": 7
+ },
+ {
+  "name": "Nico Collins",
+  "position": "WR",
+  "provider_id": "7569",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 5.61,
+   "rec_2pt": 0.04,
+   "rec_40p": 0.56,
+   "rec_td": 0.59,
+   "rec_yd": 77.34,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 1.26
+  },
+  "team": "HOU",
+  "week": 7
+ },
+ {
+  "name": "Javonte Williams",
+  "position": "RB",
+  "provider_id": "7588",
+  "stats": {
+   "fum": 0.18,
+   "fum_lost": 0.08,
+   "rec": 2.58,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.26,
+   "rec_td": 0.13,
+   "rec_yd": 13.39,
+   "rush_2pt": 0.07,
+   "rush_40p": 0.17,
+   "rush_td": 0.93,
+   "rush_yd": 61.65
+  },
+  "team": "DAL",
+  "week": 7
+ },
+ {
+  "name": "Chuba Hubbard",
+  "position": "RB",
+  "provider_id": "7594",
+  "stats": {
+   "fum": 0.18,
+   "fum_lost": 0.08,
+   "rec": 2.81,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.28,
+   "rec_td": 0.24,
+   "rec_yd": 19.9,
+   "rush_2pt": 0.03,
+   "rush_40p": 0.17,
+   "rush_td": 0.42,
+   "rush_yd": 69.06
+  },
+  "team": "CAR",
+  "week": 7
+ },
+ {
+  "name": "Pat Freiermuth",
+  "position": "TE",
+  "provider_id": "7600",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.02,
+   "rec": 3.93,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.39,
+   "rec_td": 0.43,
+   "rec_yd": 37.81
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Rhamondre Stevenson",
+  "position": "RB",
+  "provider_id": "7611",
+  "stats": {
+   "fum": 0.16,
+   "fum_lost": 0.07,
+   "rec": 2.84,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.28,
+   "rec_td": 0.15,
+   "rec_yd": 24.96,
+   "rush_2pt": 0.03,
+   "rush_40p": 0.15,
+   "rush_td": 0.58,
+   "rush_yd": 67.69
+  },
+  "team": "NE",
+  "week": 7
+ },
+ {
+  "name": "Jake Ferguson",
+  "position": "TE",
+  "provider_id": "8110",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.3,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.33,
+   "rec_td": 0.32,
+   "rec_yd": 28.56
+  },
+  "team": "DAL",
+  "week": 7
+ },
+ {
+  "name": "Cade Otton",
+  "position": "TE",
+  "provider_id": "8111",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 3.4,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.34,
+   "rec_td": 0.15,
+   "rec_yd": 33.17
+  },
+  "team": "TB",
+  "week": 7
+ },
+ {
+  "name": "Drake London",
+  "position": "WR",
+  "provider_id": "8112",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.03,
+   "rec": 5.85,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.59,
+   "rec_td": 0.32,
+   "rec_yd": 94.82,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.21
+  },
+  "team": "ATL",
+  "week": 7
+ },
+ {
+  "name": "Wan'Dale Robinson",
+  "position": "WR",
+  "provider_id": "8126",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.28,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.43,
+   "rec_td": 0.32,
+   "rec_yd": 41.6,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.61
+  },
+  "team": "TEN",
+  "week": 7
+ },
+ {
+  "name": "Trey McBride",
+  "position": "TE",
+  "provider_id": "8130",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.03,
+   "rec": 6.93,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.69,
+   "rec_td": 0.57,
+   "rec_yd": 55.7,
+   "rush_td": 0.01,
+   "rush_yd": 0.52
+  },
+  "team": "ARI",
+  "week": 7
+ },
+ {
+  "name": "Isaiah Likely",
+  "position": "TE",
+  "provider_id": "8131",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.88,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.49,
+   "rec_td": 0.38,
+   "rec_yd": 50.19
+  },
+  "team": "NYG",
+  "week": 7
+ },
+ {
+  "name": "Tyler Allgeier",
+  "position": "RB",
+  "provider_id": "8132",
+  "stats": {
+   "fum": 0.07,
+   "fum_lost": 0.03,
+   "rec": 2.52,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.25,
+   "rec_td": 0.07,
+   "rec_yd": 12.29,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.05,
+   "rush_td": 0.13,
+   "rush_yd": 19.5
+  },
+  "team": "ARI",
+  "week": 7
+ },
+ {
+  "name": "George Pickens",
+  "position": "WR",
+  "provider_id": "8137",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.36,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.44,
+   "rec_td": 0.21,
+   "rec_yd": 63.76,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.21
+  },
+  "team": "DAL",
+  "week": 7
+ },
+ {
+  "name": "Chris Olave",
+  "position": "WR",
+  "provider_id": "8144",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.02,
+   "rec": 6.06,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.61,
+   "rec_td": 0.45,
+   "rec_yd": 90.26,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.18
+  },
+  "team": "NO",
+  "week": 7
+ },
+ {
+  "name": "Garrett Wilson",
+  "position": "WR",
+  "provider_id": "8146",
+  "stats": {
+   "fum": 0.05,
+   "fum_lost": 0.02,
+   "rec": 6.13,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.61,
+   "rec_td": 0.53,
+   "rec_yd": 75.88,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 0.73
+  },
+  "team": "NYJ",
+  "week": 7
+ },
+ {
+  "name": "Jameson Williams",
+  "position": "WR",
+  "provider_id": "8148",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.74,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.37,
+   "rec_td": 0.28,
+   "rec_yd": 58.22,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.02,
+   "rush_yd": 2.91
+  },
+  "team": "DET",
+  "week": 7
+ },
+ {
+  "name": "Kyren Williams",
+  "position": "RB",
+  "provider_id": "8150",
+  "stats": {
+   "fum": 0.19,
+   "fum_lost": 0.08,
+   "rec": 2.96,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.3,
+   "rec_td": 0.2,
+   "rec_yd": 22.43,
+   "rush_2pt": 0.05,
+   "rush_40p": 0.18,
+   "rush_td": 0.85,
+   "rush_yd": 86.95
+  },
+  "team": "LAR",
+  "week": 7
+ },
+ {
+  "name": "Kenneth Walker III",
+  "position": "RB",
+  "provider_id": "8151",
+  "stats": {
+   "fum": 0.18,
+   "fum_lost": 0.08,
+   "rec": 3.71,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.37,
+   "rec_td": 0.27,
+   "rec_yd": 24.85,
+   "rush_2pt": 0.04,
+   "rush_40p": 0.16,
+   "rush_td": 0.45,
+   "rush_yd": 75.8
+  },
+  "team": "KC",
+  "week": 7
+ },
+ {
+  "name": "Malik Willis",
+  "position": "QB",
+  "provider_id": "8161",
+  "stats": {
+   "fum": 0.31,
+   "fum_lost": 0.13,
+   "pass_2pt": 0.04,
+   "pass_cmp_40p": 0.32,
+   "pass_int": 0.22,
+   "pass_td": 0.73,
+   "pass_yd": 194.0,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.05,
+   "rush_td": 0.25,
+   "rush_yd": 30.11
+  },
+  "team": "MIA",
+  "week": 7
+ },
+ {
+  "name": "Christian Watson",
+  "position": "WR",
+  "provider_id": "8167",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.55,
+   "rec_2pt": 0.05,
+   "rec_40p": 0.46,
+   "rec_td": 0.7,
+   "rec_yd": 78.9,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.53
+  },
+  "team": "GB",
+  "week": 7
+ },
+ {
+  "name": "Brock Purdy",
+  "position": "QB",
+  "provider_id": "8183",
+  "stats": {
+   "fum": 0.45,
+   "fum_lost": 0.2,
+   "pass_2pt": 0.15,
+   "pass_cmp_40p": 0.47,
+   "pass_int": 1.17,
+   "pass_td": 1.96,
+   "pass_yd": 265.99,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.04,
+   "rush_td": 0.18,
+   "rush_yd": 20.15
+  },
+  "team": "SF",
+  "week": 7
+ },
+ {
+  "name": "Jaylen Warren",
+  "position": "RB",
+  "provider_id": "8228",
+  "stats": {
+   "fum": 0.16,
+   "fum_lost": 0.07,
+   "rec": 3.33,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.33,
+   "rec_td": 0.14,
+   "rec_yd": 26.08,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.15,
+   "rush_td": 0.26,
+   "rush_yd": 78.37
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Jordan Mason",
+  "position": "RB",
+  "provider_id": "8408",
+  "stats": {
+   "fum": 0.1,
+   "fum_lost": 0.04,
+   "rec": 1.03,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.1,
+   "rec_td": 0.05,
+   "rec_yd": 7.46,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.1,
+   "rush_td": 0.56,
+   "rush_yd": 47.69
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "Rashid Shaheed",
+  "position": "WR",
+  "provider_id": "8676",
+  "stats": {
+   "fum": 0.02,
+   "fum_lost": 0.01,
+   "rec": 1.99,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.2,
+   "rec_td": 0.1,
+   "rec_yd": 26.67,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.04,
+   "rush_yd": 4.16
+  },
+  "team": "SEA",
+  "week": 7
+ },
+ {
+  "name": "Jahmyr Gibbs",
+  "position": "RB",
+  "provider_id": "9221",
+  "stats": {
+   "fum": 0.23,
+   "fum_lost": 0.1,
+   "rec": 5.2,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.52,
+   "rec_td": 0.34,
+   "rec_yd": 37.5,
+   "rush_2pt": 0.07,
+   "rush_40p": 0.2,
+   "rush_td": 0.95,
+   "rush_yd": 81.19
+  },
+  "team": "DET",
+  "week": 7
+ },
+ {
+  "name": "Chase Brown",
+  "position": "RB",
+  "provider_id": "9224",
+  "stats": {
+   "fum": 0.17,
+   "fum_lost": 0.07,
+   "rec": 3.97,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.4,
+   "rec_td": 0.23,
+   "rec_yd": 22.36,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.15,
+   "rush_td": 0.38,
+   "rush_yd": 55.95
+  },
+  "team": "CIN",
+  "week": 7
+ },
+ {
+  "name": "Bryce Young",
+  "position": "QB",
+  "provider_id": "9228",
+  "stats": {
+   "fum": 0.41,
+   "fum_lost": 0.18,
+   "pass_2pt": 0.09,
+   "pass_cmp_40p": 0.38,
+   "pass_int": 0.68,
+   "pass_td": 1.64,
+   "pass_yd": 224.22,
+   "rush_2pt": 0.02,
+   "rush_40p": 0.05,
+   "rush_td": 0.26,
+   "rush_yd": 22.92
+  },
+  "team": "CAR",
+  "week": 7
+ },
+ {
+  "name": "Tucker Kraft",
+  "position": "TE",
+  "provider_id": "9484",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 4.42,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.44,
+   "rec_td": 0.35,
+   "rec_yd": 51.73
+  },
+  "team": "GB",
+  "week": 7
+ },
+ {
+  "name": "Jaxon Smith-Njigba",
+  "position": "WR",
+  "provider_id": "9488",
+  "stats": {
+   "fum": 0.07,
+   "fum_lost": 0.03,
+   "rec": 6.67,
+   "rec_2pt": 0.05,
+   "rec_40p": 0.67,
+   "rec_td": 0.87,
+   "rec_yd": 98.65,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.02,
+   "rush_yd": 1.99
+  },
+  "team": "SEA",
+  "week": 7
+ },
+ {
+  "name": "Puka Nacua",
+  "position": "WR",
+  "provider_id": "9493",
+  "stats": {
+   "fum": 0.07,
+   "fum_lost": 0.03,
+   "rec": 6.43,
+   "rec_2pt": 0.03,
+   "rec_40p": 0.64,
+   "rec_td": 0.58,
+   "rec_yd": 98.63,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.03,
+   "rush_yd": 2.89
+  },
+  "team": "LAR",
+  "week": 7
+ },
+ {
+  "name": "Josh Downs",
+  "position": "WR",
+  "provider_id": "9500",
+  "stats": {
+   "fum": 0.04,
+   "fum_lost": 0.02,
+   "rec": 3.6,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.36,
+   "rec_td": 0.14,
+   "rec_yd": 47.9,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.0,
+   "rush_yd": 0.31
+  },
+  "team": "IND",
+  "week": 7
+ },
+ {
+  "name": "DeMario Douglas",
+  "position": "WR",
+  "provider_id": "9501",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 2.45,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.24,
+   "rec_td": 0.12,
+   "rec_yd": 35.15,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.01,
+   "rush_yd": 1.6
+  },
+  "team": "NE",
+  "week": 7
+ },
+ {
+  "name": "Bijan Robinson",
+  "position": "RB",
+  "provider_id": "9509",
+  "stats": {
+   "fum": 0.21,
+   "fum_lost": 0.09,
+   "rec": 4.04,
+   "rec_2pt": 0.02,
+   "rec_40p": 0.4,
+   "rec_td": 0.3,
+   "rec_yd": 32.29,
+   "rush_2pt": 0.04,
+   "rush_40p": 0.19,
+   "rush_td": 0.75,
+   "rush_yd": 91.26
+  },
+  "team": "ATL",
+  "week": 7
+ },
+ {
+  "name": "Aaron Rodgers",
+  "position": "QB",
+  "provider_id": "96",
+  "stats": {
+   "fum": 0.42,
+   "fum_lost": 0.18,
+   "pass_2pt": 0.09,
+   "pass_cmp_40p": 0.42,
+   "pass_int": 0.28,
+   "pass_td": 2.07,
+   "pass_yd": 206.35,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.01,
+   "rush_td": 0.07,
+   "rush_yd": 6.41
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Jordan Addison",
+  "position": "WR",
+  "provider_id": "9756",
+  "stats": {
+   "fum": 0.03,
+   "fum_lost": 0.01,
+   "rec": 2.7,
+   "rec_2pt": 0.01,
+   "rec_40p": 0.27,
+   "rec_td": 0.27,
+   "rec_yd": 41.58,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.03,
+   "rush_yd": 2.52
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "Kendre Miller",
+  "position": "RB",
+  "provider_id": "9757",
+  "stats": {
+   "fum": 0.07,
+   "fum_lost": 0.03,
+   "rec": 1.81,
+   "rec_2pt": 0.0,
+   "rec_40p": 0.18,
+   "rec_td": 0.08,
+   "rec_yd": 13.28,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.05,
+   "rush_td": 0.2,
+   "rush_yd": 18.17
+  },
+  "team": "NO",
+  "week": 7
+ },
+ {
+  "name": "C.J. Stroud",
+  "position": "QB",
+  "provider_id": "9758",
+  "stats": {
+   "fum": 0.43,
+   "fum_lost": 0.19,
+   "pass_2pt": 0.07,
+   "pass_cmp_40p": 0.41,
+   "pass_int": 0.47,
+   "pass_td": 1.22,
+   "pass_yd": 227.23,
+   "rush_2pt": 0.01,
+   "rush_40p": 0.03,
+   "rush_td": 0.14,
+   "rush_yd": 15.66
+  },
+  "team": "HOU",
+  "week": 7
+ },
+ {
+  "name": "Zay Flowers",
+  "position": "WR",
+  "provider_id": "9997",
+  "stats": {
+   "fum": 0.06,
+   "fum_lost": 0.03,
+   "rec": 5.9,
+   "rec_2pt": 0.04,
+   "rec_40p": 0.59,
+   "rec_td": 0.59,
+   "rec_yd": 98.18,
+   "rush_2pt": 0.0,
+   "rush_40p": 0.0,
+   "rush_td": 0.01,
+   "rush_yd": 1.47
+  },
+  "team": "BAL",
+  "week": 7
+ },
+ {
+  "name": "Baltimore Ravens",
+  "position": "DEF",
+  "provider_id": "BAL",
+  "stats": {
+   "blk_kick": 0.05,
+   "def_td": 0.15,
+   "ff": 0.71,
+   "fum_rec": 0.51,
+   "int": 0.71,
+   "pts_allow_21_27": 1.0,
+   "sack": 2.28
+  },
+  "team": "BAL",
+  "week": 7
+ },
+ {
+  "name": "Cleveland Browns",
+  "position": "DEF",
+  "provider_id": "CLE",
+  "stats": {
+   "blk_kick": 0.08,
+   "def_td": 0.15,
+   "ff": 0.99,
+   "fum_rec": 0.61,
+   "int": 0.77,
+   "pts_allow_14_20": 1.0,
+   "sack": 2.76
+  },
+  "team": "CLE",
+  "week": 7
+ },
+ {
+  "name": "Dallas Cowboys",
+  "position": "DEF",
+  "provider_id": "DAL",
+  "stats": {
+   "blk_kick": 0.06,
+   "def_td": 0.06,
+   "ff": 0.61,
+   "fum_rec": 0.55,
+   "int": 0.73,
+   "pts_allow_21_27": 1.0,
+   "sack": 2.56,
+   "st_td": 0.06
+  },
+  "team": "DAL",
+  "week": 7
+ },
+ {
+  "name": "Denver Broncos",
+  "position": "DEF",
+  "provider_id": "DEN",
+  "stats": {
+   "blk_kick": 0.06,
+   "def_td": 0.22,
+   "ff": 0.83,
+   "fum_rec": 0.5,
+   "int": 0.77,
+   "pts_allow_14_20": 1.0,
+   "sack": 2.64
+  },
+  "team": "DEN",
+  "week": 7
+ },
+ {
+  "name": "Houston Texans",
+  "position": "DEF",
+  "provider_id": "HOU",
+  "stats": {
+   "blk_kick": 0.05,
+   "def_td": 0.21,
+   "ff": 0.8,
+   "fum_rec": 0.58,
+   "int": 0.85,
+   "pts_allow_14_20": 1.0,
+   "sack": 2.55,
+   "safe": 0.05,
+   "st_td": 0.05
+  },
+  "team": "HOU",
+  "week": 7
+ },
+ {
+  "name": "Minnesota Vikings",
+  "position": "DEF",
+  "provider_id": "MIN",
+  "stats": {
+   "blk_kick": 0.06,
+   "def_td": 0.13,
+   "ff": 0.89,
+   "fum_rec": 0.64,
+   "int": 0.83,
+   "pts_allow_14_20": 1.0,
+   "sack": 2.8,
+   "st_td": 0.06
+  },
+  "team": "MIN",
+  "week": 7
+ },
+ {
+  "name": "New York Jets",
+  "position": "DEF",
+  "provider_id": "NYJ",
+  "stats": {
+   "blk_kick": 0.09,
+   "def_td": 0.09,
+   "ff": 0.83,
+   "fum_rec": 0.64,
+   "int": 0.64,
+   "pts_allow_14_20": 1.0,
+   "sack": 3.13
+  },
+  "team": "NYJ",
+  "week": 7
+ },
+ {
+  "name": "Philadelphia Eagles",
+  "position": "DEF",
+  "provider_id": "PHI",
+  "stats": {
+   "blk_kick": 0.05,
+   "def_td": 0.19,
+   "ff": 0.68,
+   "fum_rec": 0.49,
+   "int": 0.73,
+   "pts_allow_21_27": 1.0,
+   "sack": 2.23,
+   "safe": 0.05
+  },
+  "team": "PHI",
+  "week": 7
+ },
+ {
+  "name": "Pittsburgh Steelers",
+  "position": "DEF",
+  "provider_id": "PIT",
+  "stats": {
+   "blk_kick": 0.06,
+   "def_td": 0.13,
+   "ff": 0.75,
+   "fum_rec": 0.56,
+   "int": 0.81,
+   "pts_allow_21_27": 1.0,
+   "sack": 2.63
+  },
+  "team": "PIT",
+  "week": 7
+ },
+ {
+  "name": "Seattle Seahawks",
+  "position": "DEF",
+  "provider_id": "SEA",
+  "stats": {
+   "blk_kick": 0.04,
+   "def_td": 0.17,
+   "ff": 0.63,
+   "fum_rec": 0.46,
+   "int": 0.67,
+   "pts_allow_21_27": 1.0,
+   "sack": 1.96,
+   "safe": 0.04,
+   "st_td": 0.04
+  },
+  "team": "SEA",
+  "week": 7
+ },
+ {
+  "name": "San Francisco 49ers",
+  "position": "DEF",
+  "provider_id": "SF",
+  "stats": {
+   "blk_kick": 0.07,
+   "def_td": 0.14,
+   "ff": 0.68,
+   "fum_rec": 0.61,
+   "int": 0.81,
+   "pts_allow_21_27": 1.0,
+   "sack": 2.71
+  },
+  "team": "SF",
+  "week": 7
+ },
+ {
+  "name": "Tennessee Titans",
+  "position": "DEF",
+  "provider_id": "TEN",
+  "stats": {
+   "blk_kick": 0.08,
+   "def_td": 0.08,
+   "ff": 0.81,
+   "fum_rec": 0.57,
+   "int": 0.73,
+   "pts_allow_14_20": 1.0,
+   "sack": 2.67
+  },
+  "team": "TEN",
+  "week": 7
+ }
+]

@@ -1,0 +1,3342 @@
+[
+  {
+    "action": "SET_LINEUP",
+    "ci95": [
+      0.192,
+      0.266
+    ],
+    "decision_id": "lineup-test-w7-w7",
+    "evidence": {
+      "as_set_lineup": [
+        "11564",
+        "4034",
+        "6790",
+        "8408",
+        "9488",
+        "6794",
+        "8112",
+        "9484",
+        "5859",
+        "4950",
+        "13345",
+        "11792",
+        "MIN"
+      ],
+      "availability_probabilities": [
+        "4034:0.75",
+        "8112:0.75"
+      ],
+      "best_lineup": [
+        "11564",
+        "4034",
+        "6790",
+        "8408",
+        "9488",
+        "9997",
+        "6794",
+        "9484",
+        "8112",
+        "5859",
+        "4950",
+        "11792",
+        "MIN"
+      ],
+      "delta_expected_points": 16.208312318503754,
+      "expected_points_as_set": 172.30774747583445,
+      "expected_points_best": 188.5160597943382,
+      "opponent_roster_id": "3",
+      "primary_metric": "delta_win_probability",
+      "projection_means": [
+        "11564:21.188600",
+        "11792:7.525000",
+        "13345:3.479500",
+        "4034:21.459500",
+        "4950:7.260000",
+        "5859:14.329000",
+        "6790:16.024000",
+        "6794:17.913000",
+        "8112:17.533500",
+        "8408:10.263500",
+        "9484:12.174500",
+        "9488:23.909500",
+        "9997:19.707000",
+        "MIN:8.865000"
+      ],
+      "win_probability_as_set": 0.504,
+      "win_probability_best": 0.732
+    },
+    "expected_delta": 0.228,
+    "kind": "lineup",
+    "partner_player_ids": [
+      "11564",
+      "4034",
+      "6790",
+      "8408",
+      "9488",
+      "6794",
+      "8112",
+      "9484",
+      "5859",
+      "4950",
+      "13345",
+      "11792",
+      "MIN"
+    ],
+    "player_ids": [
+      "11564",
+      "4034",
+      "6790",
+      "8408",
+      "9488",
+      "9997",
+      "6794",
+      "9484",
+      "8112",
+      "5859",
+      "4950",
+      "11792",
+      "MIN"
+    ],
+    "rationale": [
+      "as-set lineup: 11564,4034,6790,8408,9488,6794,8112,9484,5859,4950,13345,11792,MIN",
+      "best lineup: 11564,4034,6790,8408,9488,9997,6794,9484,8112,5859,4950,11792,MIN",
+      "delta_win_probability delta=0.228000 ci95=[0.192000,0.266000]",
+      "delta_expected_points=16.208312 ci95=[15.623056,16.816545]",
+      "availability: 4034:0.75,8112:0.75"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "RECOMMEND"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.2399,
+      0.31904999999999994
+    ],
+    "decision_id": "trade-test-w7-w7-13345--11632-9509",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.046,
+      "my_delta_title_probability": 0.336,
+      "projection_means": [
+        "11632:14.492500",
+        "13345:3.479500",
+        "9509:23.714500"
+      ],
+      "rival_ci95_high": -0.23990000000000009,
+      "rival_ci95_low": -0.31905,
+      "rival_delta_mean": -0.28,
+      "rival_delta_playoff_probability": -0.46,
+      "rival_delta_title_probability": -0.06,
+      "rival_roster_id": "3"
+    },
+    "expected_delta": 0.28,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11632",
+      "9509"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.280000 ci95=[0.239900,0.319050]",
+      "rival delta_expected_wins=-0.280000 ci95=[-0.319050,-0.239900]",
+      "my delta_playoff_probability=0.046000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.238,
+      0.32
+    ],
+    "decision_id": "trade-test-w7-w7-13345--11646-9509",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.048,
+      "my_delta_title_probability": 0.36,
+      "projection_means": [
+        "11646:15.401500",
+        "13345:3.479500",
+        "9509:23.714500"
+      ],
+      "rival_ci95_high": -0.238,
+      "rival_ci95_low": -0.32,
+      "rival_delta_mean": -0.28,
+      "rival_delta_playoff_probability": -0.48,
+      "rival_delta_title_probability": -0.06,
+      "rival_roster_id": "3"
+    },
+    "expected_delta": 0.28,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11646",
+      "9509"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.280000 ci95=[0.238000,0.320000]",
+      "rival delta_expected_wins=-0.280000 ci95=[-0.320000,-0.238000]",
+      "my delta_playoff_probability=0.048000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.21,
+      0.284
+    ],
+    "decision_id": "trade-test-w7-w7-13345--9509",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.29,
+      "projection_means": [
+        "13345:3.479500",
+        "9509:23.714500"
+      ],
+      "rival_ci95_high": -0.21,
+      "rival_ci95_low": -0.284,
+      "rival_delta_mean": -0.248,
+      "rival_delta_playoff_probability": -0.352,
+      "rival_delta_title_probability": -0.06,
+      "rival_roster_id": "3"
+    },
+    "expected_delta": 0.248,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9509"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.248000 ci95=[0.210000,0.284000]",
+      "rival delta_expected_wins=-0.248000 ci95=[-0.284000,-0.210000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.21,
+      0.284
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--9509",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.29,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "9509:23.714500"
+      ],
+      "rival_ci95_high": -0.21,
+      "rival_ci95_low": -0.284,
+      "rival_delta_mean": -0.248,
+      "rival_delta_playoff_probability": -0.352,
+      "rival_delta_title_probability": -0.06,
+      "rival_roster_id": "3"
+    },
+    "expected_delta": 0.248,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9509"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.248000 ci95=[0.210000,0.284000]",
+      "rival delta_expected_wins=-0.248000 ci95=[-0.284000,-0.210000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.192,
+      0.266
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7569-9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.428,
+      "projection_means": [
+        "13345:3.479500",
+        "7569:17.650500",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.5,
+      "rival_ci95_low": -0.588,
+      "rival_delta_mean": -0.542,
+      "rival_delta_playoff_probability": -0.528,
+      "rival_delta_title_probability": -0.16,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.228,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7569",
+      "9221"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.228000 ci95=[0.192000,0.266000]",
+      "rival delta_expected_wins=-0.542000 ci95=[-0.588000,-0.500000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.192,
+      0.266
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--7569-9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.428,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "7569:17.650500",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.48895000000000005,
+      "rival_ci95_low": -0.576,
+      "rival_delta_mean": -0.532,
+      "rival_delta_playoff_probability": -0.522,
+      "rival_delta_title_probability": -0.16,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.228,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7569",
+      "9221"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.228000 ci95=[0.192000,0.266000]",
+      "rival delta_expected_wins=-0.532000 ci95=[-0.576000,-0.488950]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.18495,
+      0.26
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8146-9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.44,
+      "projection_means": [
+        "13345:3.479500",
+        "8146:17.512500",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.492,
+      "rival_ci95_low": -0.576,
+      "rival_delta_mean": -0.53,
+      "rival_delta_playoff_probability": -0.528,
+      "rival_delta_title_probability": -0.16,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.222,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8146",
+      "9221"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.222000 ci95=[0.184950,0.260000]",
+      "rival delta_expected_wins=-0.530000 ci95=[-0.576000,-0.492000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.18495,
+      0.26
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--8146-9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.438,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "8146:17.512500",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.468,
+      "rival_ci95_low": -0.558,
+      "rival_delta_mean": -0.51,
+      "rival_delta_playoff_probability": -0.51,
+      "rival_delta_title_probability": -0.16,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.222,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8146",
+      "9221"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.222000 ci95=[0.184950,0.260000]",
+      "rival delta_expected_wins=-0.510000 ci95=[-0.558000,-0.468000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.178,
+      0.25
+    ],
+    "decision_id": "trade-test-w7-w7-13345-8408--9509",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.036,
+      "my_delta_title_probability": 0.234,
+      "projection_means": [
+        "13345:3.479500",
+        "8408:10.263500",
+        "9509:23.714500"
+      ],
+      "rival_ci95_high": -0.178,
+      "rival_ci95_low": -0.25,
+      "rival_delta_mean": -0.212,
+      "rival_delta_playoff_probability": -0.208,
+      "rival_delta_title_probability": -0.056,
+      "rival_roster_id": "3"
+    },
+    "expected_delta": 0.212,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9509"
+    ],
+    "player_ids": [
+      "13345",
+      "8408"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.212000 ci95=[0.178000,0.250000]",
+      "rival delta_expected_wins=-0.212000 ci95=[-0.250000,-0.178000]",
+      "my delta_playoff_probability=0.036000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.178,
+      0.25
+    ],
+    "decision_id": "trade-test-w7-w7-8408--9509",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.036,
+      "my_delta_title_probability": 0.234,
+      "projection_means": [
+        "8408:10.263500",
+        "9509:23.714500"
+      ],
+      "rival_ci95_high": -0.178,
+      "rival_ci95_low": -0.25,
+      "rival_delta_mean": -0.212,
+      "rival_delta_playoff_probability": -0.208,
+      "rival_delta_title_probability": -0.056,
+      "rival_roster_id": "3"
+    },
+    "expected_delta": 0.212,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9509"
+    ],
+    "player_ids": [
+      "8408"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.212000 ci95=[0.178000,0.250000]",
+      "rival delta_expected_wins=-0.212000 ci95=[-0.250000,-0.178000]",
+      "my delta_playoff_probability=0.036000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.176,
+      0.244
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8228",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.03,
+      "my_delta_title_probability": 0.16,
+      "projection_means": [
+        "13345:3.479500",
+        "8228:16.932500"
+      ],
+      "rival_ci95_high": -0.176,
+      "rival_ci95_low": -0.244,
+      "rival_delta_mean": -0.21,
+      "rival_delta_playoff_probability": -0.216,
+      "rival_delta_title_probability": -0.048,
+      "rival_roster_id": "3"
+    },
+    "expected_delta": 0.21,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8228"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.210000 ci95=[0.176000,0.244000]",
+      "rival delta_expected_wins=-0.210000 ci95=[-0.244000,-0.176000]",
+      "my delta_playoff_probability=0.030000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.174,
+      0.24104999999999996
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7547-8150",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.462,
+      "projection_means": [
+        "13345:3.479500",
+        "7547:20.752000",
+        "8150:20.390500"
+      ],
+      "rival_ci95_high": -0.484,
+      "rival_ci95_low": -0.566,
+      "rival_delta_mean": -0.524,
+      "rival_delta_playoff_probability": -0.362,
+      "rival_delta_title_probability": -0.356,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.208,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7547",
+      "8150"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.208000 ci95=[0.174000,0.241050]",
+      "rival delta_expected_wins=-0.524000 ci95=[-0.566000,-0.484000]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.17495,
+      0.242
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7547-8151",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.442,
+      "projection_means": [
+        "13345:3.479500",
+        "7547:20.752000",
+        "8151:19.176000"
+      ],
+      "rival_ci95_high": -0.4549500000000001,
+      "rival_ci95_low": -0.538,
+      "rival_delta_mean": -0.494,
+      "rival_delta_playoff_probability": -0.31,
+      "rival_delta_title_probability": -0.352,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.208,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7547",
+      "8151"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.208000 ci95=[0.174950,0.242000]",
+      "rival delta_expected_wins=-0.494000 ci95=[-0.538000,-0.454950]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.172,
+      0.242
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8130-9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.426,
+      "projection_means": [
+        "13345:3.479500",
+        "8130:16.422000",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.4649500000000001,
+      "rival_ci95_low": -0.552,
+      "rival_delta_mean": -0.504,
+      "rival_delta_playoff_probability": -0.506,
+      "rival_delta_title_probability": -0.16,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.208,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8130",
+      "9221"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.208000 ci95=[0.172000,0.242000]",
+      "rival delta_expected_wins=-0.504000 ci95=[-0.552000,-0.464950]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.174,
+      0.24104999999999996
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--7547-8150",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.46,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "7547:20.752000",
+        "8150:20.390500"
+      ],
+      "rival_ci95_high": -0.414,
+      "rival_ci95_low": -0.494,
+      "rival_delta_mean": -0.454,
+      "rival_delta_playoff_probability": -0.288,
+      "rival_delta_title_probability": -0.35,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.208,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7547",
+      "8150"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.208000 ci95=[0.174000,0.241050]",
+      "rival delta_expected_wins=-0.454000 ci95=[-0.494000,-0.414000]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.17495,
+      0.242
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--7547-8151",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.438,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "7547:20.752000",
+        "8151:19.176000"
+      ],
+      "rival_ci95_high": -0.378,
+      "rival_ci95_low": -0.462,
+      "rival_delta_mean": -0.418,
+      "rival_delta_playoff_probability": -0.24,
+      "rival_delta_title_probability": -0.348,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.208,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7547",
+      "8151"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.208000 ci95=[0.174950,0.242000]",
+      "rival delta_expected_wins=-0.418000 ci95=[-0.462000,-0.378000]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.172,
+      0.238
+    ],
+    "decision_id": "trade-test-w7-w7-13345--3198-9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.344,
+      "projection_means": [
+        "13345:3.479500",
+        "3198:17.637000",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.50095,
+      "rival_ci95_low": -0.586,
+      "rival_delta_mean": -0.542,
+      "rival_delta_playoff_probability": -0.572,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.206,
+    "kind": "trade",
+    "partner_player_ids": [
+      "3198",
+      "9493"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.206000 ci95=[0.172000,0.238000]",
+      "rival delta_expected_wins=-0.542000 ci95=[-0.586000,-0.500950]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.172,
+      0.238
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--3198-9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.344,
+      "projection_means": [
+        "13345:3.479500",
+        "3198:17.637000",
+        "4950:7.260000",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.442,
+      "rival_ci95_low": -0.528,
+      "rival_delta_mean": -0.484,
+      "rival_delta_playoff_probability": -0.504,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.206,
+    "kind": "trade",
+    "partner_player_ids": [
+      "3198",
+      "9493"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.206000 ci95=[0.172000,0.238000]",
+      "rival delta_expected_wins=-0.484000 ci95=[-0.528000,-0.442000]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.172,
+      0.238
+    ],
+    "decision_id": "trade-test-w7-w7-4950--3198-9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.344,
+      "projection_means": [
+        "3198:17.637000",
+        "4950:7.260000",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.442,
+      "rival_ci95_low": -0.528,
+      "rival_delta_mean": -0.484,
+      "rival_delta_playoff_probability": -0.504,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.206,
+    "kind": "trade",
+    "partner_player_ids": [
+      "3198",
+      "9493"
+    ],
+    "player_ids": [
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.206000 ci95=[0.172000,0.238000]",
+      "rival delta_expected_wins=-0.484000 ci95=[-0.528000,-0.442000]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.164,
+      0.234
+    ],
+    "decision_id": "trade-test-w7-w7-13345--6813-7547",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.45,
+      "projection_means": [
+        "13345:3.479500",
+        "6813:18.186500",
+        "7547:20.752000"
+      ],
+      "rival_ci95_high": -0.426,
+      "rival_ci95_low": -0.504,
+      "rival_delta_mean": -0.464,
+      "rival_delta_playoff_probability": -0.308,
+      "rival_delta_title_probability": -0.352,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.198,
+    "kind": "trade",
+    "partner_player_ids": [
+      "6813",
+      "7547"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.198000 ci95=[0.164000,0.234000]",
+      "rival delta_expected_wins=-0.464000 ci95=[-0.504000,-0.426000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.166,
+      0.232
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8150-8151",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.442,
+      "projection_means": [
+        "13345:3.479500",
+        "8150:20.390500",
+        "8151:19.176000"
+      ],
+      "rival_ci95_high": -0.438,
+      "rival_ci95_low": -0.524,
+      "rival_delta_mean": -0.48,
+      "rival_delta_playoff_probability": -0.312,
+      "rival_delta_title_probability": -0.354,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.198,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8150",
+      "8151"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.198000 ci95=[0.166000,0.232000]",
+      "rival delta_expected_wins=-0.480000 ci95=[-0.524000,-0.438000]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.166,
+      0.232
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--8150-8151",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.04,
+      "my_delta_title_probability": 0.438,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "8150:20.390500",
+        "8151:19.176000"
+      ],
+      "rival_ci95_high": -0.38,
+      "rival_ci95_low": -0.462,
+      "rival_delta_mean": -0.422,
+      "rival_delta_playoff_probability": -0.244,
+      "rival_delta_title_probability": -0.346,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.198,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8150",
+      "8151"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.198000 ci95=[0.166000,0.232000]",
+      "rival delta_expected_wins=-0.422000 ci95=[-0.462000,-0.380000]",
+      "my delta_playoff_probability=0.040000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.156,
+      0.22104999999999997
+    ],
+    "decision_id": "trade-test-w7-w7-13345--3198-6786",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.04,
+      "my_delta_title_probability": 0.298,
+      "projection_means": [
+        "13345:3.479500",
+        "3198:17.637000",
+        "6786:18.329000"
+      ],
+      "rival_ci95_high": -0.464,
+      "rival_ci95_low": -0.552,
+      "rival_delta_mean": -0.508,
+      "rival_delta_playoff_probability": -0.536,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.19,
+    "kind": "trade",
+    "partner_player_ids": [
+      "3198",
+      "6786"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.190000 ci95=[0.156000,0.221050]",
+      "rival delta_expected_wins=-0.508000 ci95=[-0.552000,-0.464000]",
+      "my delta_playoff_probability=0.040000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.154,
+      0.222
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7588-8167",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.036,
+      "my_delta_title_probability": 0.294,
+      "projection_means": [
+        "13345:3.479500",
+        "7588:17.493000",
+        "8167:17.840500"
+      ],
+      "rival_ci95_high": -0.222,
+      "rival_ci95_low": -0.298,
+      "rival_delta_mean": -0.262,
+      "rival_delta_playoff_probability": -0.36,
+      "rival_delta_title_probability": 0.0,
+      "rival_roster_id": "6"
+    },
+    "expected_delta": 0.188,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7588",
+      "8167"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.188000 ci95=[0.154000,0.222000]",
+      "rival delta_expected_wins=-0.262000 ci95=[-0.298000,-0.222000]",
+      "my delta_playoff_probability=0.036000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.15495,
+      0.222
+    ],
+    "decision_id": "trade-test-w7-w7-13345--9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.354,
+      "projection_means": [
+        "13345:3.479500",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.288,
+      "rival_ci95_low": -0.372,
+      "rival_delta_mean": -0.328,
+      "rival_delta_playoff_probability": -0.282,
+      "rival_delta_title_probability": -0.154,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.188,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9221"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.188000 ci95=[0.154950,0.222000]",
+      "rival delta_expected_wins=-0.328000 ci95=[-0.372000,-0.288000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.15495,
+      0.222
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.044,
+      "my_delta_title_probability": 0.354,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.288,
+      "rival_ci95_low": -0.372,
+      "rival_delta_mean": -0.328,
+      "rival_delta_playoff_probability": -0.282,
+      "rival_delta_title_probability": -0.154,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.188,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9221"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.188000 ci95=[0.154950,0.222000]",
+      "rival delta_expected_wins=-0.328000 ci95=[-0.372000,-0.288000]",
+      "my delta_playoff_probability=0.044000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.14695,
+      0.214
+    ],
+    "decision_id": "trade-test-w7-w7-13345--6813-8150",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.048,
+      "my_delta_title_probability": 0.43,
+      "projection_means": [
+        "13345:3.479500",
+        "6813:18.186500",
+        "8150:20.390500"
+      ],
+      "rival_ci95_high": -0.438,
+      "rival_ci95_low": -0.52,
+      "rival_delta_mean": -0.476,
+      "rival_delta_playoff_probability": -0.306,
+      "rival_delta_title_probability": -0.352,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.182,
+    "kind": "trade",
+    "partner_player_ids": [
+      "6813",
+      "8150"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.182000 ci95=[0.146950,0.214000]",
+      "rival delta_expected_wins=-0.476000 ci95=[-0.520000,-0.438000]",
+      "my delta_playoff_probability=0.048000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.148,
+      0.216
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--6786-9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.046,
+      "my_delta_title_probability": 0.342,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "6786:18.329000",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.4629500000000001,
+      "rival_ci95_low": -0.55,
+      "rival_delta_mean": -0.506,
+      "rival_delta_playoff_probability": -0.526,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.18,
+    "kind": "trade",
+    "partner_player_ids": [
+      "6786",
+      "9493"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.180000 ci95=[0.148000,0.216000]",
+      "rival delta_expected_wins=-0.506000 ci95=[-0.550000,-0.462950]",
+      "my delta_playoff_probability=0.046000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.148,
+      0.216
+    ],
+    "decision_id": "trade-test-w7-w7-4950--6786-9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.046,
+      "my_delta_title_probability": 0.342,
+      "projection_means": [
+        "4950:7.260000",
+        "6786:18.329000",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.4629500000000001,
+      "rival_ci95_low": -0.55,
+      "rival_delta_mean": -0.506,
+      "rival_delta_playoff_probability": -0.526,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.18,
+    "kind": "trade",
+    "partner_player_ids": [
+      "6786",
+      "9493"
+    ],
+    "player_ids": [
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.180000 ci95=[0.148000,0.216000]",
+      "rival delta_expected_wins=-0.506000 ci95=[-0.550000,-0.462950]",
+      "my delta_playoff_probability=0.046000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.142,
+      0.20904999999999996
+    ],
+    "decision_id": "trade-test-w7-w7-13345--11584-7564",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.048,
+      "my_delta_title_probability": 0.316,
+      "projection_means": [
+        "11584:16.850500",
+        "13345:3.479500",
+        "7564:19.227500"
+      ],
+      "rival_ci95_high": -0.13695000000000004,
+      "rival_ci95_low": -0.202,
+      "rival_delta_mean": -0.17,
+      "rival_delta_playoff_probability": -0.452,
+      "rival_delta_title_probability": -0.044,
+      "rival_roster_id": "8"
+    },
+    "expected_delta": 0.174,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11584",
+      "7564"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.174000 ci95=[0.142000,0.209050]",
+      "rival delta_expected_wins=-0.170000 ci95=[-0.202000,-0.136950]",
+      "my delta_playoff_probability=0.048000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.14,
+      0.20504999999999995
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8167-9224",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.246,
+      "projection_means": [
+        "13345:3.479500",
+        "8167:17.840500",
+        "9224:15.740500"
+      ],
+      "rival_ci95_high": -0.224,
+      "rival_ci95_low": -0.3,
+      "rival_delta_mean": -0.262,
+      "rival_delta_playoff_probability": -0.36,
+      "rival_delta_title_probability": 0.0,
+      "rival_roster_id": "6"
+    },
+    "expected_delta": 0.172,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8167",
+      "9224"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.172000 ci95=[0.140000,0.205050]",
+      "rival delta_expected_wins=-0.262000 ci95=[-0.300000,-0.224000]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.136,
+      0.2
+    ],
+    "decision_id": "trade-test-w7-w7-13345-8408--9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.296,
+      "projection_means": [
+        "13345:3.479500",
+        "8408:10.263500",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.16295000000000004,
+      "rival_ci95_low": -0.232,
+      "rival_delta_mean": -0.198,
+      "rival_delta_playoff_probability": -0.166,
+      "rival_delta_title_probability": -0.15,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.168,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9221"
+    ],
+    "player_ids": [
+      "13345",
+      "8408"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.168000 ci95=[0.136000,0.200000]",
+      "rival delta_expected_wins=-0.198000 ci95=[-0.232000,-0.162950]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.136,
+      0.2
+    ],
+    "decision_id": "trade-test-w7-w7-8408--9221",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.042,
+      "my_delta_title_probability": 0.296,
+      "projection_means": [
+        "8408:10.263500",
+        "9221:26.336000"
+      ],
+      "rival_ci95_high": -0.16295000000000004,
+      "rival_ci95_low": -0.232,
+      "rival_delta_mean": -0.198,
+      "rival_delta_playoff_probability": -0.166,
+      "rival_delta_title_probability": -0.15,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.168,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9221"
+    ],
+    "player_ids": [
+      "8408"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.168000 ci95=[0.136000,0.200000]",
+      "rival delta_expected_wins=-0.198000 ci95=[-0.232000,-0.162950]",
+      "my delta_playoff_probability=0.042000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.12,
+      0.188
+    ],
+    "decision_id": "trade-test-w7-w7-13345--11604-8144",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.04,
+      "my_delta_title_probability": 0.262,
+      "projection_means": [
+        "11604:17.228500",
+        "13345:3.479500",
+        "8144:17.992000"
+      ],
+      "rival_ci95_high": -0.094,
+      "rival_ci95_low": -0.15,
+      "rival_delta_mean": -0.12,
+      "rival_delta_playoff_probability": -0.346,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.152,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11604",
+      "8144"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.152000 ci95=[0.120000,0.188000]",
+      "rival delta_expected_wins=-0.120000 ci95=[-0.150000,-0.094000]",
+      "my delta_playoff_probability=0.040000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.12,
+      0.18504999999999996
+    ],
+    "decision_id": "trade-test-w7-w7-13345--9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.246,
+      "projection_means": [
+        "13345:3.479500",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.26,
+      "rival_ci95_low": -0.34,
+      "rival_delta_mean": -0.298,
+      "rival_delta_playoff_probability": -0.312,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.152,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9493"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.152000 ci95=[0.120000,0.185050]",
+      "rival delta_expected_wins=-0.298000 ci95=[-0.340000,-0.260000]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.12,
+      0.188
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--11604-8144",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.26,
+      "projection_means": [
+        "11604:17.228500",
+        "13345:3.479500",
+        "4950:7.260000",
+        "8144:17.992000"
+      ],
+      "rival_ci95_high": -0.088,
+      "rival_ci95_low": -0.14105,
+      "rival_delta_mean": -0.112,
+      "rival_delta_playoff_probability": -0.316,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.152,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11604",
+      "8144"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.152000 ci95=[0.120000,0.188000]",
+      "rival delta_expected_wins=-0.112000 ci95=[-0.141050,-0.088000]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.12,
+      0.18504999999999996
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.246,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.26,
+      "rival_ci95_low": -0.34,
+      "rival_delta_mean": -0.298,
+      "rival_delta_playoff_probability": -0.312,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.152,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9493"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.152000 ci95=[0.120000,0.185050]",
+      "rival delta_expected_wins=-0.298000 ci95=[-0.340000,-0.260000]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.12,
+      0.18504999999999996
+    ],
+    "decision_id": "trade-test-w7-w7-4950--9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.246,
+      "projection_means": [
+        "4950:7.260000",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.26,
+      "rival_ci95_low": -0.34,
+      "rival_delta_mean": -0.298,
+      "rival_delta_playoff_probability": -0.312,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.152,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9493"
+    ],
+    "player_ids": [
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.152000 ci95=[0.120000,0.185050]",
+      "rival delta_expected_wins=-0.298000 ci95=[-0.340000,-0.260000]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.118,
+      0.178
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7547",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.322,
+      "projection_means": [
+        "13345:3.479500",
+        "7547:20.752000"
+      ],
+      "rival_ci95_high": -0.15895000000000004,
+      "rival_ci95_low": -0.234,
+      "rival_delta_mean": -0.196,
+      "rival_delta_playoff_probability": -0.078,
+      "rival_delta_title_probability": -0.284,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.148,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7547"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.148000 ci95=[0.118000,0.178000]",
+      "rival delta_expected_wins=-0.196000 ci95=[-0.234000,-0.158950]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.118,
+      0.178
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--7547",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.326,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "7547:20.752000"
+      ],
+      "rival_ci95_high": -0.186,
+      "rival_ci95_low": -0.25105,
+      "rival_delta_mean": -0.216,
+      "rival_delta_playoff_probability": -0.086,
+      "rival_delta_title_probability": -0.288,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.148,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7547"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.148000 ci95=[0.118000,0.178000]",
+      "rival delta_expected_wins=-0.216000 ci95=[-0.251050,-0.186000]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.118,
+      0.178
+    ],
+    "decision_id": "trade-test-w7-w7-4950--7547",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.326,
+      "projection_means": [
+        "4950:7.260000",
+        "7547:20.752000"
+      ],
+      "rival_ci95_high": -0.186,
+      "rival_ci95_low": -0.25105,
+      "rival_delta_mean": -0.216,
+      "rival_delta_playoff_probability": -0.086,
+      "rival_delta_title_probability": -0.288,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.148,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7547"
+    ],
+    "player_ids": [
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.148000 ci95=[0.118000,0.178000]",
+      "rival delta_expected_wins=-0.216000 ci95=[-0.251050,-0.186000]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.116,
+      0.17704999999999996
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7611-8144",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.036,
+      "my_delta_title_probability": 0.23,
+      "projection_means": [
+        "13345:3.479500",
+        "7611:14.073000",
+        "8144:17.992000"
+      ],
+      "rival_ci95_high": -0.084,
+      "rival_ci95_low": -0.138,
+      "rival_delta_mean": -0.11,
+      "rival_delta_playoff_probability": -0.314,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.144,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7611",
+      "8144"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.144000 ci95=[0.116000,0.177050]",
+      "rival delta_expected_wins=-0.110000 ci95=[-0.138000,-0.084000]",
+      "my delta_playoff_probability=0.036000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.1,
+      0.156
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8151",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.032,
+      "my_delta_title_probability": 0.284,
+      "projection_means": [
+        "13345:3.479500",
+        "8151:19.176000"
+      ],
+      "rival_ci95_high": -0.14695000000000003,
+      "rival_ci95_low": -0.212,
+      "rival_delta_mean": -0.18,
+      "rival_delta_playoff_probability": -0.064,
+      "rival_delta_title_probability": -0.26,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.13,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8151"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.130000 ci95=[0.100000,0.156000]",
+      "rival delta_expected_wins=-0.180000 ci95=[-0.212000,-0.146950]",
+      "my delta_playoff_probability=0.032000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.1,
+      0.156
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--8151",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.032,
+      "my_delta_title_probability": 0.286,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "8151:19.176000"
+      ],
+      "rival_ci95_high": -0.142,
+      "rival_ci95_low": -0.202,
+      "rival_delta_mean": -0.172,
+      "rival_delta_playoff_probability": -0.058,
+      "rival_delta_title_probability": -0.268,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.13,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8151"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.130000 ci95=[0.100000,0.156000]",
+      "rival delta_expected_wins=-0.172000 ci95=[-0.202000,-0.142000]",
+      "my delta_playoff_probability=0.032000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.09695000000000001,
+      0.15504999999999997
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8150",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.034,
+      "my_delta_title_probability": 0.334,
+      "projection_means": [
+        "13345:3.479500",
+        "8150:20.390500"
+      ],
+      "rival_ci95_high": -0.15485000000000013,
+      "rival_ci95_low": -0.222,
+      "rival_delta_mean": -0.19,
+      "rival_delta_playoff_probability": -0.068,
+      "rival_delta_title_probability": -0.286,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.128,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8150"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.128000 ci95=[0.096950,0.155050]",
+      "rival delta_expected_wins=-0.190000 ci95=[-0.222000,-0.154850]",
+      "my delta_playoff_probability=0.034000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.09695000000000001,
+      0.15504999999999997
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--8150",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.034,
+      "my_delta_title_probability": 0.334,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "8150:20.390500"
+      ],
+      "rival_ci95_high": -0.17695000000000002,
+      "rival_ci95_low": -0.242,
+      "rival_delta_mean": -0.21,
+      "rival_delta_playoff_probability": -0.068,
+      "rival_delta_title_probability": -0.282,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.128,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8150"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.128000 ci95=[0.096950,0.155050]",
+      "rival delta_expected_wins=-0.210000 ci95=[-0.242000,-0.176950]",
+      "my delta_playoff_probability=0.034000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.098,
+      0.156
+    ],
+    "decision_id": "trade-test-w7-w7-13345--6813",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.03,
+      "my_delta_title_probability": 0.266,
+      "projection_means": [
+        "13345:3.479500",
+        "6813:18.186500"
+      ],
+      "rival_ci95_high": -0.136,
+      "rival_ci95_low": -0.2,
+      "rival_delta_mean": -0.168,
+      "rival_delta_playoff_probability": -0.054,
+      "rival_delta_title_probability": -0.25,
+      "rival_roster_id": "7"
+    },
+    "expected_delta": 0.126,
+    "kind": "trade",
+    "partner_player_ids": [
+      "6813"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.126000 ci95=[0.098000,0.156000]",
+      "rival delta_expected_wins=-0.168000 ci95=[-0.200000,-0.136000]",
+      "my delta_playoff_probability=0.030000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.09295,
+      0.154
+    ],
+    "decision_id": "trade-test-w7-w7-13345--6786",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.034,
+      "my_delta_title_probability": 0.194,
+      "projection_means": [
+        "13345:3.479500",
+        "6786:18.329000"
+      ],
+      "rival_ci95_high": -0.18495000000000003,
+      "rival_ci95_low": -0.258,
+      "rival_delta_mean": -0.22,
+      "rival_delta_playoff_probability": -0.222,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.124,
+    "kind": "trade",
+    "partner_player_ids": [
+      "6786"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.124000 ci95=[0.092950,0.154000]",
+      "rival delta_expected_wins=-0.220000 ci95=[-0.258000,-0.184950]",
+      "my delta_playoff_probability=0.034000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.096,
+      0.154
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8144",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.034,
+      "my_delta_title_probability": 0.172,
+      "projection_means": [
+        "13345:3.479500",
+        "8144:17.992000"
+      ],
+      "rival_ci95_high": -0.04,
+      "rival_ci95_low": -0.08,
+      "rival_delta_mean": -0.06,
+      "rival_delta_playoff_probability": -0.162,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.124,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8144"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.124000 ci95=[0.096000,0.154000]",
+      "rival delta_expected_wins=-0.060000 ci95=[-0.080000,-0.040000]",
+      "my delta_playoff_probability=0.034000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.09295,
+      0.154
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--6786",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.034,
+      "my_delta_title_probability": 0.194,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "6786:18.329000"
+      ],
+      "rival_ci95_high": -0.18495000000000003,
+      "rival_ci95_low": -0.258,
+      "rival_delta_mean": -0.22,
+      "rival_delta_playoff_probability": -0.222,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.124,
+    "kind": "trade",
+    "partner_player_ids": [
+      "6786"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.124000 ci95=[0.092950,0.154000]",
+      "rival delta_expected_wins=-0.220000 ci95=[-0.258000,-0.184950]",
+      "my delta_playoff_probability=0.034000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.096,
+      0.154
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--8144",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.034,
+      "my_delta_title_probability": 0.172,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "8144:17.992000"
+      ],
+      "rival_ci95_high": -0.04,
+      "rival_ci95_low": -0.08,
+      "rival_delta_mean": -0.06,
+      "rival_delta_playoff_probability": -0.162,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.124,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8144"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.124000 ci95=[0.096000,0.154000]",
+      "rival delta_expected_wins=-0.060000 ci95=[-0.080000,-0.040000]",
+      "my delta_playoff_probability=0.034000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.096,
+      0.154
+    ],
+    "decision_id": "trade-test-w7-w7-4950--8144",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.034,
+      "my_delta_title_probability": 0.172,
+      "projection_means": [
+        "4950:7.260000",
+        "8144:17.992000"
+      ],
+      "rival_ci95_high": -0.04,
+      "rival_ci95_low": -0.08,
+      "rival_delta_mean": -0.06,
+      "rival_delta_playoff_probability": -0.162,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.124,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8144"
+    ],
+    "player_ids": [
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.124000 ci95=[0.096000,0.154000]",
+      "rival delta_expected_wins=-0.060000 ci95=[-0.080000,-0.040000]",
+      "my delta_playoff_probability=0.034000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.092,
+      0.148
+    ],
+    "decision_id": "trade-test-w7-w7-13345--8167",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.032,
+      "my_delta_title_probability": 0.162,
+      "projection_means": [
+        "13345:3.479500",
+        "8167:17.840500"
+      ],
+      "rival_ci95_high": -0.14095000000000005,
+      "rival_ci95_low": -0.208,
+      "rival_delta_mean": -0.176,
+      "rival_delta_playoff_probability": -0.256,
+      "rival_delta_title_probability": 0.0,
+      "rival_roster_id": "6"
+    },
+    "expected_delta": 0.12,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8167"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.120000 ci95=[0.092000,0.148000]",
+      "rival delta_expected_wins=-0.176000 ci95=[-0.208000,-0.140950]",
+      "my delta_playoff_probability=0.032000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.092,
+      0.148
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--8167",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.032,
+      "my_delta_title_probability": 0.162,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "8167:17.840500"
+      ],
+      "rival_ci95_high": -0.11,
+      "rival_ci95_low": -0.172,
+      "rival_delta_mean": -0.14,
+      "rival_delta_playoff_probability": -0.21,
+      "rival_delta_title_probability": 0.0,
+      "rival_roster_id": "6"
+    },
+    "expected_delta": 0.12,
+    "kind": "trade",
+    "partner_player_ids": [
+      "8167"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.120000 ci95=[0.092000,0.148000]",
+      "rival delta_expected_wins=-0.140000 ci95=[-0.172000,-0.110000]",
+      "my delta_playoff_probability=0.032000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.09,
+      0.146
+    ],
+    "decision_id": "trade-test-w7-w7-13345--3198",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.03,
+      "my_delta_title_probability": 0.172,
+      "projection_means": [
+        "13345:3.479500",
+        "3198:17.637000"
+      ],
+      "rival_ci95_high": -0.16895000000000004,
+      "rival_ci95_low": -0.23704999999999998,
+      "rival_delta_mean": -0.202,
+      "rival_delta_playoff_probability": -0.21,
+      "rival_delta_title_probability": -0.012,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.118,
+    "kind": "trade",
+    "partner_player_ids": [
+      "3198"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.118000 ci95=[0.090000,0.146000]",
+      "rival delta_expected_wins=-0.202000 ci95=[-0.237050,-0.168950]",
+      "my delta_playoff_probability=0.030000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.092,
+      0.15
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7564",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.206,
+      "projection_means": [
+        "13345:3.479500",
+        "7564:19.227500"
+      ],
+      "rival_ci95_high": -0.08495000000000004,
+      "rival_ci95_low": -0.14105,
+      "rival_delta_mean": -0.114,
+      "rival_delta_playoff_probability": -0.216,
+      "rival_delta_title_probability": -0.036,
+      "rival_roster_id": "8"
+    },
+    "expected_delta": 0.118,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7564"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.118000 ci95=[0.092000,0.150000]",
+      "rival delta_expected_wins=-0.114000 ci95=[-0.141050,-0.084950]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.092,
+      0.15
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--7564",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.206,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "7564:19.227500"
+      ],
+      "rival_ci95_high": -0.08495000000000004,
+      "rival_ci95_low": -0.14105,
+      "rival_delta_mean": -0.114,
+      "rival_delta_playoff_probability": -0.216,
+      "rival_delta_title_probability": -0.036,
+      "rival_roster_id": "8"
+    },
+    "expected_delta": 0.118,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7564"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.118000 ci95=[0.092000,0.150000]",
+      "rival delta_expected_wins=-0.114000 ci95=[-0.141050,-0.084950]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.092,
+      0.15
+    ],
+    "decision_id": "trade-test-w7-w7-4950--7564",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.038,
+      "my_delta_title_probability": 0.206,
+      "projection_means": [
+        "4950:7.260000",
+        "7564:19.227500"
+      ],
+      "rival_ci95_high": -0.08495000000000004,
+      "rival_ci95_low": -0.14105,
+      "rival_delta_mean": -0.114,
+      "rival_delta_playoff_probability": -0.216,
+      "rival_delta_title_probability": -0.036,
+      "rival_roster_id": "8"
+    },
+    "expected_delta": 0.118,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7564"
+    ],
+    "player_ids": [
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.118000 ci95=[0.092000,0.150000]",
+      "rival delta_expected_wins=-0.114000 ci95=[-0.141050,-0.084950]",
+      "my delta_playoff_probability=0.038000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.086,
+      0.14304999999999995
+    ],
+    "decision_id": "trade-test-w7-w7-13345--11584",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.032,
+      "my_delta_title_probability": 0.166,
+      "projection_means": [
+        "11584:16.850500",
+        "13345:3.479500"
+      ],
+      "rival_ci95_high": -0.06895000000000005,
+      "rival_ci95_low": -0.12009999999999998,
+      "rival_delta_mean": -0.094,
+      "rival_delta_playoff_probability": -0.164,
+      "rival_delta_title_probability": -0.038,
+      "rival_roster_id": "8"
+    },
+    "expected_delta": 0.114,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11584"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.114000 ci95=[0.086000,0.143050]",
+      "rival delta_expected_wins=-0.094000 ci95=[-0.120100,-0.068950]",
+      "my delta_playoff_probability=0.032000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.08495,
+      0.14104999999999995
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7588",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.03,
+      "my_delta_title_probability": 0.164,
+      "projection_means": [
+        "13345:3.479500",
+        "7588:17.493000"
+      ],
+      "rival_ci95_high": -0.15,
+      "rival_ci95_low": -0.222,
+      "rival_delta_mean": -0.188,
+      "rival_delta_playoff_probability": -0.262,
+      "rival_delta_title_probability": 0.0,
+      "rival_roster_id": "6"
+    },
+    "expected_delta": 0.112,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7588"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.112000 ci95=[0.084950,0.141050]",
+      "rival delta_expected_wins=-0.188000 ci95=[-0.222000,-0.150000]",
+      "my delta_playoff_probability=0.030000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.08495,
+      0.14104999999999995
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--7588",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.03,
+      "my_delta_title_probability": 0.164,
+      "projection_means": [
+        "13345:3.479500",
+        "4950:7.260000",
+        "7588:17.493000"
+      ],
+      "rival_ci95_high": -0.142,
+      "rival_ci95_low": -0.21105,
+      "rival_delta_mean": -0.176,
+      "rival_delta_playoff_probability": -0.25,
+      "rival_delta_title_probability": 0.0,
+      "rival_roster_id": "6"
+    },
+    "expected_delta": 0.112,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7588"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.112000 ci95=[0.084950,0.141050]",
+      "rival delta_expected_wins=-0.176000 ci95=[-0.211050,-0.142000]",
+      "my delta_playoff_probability=0.030000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.082,
+      0.13304999999999997
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7569",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.036,
+      "my_delta_title_probability": 0.218,
+      "projection_means": [
+        "13345:3.479500",
+        "7569:17.650500"
+      ],
+      "rival_ci95_high": -0.10695000000000005,
+      "rival_ci95_low": -0.164,
+      "rival_delta_mean": -0.134,
+      "rival_delta_playoff_probability": -0.092,
+      "rival_delta_title_probability": -0.128,
+      "rival_roster_id": "5"
+    },
+    "expected_delta": 0.108,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7569"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.108000 ci95=[0.082000,0.133050]",
+      "rival delta_expected_wins=-0.134000 ci95=[-0.164000,-0.106950]",
+      "my delta_playoff_probability=0.036000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.08,
+      0.13504999999999998
+    ],
+    "decision_id": "trade-test-w7-w7-13345--9224",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.026,
+      "my_delta_title_probability": 0.132,
+      "projection_means": [
+        "13345:3.479500",
+        "9224:15.740500"
+      ],
+      "rival_ci95_high": -0.122,
+      "rival_ci95_low": -0.18705,
+      "rival_delta_mean": -0.156,
+      "rival_delta_playoff_probability": -0.216,
+      "rival_delta_title_probability": 0.0,
+      "rival_roster_id": "6"
+    },
+    "expected_delta": 0.108,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9224"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.108000 ci95=[0.080000,0.135050]",
+      "rival delta_expected_wins=-0.156000 ci95=[-0.187050,-0.122000]",
+      "my delta_playoff_probability=0.026000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.078,
+      0.13104999999999997
+    ],
+    "decision_id": "trade-test-w7-w7-8408--9493",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.024,
+      "my_delta_title_probability": 0.124,
+      "projection_means": [
+        "8408:10.263500",
+        "9493:21.989000"
+      ],
+      "rival_ci95_high": -0.204,
+      "rival_ci95_low": -0.278,
+      "rival_delta_mean": -0.24,
+      "rival_delta_playoff_probability": -0.248,
+      "rival_delta_title_probability": -0.01,
+      "rival_roster_id": "4"
+    },
+    "expected_delta": 0.104,
+    "kind": "trade",
+    "partner_player_ids": [
+      "9493"
+    ],
+    "player_ids": [
+      "8408"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.104000 ci95=[0.078000,0.131050]",
+      "rival delta_expected_wins=-0.240000 ci95=[-0.278000,-0.204000]",
+      "my delta_playoff_probability=0.024000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.07695,
+      0.126
+    ],
+    "decision_id": "trade-test-w7-w7-13345--11604",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.032,
+      "my_delta_title_probability": 0.17,
+      "projection_means": [
+        "11604:17.228500",
+        "13345:3.479500"
+      ],
+      "rival_ci95_high": -0.03895000000000005,
+      "rival_ci95_low": -0.08,
+      "rival_delta_mean": -0.06,
+      "rival_delta_playoff_probability": -0.144,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.102,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11604"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.102000 ci95=[0.076950,0.126000]",
+      "rival delta_expected_wins=-0.060000 ci95=[-0.080000,-0.038950]",
+      "my delta_playoff_probability=0.032000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.076,
+      0.128
+    ],
+    "decision_id": "trade-test-w7-w7-13345--12527",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.03,
+      "my_delta_title_probability": 0.144,
+      "projection_means": [
+        "12527:16.116500",
+        "13345:3.479500"
+      ],
+      "rival_ci95_high": -0.07,
+      "rival_ci95_low": -0.118,
+      "rival_delta_mean": -0.094,
+      "rival_delta_playoff_probability": -0.146,
+      "rival_delta_title_probability": -0.036,
+      "rival_roster_id": "8"
+    },
+    "expected_delta": 0.102,
+    "kind": "trade",
+    "partner_player_ids": [
+      "12527"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.102000 ci95=[0.076000,0.128000]",
+      "rival delta_expected_wins=-0.094000 ci95=[-0.118000,-0.070000]",
+      "my delta_playoff_probability=0.030000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.07695,
+      0.126
+    ],
+    "decision_id": "trade-test-w7-w7-13345-4950--11604",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.032,
+      "my_delta_title_probability": 0.17,
+      "projection_means": [
+        "11604:17.228500",
+        "13345:3.479500",
+        "4950:7.260000"
+      ],
+      "rival_ci95_high": -0.03895000000000005,
+      "rival_ci95_low": -0.08,
+      "rival_delta_mean": -0.06,
+      "rival_delta_playoff_probability": -0.144,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.102,
+    "kind": "trade",
+    "partner_player_ids": [
+      "11604"
+    ],
+    "player_ids": [
+      "13345",
+      "4950"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.102000 ci95=[0.076950,0.126000]",
+      "rival delta_expected_wins=-0.060000 ci95=[-0.080000,-0.038950]",
+      "my delta_playoff_probability=0.032000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "NEEDS_OVERPAY",
+    "ci95": [
+      0.064,
+      0.114
+    ],
+    "decision_id": "trade-test-w7-w7-13345--7611",
+    "evidence": {
+      "label": "NEEDS_OVERPAY",
+      "my_delta_playoff_probability": 0.028,
+      "my_delta_title_probability": 0.128,
+      "projection_means": [
+        "13345:3.479500",
+        "7611:14.073000"
+      ],
+      "rival_ci95_high": -0.022950000000000047,
+      "rival_ci95_low": -0.05905,
+      "rival_delta_mean": -0.04,
+      "rival_delta_playoff_probability": -0.108,
+      "rival_delta_title_probability": -0.008,
+      "rival_roster_id": "2"
+    },
+    "expected_delta": 0.088,
+    "kind": "trade",
+    "partner_player_ids": [
+      "7611"
+    ],
+    "player_ids": [
+      "13345"
+    ],
+    "rationale": [
+      "label=NEEDS_OVERPAY",
+      "my delta_expected_wins=0.088000 ci95=[0.064000,0.114000]",
+      "rival delta_expected_wins=-0.040000 ci95=[-0.059050,-0.022950]",
+      "my delta_playoff_probability=0.028000"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 11576 DROP 13345",
+    "ci95": [
+      0.022,
+      0.07
+    ],
+    "decision_id": "waiver-test-w7-w7-11576-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.014,
+      "delta_title_probability": 0.084,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 4.6095000000000255,
+      "projected_mean_gain": 8.389999999999999,
+      "projection_means": [
+        "11576:11.869500",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.046,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "11576"
+    ],
+    "rationale": [
+      "add 11576 drop 13345",
+      "delta_expected_wins=0.046000 ci95=[0.022000,0.070000]",
+      "delta_playoff_probability=0.014000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "RECOMMEND"
+  },
+  {
+    "action": "ADD 5012 DROP 13345",
+    "ci95": [
+      0.016,
+      0.05904999999999996
+    ],
+    "decision_id": "waiver-test-w7-w7-5012-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.01,
+      "delta_title_probability": 0.066,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 3.1674999999999898,
+      "projected_mean_gain": 6.948,
+      "projection_means": [
+        "5012:10.427500",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.036,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "5012"
+    ],
+    "rationale": [
+      "add 5012 drop 13345",
+      "delta_expected_wins=0.036000 ci95=[0.016000,0.059050]",
+      "delta_playoff_probability=0.010000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0",
+      "conflict=drop 13345 already accepted in waiver-test-w7-w7-11576-13345"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 9756 DROP 13345",
+    "ci95": [
+      0.01,
+      0.05
+    ],
+    "decision_id": "waiver-test-w7-w7-9756-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.002,
+      "delta_title_probability": 0.034,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 1.6500000000000057,
+      "projected_mean_gain": 5.4305,
+      "projection_means": [
+        "9756:8.910000",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.03,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "9756"
+    ],
+    "rationale": [
+      "add 9756 drop 13345",
+      "delta_expected_wins=0.030000 ci95=[0.010000,0.050000]",
+      "delta_playoff_probability=0.002000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0",
+      "conflict=drop 13345 already accepted in waiver-test-w7-w7-11576-13345"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 3214 DROP 13345",
+    "ci95": [
+      0.008,
+      0.048
+    ],
+    "decision_id": "waiver-test-w7-w7-3214-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.012,
+      "delta_title_probability": 0.04,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 2.4085000000000036,
+      "projected_mean_gain": 6.189,
+      "projection_means": [
+        "3214:9.668500",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.028,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "3214"
+    ],
+    "rationale": [
+      "add 3214 drop 13345",
+      "delta_expected_wins=0.028000 ci95=[0.008000,0.048000]",
+      "delta_playoff_probability=0.012000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0",
+      "conflict=drop 13345 already accepted in waiver-test-w7-w7-11576-13345"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 5001 DROP 13345",
+    "ci95": [
+      0.0,
+      0.044
+    ],
+    "decision_id": "waiver-test-w7-w7-5001-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.004,
+      "delta_title_probability": 0.01,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 1.5345000000000084,
+      "projected_mean_gain": 5.3149999999999995,
+      "projection_means": [
+        "5001:8.794500",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.022,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "5001"
+    ],
+    "rationale": [
+      "add 5001 drop 13345",
+      "delta_expected_wins=0.022000 ci95=[0.000000,0.044000]",
+      "delta_playoff_probability=0.004000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 5045 DROP 13345",
+    "ci95": [
+      -0.004,
+      0.04
+    ],
+    "decision_id": "waiver-test-w7-w7-5045-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.002,
+      "delta_title_probability": 0.036,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 2.428500000000014,
+      "projected_mean_gain": 6.209,
+      "projection_means": [
+        "5045:9.688500",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.018,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "5045"
+    ],
+    "rationale": [
+      "add 5045 drop 13345",
+      "delta_expected_wins=0.018000 ci95=[-0.004000,0.040000]",
+      "delta_playoff_probability=0.002000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 5995 DROP 13345",
+    "ci95": [
+      -0.009049999999999997,
+      0.04
+    ],
+    "decision_id": "waiver-test-w7-w7-5995-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": -0.006,
+      "delta_title_probability": -0.02,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 0.12999999999999545,
+      "projected_mean_gain": 3.9105000000000008,
+      "projection_means": [
+        "5995:7.390000",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.016,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "5995"
+    ],
+    "rationale": [
+      "add 5995 drop 13345",
+      "delta_expected_wins=0.016000 ci95=[-0.009050,0.040000]",
+      "delta_playoff_probability=-0.006000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 13296 DROP 13345",
+    "ci95": [
+      -0.004,
+      0.032
+    ],
+    "decision_id": "waiver-test-w7-w7-13296-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": -0.002,
+      "delta_title_probability": 0.01,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 0.44249999999999545,
+      "projected_mean_gain": 4.223,
+      "projection_means": [
+        "13296:7.702500",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.014,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "13296"
+    ],
+    "rationale": [
+      "add 13296 drop 13345",
+      "delta_expected_wins=0.014000 ci95=[-0.004000,0.032000]",
+      "delta_playoff_probability=-0.002000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 4454 DROP 13345",
+    "ci95": [
+      -0.005049999999999997,
+      0.034
+    ],
+    "decision_id": "waiver-test-w7-w7-4454-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.0,
+      "delta_title_probability": 0.024,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 0.9120000000000061,
+      "projected_mean_gain": 4.692500000000001,
+      "projection_means": [
+        "4454:8.172000",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.014,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "4454"
+    ],
+    "rationale": [
+      "add 4454 drop 13345",
+      "delta_expected_wins=0.014000 ci95=[-0.005050,0.034000]",
+      "delta_playoff_probability=0.000000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  },
+  {
+    "action": "ADD 4993 DROP 13345",
+    "ci95": [
+      -0.008,
+      0.034
+    ],
+    "decision_id": "waiver-test-w7-w7-4993-13345",
+    "evidence": {
+      "bid_amount": "POLICY_INPUT_REQUIRED",
+      "blocked_candidates": 0.0,
+      "candidates_considered": 45.0,
+      "delta_playoff_probability": 0.008,
+      "delta_title_probability": 0.026,
+      "legal_moves_considered": 17.0,
+      "projected_lineup_gain": 1.123500000000007,
+      "projected_mean_gain": 4.904,
+      "projection_means": [
+        "4993:8.383500",
+        "13345:3.479500"
+      ],
+      "simulated_moves": 17.0
+    },
+    "expected_delta": 0.014,
+    "kind": "waiver",
+    "partner_player_ids": [
+      "13345"
+    ],
+    "player_ids": [
+      "4993"
+    ],
+    "rationale": [
+      "add 4993 drop 13345",
+      "delta_expected_wins=0.014000 ci95=[-0.008000,0.034000]",
+      "delta_playoff_probability=0.008000",
+      "FAAB bid_amount=POLICY_INPUT_REQUIRED",
+      "candidates_considered=45 legal_moves=17 simulated=17 blocked=0"
+    ],
+    "run_id": "weekly-test-w7-s1",
+    "snapshot_id": "test-w7",
+    "status": "HOLD"
+  }
+]
