@@ -25,6 +25,7 @@ from ffkb.eval.backtest import (
     BACKTEST_SAMPLES,
     _evaluate_games,
     _evaluate_live_decision,
+    _evaluate_realized_wins,
     _evaluate_regret,
     _pick_legacy_point_policy,
     _pick_written_rule,
@@ -35,6 +36,20 @@ from ffkb.model.distribution import DistributionModel
 from tests.unit.model.test_model import make_artifact
 
 WEEK = 7
+REALIZED_KEYS = (
+    "realized_wins",
+    "realized_losses",
+    "realized_ties",
+    "forgone_win_regret",
+    "win_evaluated_rosters",
+)
+REALIZED_POLICIES = (
+    "legacy_point_policy",
+    "live_selector",
+    "written_rule",
+    "sleeper_raw",
+    "live_decision",
+)
 CREATED_AT = datetime(2026, 10, 25, 12, 0, tzinfo=UTC)
 
 
@@ -565,3 +580,378 @@ def test_game_evaluation_uses_fixed_starters_and_expected_margin() -> None:
     assert row["prob"] == pytest.approx(0.5)
     assert row["margin"] == pytest.approx(1.0)
     assert row["outcome"] == pytest.approx(1.0)
+
+
+def _realized_fixture(
+    groups: list[tuple[int, str, str, str]],
+    actual: dict[str, float],
+    *,
+    means: dict[str, float] | None = None,
+    starters: dict[int, list[str]] | None = None,
+    matchup_rosters: set[int] | None = None,
+) -> tuple[Snapshot, dict[str, Any]]:
+    resolved_means = dict(means or {})
+    players: list[Player] = []
+    rosters: list[Roster] = []
+    matchups: list[Matchup] = []
+    projections: dict[str, PlayerWeekProjection] = {}
+    next_roster_id = 1
+    for matchup_id, pick, bench, opp in groups:
+        offense_id = next_roster_id
+        defense_id = next_roster_id + 1
+        next_roster_id += 2
+        offense_starters = starters.get(offense_id, [pick]) if starters else [pick]
+        opp_bench = f"{opp}_bench"
+        players.extend(
+            [
+                _make_player(pick, team=f"T{offense_id}"),
+                _make_player(bench, team=f"T{offense_id}"),
+                _make_player(opp, team=f"T{defense_id}"),
+                _make_player(opp_bench, team=f"T{defense_id}"),
+            ]
+        )
+        rosters.append(
+            Roster(
+                roster_id=offense_id,
+                owner_id=f"o{offense_id}",
+                player_ids=[pick, bench],
+                starters=offense_starters,
+            )
+        )
+        rosters.append(
+            Roster(
+                roster_id=defense_id,
+                owner_id=f"o{defense_id}",
+                player_ids=[opp, opp_bench],
+                starters=[opp],
+            )
+        )
+        if matchup_rosters is None or offense_id in matchup_rosters:
+            matchups.append(
+                Matchup(
+                    week=WEEK,
+                    roster_id=offense_id,
+                    matchup_id=matchup_id,
+                    players=[pick, bench],
+                    starters=offense_starters,
+                    players_points={},
+                )
+            )
+        if matchup_rosters is None or defense_id in matchup_rosters:
+            matchups.append(
+                Matchup(
+                    week=WEEK,
+                    roster_id=defense_id,
+                    matchup_id=matchup_id,
+                    players=[opp, opp_bench],
+                    starters=[opp],
+                    players_points={},
+                )
+            )
+        for player_id, default in (
+            (pick, 20.0),
+            (bench, 11.0),
+            (opp, 10.0),
+            (opp_bench, 5.0),
+        ):
+            projections[player_id] = _make_projection(
+                player_id, resolved_means.get(player_id, default)
+            )
+    snapshot = _make_snapshot(players, rosters, matchups=matchups, actual_points=actual)
+    return snapshot, projections
+
+
+def _flat_draws(snapshot: Snapshot, projections: dict[str, Any]) -> np.ndarray:
+    return np.array(
+        [[float(projections[pid].mean) for pid in sorted(snapshot.players)]],
+        dtype=np.float64,
+    )
+
+
+def test_realized_wins_counts_win_loss_tie_separately() -> None:
+    groups = [
+        (1, "w_pick", "w_bench", "w_opp"),
+        (2, "l_pick", "l_bench", "l_opp"),
+        (3, "t_pick", "t_bench", "t_opp"),
+    ]
+    actual = {
+        "w_pick": 20.0,
+        "w_bench": 2.0,
+        "w_opp": 10.0,
+        "l_pick": 5.0,
+        "l_bench": 2.0,
+        "l_opp": 10.0,
+        "t_pick": 10.0,
+        "t_bench": 2.0,
+        "t_opp": 10.0,
+    }
+    snapshot, projections = _realized_fixture(groups, actual)
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    first = _evaluate_realized_wins(snapshot, projections, model, 17)
+    second = _evaluate_realized_wins(snapshot, projections, model, 17)
+    for key in REALIZED_KEYS:
+        assert set(first[key]) == set(REALIZED_POLICIES)
+    assert first == second
+    assert first["realized_wins"]["legacy_point_policy"] == 2
+    assert first["realized_losses"]["legacy_point_policy"] == 2
+    assert first["realized_ties"]["legacy_point_policy"] == 2
+    assert first["win_evaluated_rosters"]["legacy_point_policy"] == 6
+    assert first["forgone_win_regret"]["legacy_point_policy"] == pytest.approx(0.0)
+    assert first["forgone_win_evaluated_rosters"]["legacy_point_policy"] == 2
+    assert first["win_evaluated_rosters"]["live_decision"] == 0
+    assert first["realized_wins"]["live_decision"] == 0
+
+
+def test_realized_forgone_win_regret_full_on_loss_with_optimal_win() -> None:
+    snapshot, projections = _realized_fixture(
+        [(1, "g_pick", "g_bench", "g_opp")],
+        {"g_pick": 5.0, "g_bench": 30.0, "g_opp": 10.0},
+    )
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    result = _evaluate_realized_wins(snapshot, projections, model, 17)
+    assert result["realized_losses"]["legacy_point_policy"] == 1
+    assert result["realized_wins"]["legacy_point_policy"] == 1
+    assert result["win_evaluated_rosters"]["legacy_point_policy"] == 2
+    assert result["forgone_win_evaluated_rosters"]["legacy_point_policy"] == 1
+    assert result["forgone_win_regret"]["legacy_point_policy"] == pytest.approx(1.0)
+
+
+def test_realized_forgone_win_regret_half_on_tie_with_optimal_win() -> None:
+    snapshot, projections = _realized_fixture(
+        [(1, "g_pick", "g_bench", "g_opp")],
+        {"g_pick": 10.0, "g_bench": 30.0, "g_opp": 10.0},
+    )
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    result = _evaluate_realized_wins(snapshot, projections, model, 17)
+    assert result["realized_ties"]["legacy_point_policy"] == 2
+    assert result["win_evaluated_rosters"]["legacy_point_policy"] == 2
+    assert result["forgone_win_evaluated_rosters"]["legacy_point_policy"] == 1
+    assert result["forgone_win_regret"]["legacy_point_policy"] == pytest.approx(0.5)
+
+
+def test_realized_forgone_win_regret_zero_when_optimal_loses_or_ties() -> None:
+    groups = [
+        (1, "a_pick", "a_bench", "a_opp"),
+        (2, "b_pick", "b_bench", "b_opp"),
+    ]
+    actual = {
+        "a_pick": 5.0,
+        "a_bench": 8.0,
+        "a_opp": 10.0,
+        "b_pick": 10.0,
+        "b_bench": 9.0,
+        "b_opp": 10.0,
+    }
+    snapshot, projections = _realized_fixture(groups, actual)
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    result = _evaluate_realized_wins(snapshot, projections, model, 17)
+    assert result["realized_losses"]["legacy_point_policy"] == 1
+    assert result["realized_ties"]["legacy_point_policy"] == 2
+    assert result["realized_wins"]["legacy_point_policy"] == 1
+    assert result["win_evaluated_rosters"]["legacy_point_policy"] == 4
+    assert result["forgone_win_evaluated_rosters"]["legacy_point_policy"] == 2
+    assert result["forgone_win_regret"]["legacy_point_policy"] == pytest.approx(0.0)
+
+
+def test_realized_opponent_score_uses_as_set_starters() -> None:
+    snapshot, projections = _realized_fixture(
+        [(1, "a_pick", "a_bench", "a_opp")],
+        {"a_pick": 20.0, "a_bench": 2.0, "a_opp": 5.0, "a_opp_bench": 50.0},
+    )
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    result = _evaluate_realized_wins(snapshot, projections, model, 17)
+    assert result["realized_wins"]["legacy_point_policy"] == 1
+    assert result["realized_losses"]["legacy_point_policy"] == 1
+    assert result["win_evaluated_rosters"]["legacy_point_policy"] == 2
+    assert result["forgone_win_evaluated_rosters"]["legacy_point_policy"] == 1
+    assert result["forgone_win_regret"]["legacy_point_policy"] == pytest.approx(1.0)
+
+
+def test_realized_wins_exclude_incomplete_cases_and_count_evaluated() -> None:
+    groups = [
+        (1, "m_pick", "m_bench", "m_opp"),
+        (2, "n_pick", "n_bench", "n_opp"),
+        (3, "o_pick", "o_bench", "o_opp"),
+        (4, "p_pick", "p_bench", "p_opp"),
+    ]
+    actual = {
+        "m_pick": 20.0,
+        "m_bench": 2.0,
+        "m_opp": 10.0,
+        "n_pick": 20.0,
+        "n_bench": 2.0,
+        "o_bench": 2.0,
+        "o_opp": 10.0,
+        "p_pick": 20.0,
+        "p_bench": 2.0,
+        "p_opp": 10.0,
+    }
+    snapshot, projections = _realized_fixture(
+        groups,
+        actual,
+        starters={5: ["o_pick"]},
+        matchup_rosters={1, 3, 4, 5, 6, 7, 8},
+    )
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    result = _evaluate_realized_wins(snapshot, projections, model, 17)
+    for policy in ("legacy_point_policy", "live_selector", "written_rule", "sleeper_raw"):
+        assert result["win_evaluated_rosters"][policy] == 2
+        assert result["realized_wins"][policy] == 1
+        assert result["realized_losses"][policy] == 1
+        assert result["realized_ties"][policy] == 0
+        assert result["forgone_win_evaluated_rosters"][policy] == 0
+        assert result["forgone_win_regret"][policy] == pytest.approx(0.0)
+
+
+def test_realized_wins_exclude_roster_with_missing_bench_actual() -> None:
+    snapshot, projections = _realized_fixture(
+        [(1, "b_pick", "b_bench", "b_opp")],
+        {"b_pick": 5.0, "b_opp": 10.0, "b_opp_bench": 2.0},
+    )
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    result = _evaluate_realized_wins(snapshot, projections, model, 17)
+    for policy in ("legacy_point_policy", "live_selector", "written_rule", "sleeper_raw"):
+        assert result["win_evaluated_rosters"][policy] == 2
+        assert result["realized_wins"][policy] == 1
+        assert result["realized_losses"][policy] == 1
+        assert result["forgone_win_evaluated_rosters"][policy] == 0
+        assert result["forgone_win_regret"][policy] == pytest.approx(0.0)
+
+
+def test_realized_wins_shares_live_selector_lineup_with_regret(monkeypatch: Any) -> None:
+    snapshot, projections = _realized_fixture(
+        [(1, "s_pick", "s_bench", "s_opp")],
+        {"s_pick": 20.0, "s_bench": 2.0, "s_opp": 10.0},
+    )
+    model: Any = _FixedDrawsModel(_flat_draws(snapshot, projections))
+    real = select_lineup
+    calls: list[tuple[Any, np.ndarray, np.ndarray | None]] = []
+
+    def spy(
+        lineups: list[Any],
+        draws: np.ndarray,
+        lineup_player_ids: list[str],
+        opponent_scores: np.ndarray | None,
+    ) -> Any:
+        picked = real(lineups, draws, lineup_player_ids, opponent_scores)
+        calls.append(
+            (
+                picked,
+                np.array(draws).copy(),
+                None if opponent_scores is None else np.array(opponent_scores).copy(),
+            )
+        )
+        return picked
+
+    monkeypatch.setattr("ffkb.eval.backtest.select_lineup", spy)
+    _evaluate_regret(snapshot, projections, model, 17)
+    regret_calls = calls.copy()
+    calls.clear()
+    _evaluate_realized_wins(snapshot, projections, model, 17)
+    realized_calls = calls.copy()
+    assert len(regret_calls) == len(realized_calls) == 2
+    for (regret_pick, regret_draws, regret_scores), (
+        realized_pick,
+        realized_draws,
+        realized_scores,
+    ) in zip(regret_calls, realized_calls, strict=True):
+        assert regret_pick == realized_pick
+        assert np.array_equal(regret_draws, realized_draws)
+        if realized_scores is None:
+            assert regret_scores is None
+        else:
+            assert regret_scores is not None
+            assert np.array_equal(regret_scores, realized_scores)
+
+
+def test_realized_live_decision_uses_executed_lineups() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    live = _evaluate_live_decision(snapshot, _deterministic_model(), 99)
+    result = _evaluate_realized_wins(snapshot, {}, _deterministic_model(), 99, live)
+    assert result["realized_wins"]["live_decision"] == 1
+    assert result["realized_losses"]["live_decision"] == 1
+    assert result["win_evaluated_rosters"]["live_decision"] == 2
+    assert result["forgone_win_evaluated_rosters"]["live_decision"] == 1
+    assert result["forgone_win_regret"]["live_decision"] == pytest.approx(0.0)
+
+
+def test_realized_live_decision_forgone_regret_on_hold_loss() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=0.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 0.0, "q_bench": 20.0, "opp_q": 10.0},
+    )
+    live = _evaluate_live_decision(snapshot, _deterministic_model(), 99)
+    assert live.statuses[1] == "HOLD"
+    assert live.executed[1] == ["q_set"]
+    result = _evaluate_realized_wins(snapshot, {}, _deterministic_model(), 99, live)
+    assert result["realized_losses"]["live_decision"] == 1
+    assert result["realized_wins"]["live_decision"] == 1
+    assert result["win_evaluated_rosters"]["live_decision"] == 2
+    assert result["forgone_win_evaluated_rosters"]["live_decision"] == 1
+    assert result["forgone_win_regret"]["live_decision"] == pytest.approx(1.0)
+
+
+def test_realized_live_decision_excludes_blocked_rosters() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        set_status="OUT",
+        bench_status="OUT",
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    live = _evaluate_live_decision(snapshot, _deterministic_model(), 99)
+    assert live.statuses[1] == "BLOCKED"
+    result = _evaluate_realized_wins(snapshot, {}, _deterministic_model(), 99, live)
+    assert result["win_evaluated_rosters"]["live_decision"] == 1
+    assert result["realized_losses"]["live_decision"] == 1
+    assert result["realized_wins"]["live_decision"] == 0
+    assert result["forgone_win_evaluated_rosters"]["live_decision"] == 1
+
+
+def test_realized_metrics_do_not_change_chosen_lineups() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    model = _deterministic_model()
+    first = _evaluate_live_decision(snapshot, model, 99)
+    other = snapshot.model_copy(
+        update={"actual_points": {"q_set": 3.0, "q_bench": 5.0, "opp_q": 4.0}}
+    )
+    second = _evaluate_live_decision(other, model, 99)
+    assert first.executed == second.executed
+    assert first.statuses == second.statuses
+    result_first = _evaluate_realized_wins(snapshot, {}, model, 99, first)
+    result_second = _evaluate_realized_wins(other, {}, model, 99, second)
+    assert result_first["win_evaluated_rosters"] == result_second["win_evaluated_rosters"]
+    assert result_first["realized_wins"]["live_decision"] == 1
+    assert result_first["realized_losses"]["live_decision"] == 1
+    assert result_second["realized_wins"]["live_decision"] == 2
+    assert result_second["realized_losses"]["live_decision"] == 0
+
+
+def test_run_backtest_reports_realized_win_metrics(tmp_path: Path) -> None:
+    fixture = Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "backtest"
+    payload = json.loads((fixture / "dataset.json").read_text())
+    payload["evaluation_weeks"] = [5]
+    payload["snapshots"] = {"5": "snapshots/week5"}
+    (tmp_path / "dataset.json").write_text(json.dumps(payload))
+    shutil.copytree(fixture / "snapshots" / "week5", tmp_path / "snapshots" / "week5")
+    result = run_backtest(tmp_path)
+    for key in REALIZED_KEYS:
+        assert set(result.metrics[key]) == set(REALIZED_POLICIES)
+    assert result.metrics["win_evaluated_rosters"]["legacy_point_policy"] > 0

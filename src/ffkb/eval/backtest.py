@@ -29,6 +29,21 @@ from ffkb.model.distribution import DistributionModel, standard_normal_ppf
 from ffkb.model.projection import availability_probability, build_projections
 
 BACKTEST_SAMPLES = 600
+REALIZED_POLICIES = (
+    "legacy_point_policy",
+    "live_selector",
+    "written_rule",
+    "sleeper_raw",
+    "live_decision",
+)
+REALIZED_KEYS = (
+    "realized_wins",
+    "realized_losses",
+    "realized_ties",
+    "forgone_win_regret",
+    "win_evaluated_rosters",
+    "forgone_win_evaluated_rosters",
+)
 
 
 @dataclass
@@ -313,6 +328,141 @@ def _evaluate_games(
     return rows
 
 
+def _opponent_score_draws(
+    snapshot: Snapshot,
+    opponent: Any,
+    projections: dict[str, Any],
+    policy_values: dict[str, float],
+    draws: np.ndarray,
+    index: dict[str, int],
+) -> np.ndarray | None:
+    opponent_roster = next(
+        (item for item in snapshot.rosters if item.roster_id == opponent.roster_id), None
+    )
+    if opponent_roster is None:
+        return None
+    opponent_eligible = set(_eligible_player_ids(snapshot, opponent_roster, projections))
+    opponent_lineups = legal_lineups(opponent_roster.player_ids, snapshot.players, snapshot.league)
+    available_opponent_lineups = [
+        lineup
+        for lineup in opponent_lineups
+        if all(pid in opponent_eligible for pid in lineup.player_ids)
+    ]
+    if available_opponent_lineups:
+        opponent_lineups = available_opponent_lineups
+    if not opponent_lineups:
+        return None
+    opponent_lineup = max(
+        opponent_lineups,
+        key=lambda lineup: _lineup_cost(lineup.player_ids, policy_values),
+    )
+    columns = [index[pid] for pid in opponent_lineup.player_ids if pid in index]
+    return draws[:, columns].sum(axis=1)
+
+
+def _opponent_matchup(snapshot: Snapshot, roster_id: int) -> Any | None:
+    matchup = next(
+        (
+            item
+            for item in snapshot.matchups
+            if item.roster_id == roster_id and item.week == snapshot.week
+        ),
+        None,
+    )
+    if matchup is None or matchup.matchup_id is None:
+        return None
+    return next(
+        (
+            item
+            for item in snapshot.matchups
+            if item.week == snapshot.week
+            and item.matchup_id == matchup.matchup_id
+            and item.roster_id != roster_id
+        ),
+        None,
+    )
+
+
+def _evaluate_realized_wins(
+    snapshot: Snapshot,
+    projections: dict[str, Any],
+    model: DistributionModel,
+    seed: int,
+    live: LiveDecisionResult | None = None,
+) -> dict[str, dict[str, float]]:
+    counts: dict[str, dict[str, float]] = {
+        key: {policy: 0.0 for policy in REALIZED_POLICIES} for key in REALIZED_KEYS
+    }
+    player_ids = sorted(snapshot.players)
+    index = {pid: i for i, pid in enumerate(player_ids)}
+    draws = model.sample(snapshot, projections, BACKTEST_SAMPLES, seed)
+    means = {pid: projection.mean for pid, projection in projections.items()}
+    policy_values = _projection_values(projections)
+    sleeper = _projection_values(projections, source="sleeper")
+    availability = {
+        pid: max(float(projection.availability_probability), 0.0)
+        for pid, projection in projections.items()
+    }
+    executed = dict(live.executed) if live is not None else {}
+    selections: list[tuple[Any, dict[str, tuple[str, ...]], Any, list[Any]]] = []
+    for roster in snapshot.rosters:
+        opponent = _opponent_matchup(snapshot, roster.roster_id)
+        if opponent is None or not roster.starters or not opponent.starters:
+            continue
+        chosen: dict[str, tuple[str, ...]] = {}
+        all_lineups = legal_lineups(roster.player_ids, snapshot.players, snapshot.league)
+        if not all_lineups:
+            continue
+        eligible = set(_eligible_player_ids(snapshot, roster, projections))
+        lineups = [
+            lineup for lineup in all_lineups if all(pid in eligible for pid in lineup.player_ids)
+        ]
+        if lineups:
+            opponent_scores = _opponent_score_draws(
+                snapshot, opponent, projections, policy_values, draws, index
+            )
+            chosen["legacy_point_policy"] = _pick_legacy_point_policy(
+                lineups, policy_values
+            ).player_ids
+            chosen["live_selector"] = select_lineup(
+                lineups, draws, player_ids, opponent_scores
+            ).player_ids
+            chosen["written_rule"] = _pick_written_rule(
+                lineups, means, tuple(roster.starters), availability
+            ).player_ids
+            chosen["sleeper_raw"] = _pick_sleeper_raw(lineups, sleeper).player_ids
+        if roster.roster_id in executed:
+            chosen["live_decision"] = tuple(executed[roster.roster_id])
+        selections.append((roster, chosen, opponent, all_lineups))
+    actual = snapshot.actual_points
+    for roster, chosen, opponent, all_lineups in selections:
+        if any(pid not in actual for pid in opponent.starters):
+            continue
+        opponent_actual = sum(float(actual[pid]) for pid in opponent.starters)
+        roster_complete = all(pid in actual for pid in roster.player_ids)
+        for policy, chosen_ids in chosen.items():
+            if any(pid not in actual for pid in chosen_ids):
+                continue
+            chosen_score = _lineup_cost(chosen_ids, actual)
+            counts["win_evaluated_rosters"][policy] += 1
+            if chosen_score > opponent_actual:
+                counts["realized_wins"][policy] += 1
+                continue
+            if chosen_score < opponent_actual:
+                counts["realized_losses"][policy] += 1
+                regret_delta = 1.0
+            else:
+                counts["realized_ties"][policy] += 1
+                regret_delta = 0.5
+            if not roster_complete:
+                continue
+            counts["forgone_win_evaluated_rosters"][policy] += 1
+            actual_optimal = max(_lineup_cost(lineup.player_ids, actual) for lineup in all_lineups)
+            if actual_optimal > opponent_actual:
+                counts["forgone_win_regret"][policy] += regret_delta
+    return counts
+
+
 def _evaluate_regret(
     snapshot: Snapshot,
     projections: dict[str, Any],
@@ -367,32 +517,11 @@ def _evaluate_regret(
             ),
             None,
         )
-        opponent_scores = None
-        if opponent is not None:
-            opponent_roster = next(
-                (item for item in snapshot.rosters if item.roster_id == opponent.roster_id), None
-            )
-            if opponent_roster is not None:
-                opponent_eligible = set(
-                    _eligible_player_ids(snapshot, opponent_roster, projections)
-                )
-                opponent_lineups = legal_lineups(
-                    opponent_roster.player_ids, snapshot.players, snapshot.league
-                )
-                available_opponent_lineups = [
-                    lineup
-                    for lineup in opponent_lineups
-                    if all(pid in opponent_eligible for pid in lineup.player_ids)
-                ]
-                if available_opponent_lineups:
-                    opponent_lineups = available_opponent_lineups
-                if opponent_lineups:
-                    opponent_lineup = max(
-                        opponent_lineups,
-                        key=lambda lineup: _lineup_cost(lineup.player_ids, policy_values),
-                    )
-                    columns = [index[pid] for pid in opponent_lineup.player_ids if pid in index]
-                    opponent_scores = draws[:, columns].sum(axis=1)
+        opponent_scores = (
+            _opponent_score_draws(snapshot, opponent, projections, policy_values, draws, index)
+            if opponent is not None
+            else None
+        )
         legacy_point_lineup = _pick_legacy_point_policy(lineups, policy_values)
         live_lineup = select_lineup(lineups, draws, player_ids, opponent_scores)
         rule_lineup = _pick_written_rule(lineups, means, tuple(roster.starters), availability)
@@ -498,6 +627,9 @@ def run_backtest(
         "sleeper_raw": 0.0,
     }
     weekly_regret: dict[int, dict[str, float]] = {}
+    realized_totals: dict[str, dict[str, float]] = {
+        key: {policy_key: 0.0 for policy_key in REALIZED_POLICIES} for key in REALIZED_KEYS
+    }
     live_decision_blocked = 0
     snapshot_root_policy = policy or load_policy()
     with tempfile.TemporaryDirectory() as tmp:
@@ -546,6 +678,10 @@ def run_backtest(
             }
             for method, values in regrets.items():
                 regret_totals[method] += sum(values.values())
+            realized = _evaluate_realized_wins(snapshot, projections, model, seed + 200, live)
+            for key, per_policy in realized.items():
+                for policy_key, value in per_policy.items():
+                    realized_totals[key][policy_key] += value
     if not all_actual:
         _check_gate(gates, "G3_coverage", False, "no evaluation rows")
         _check_gate(gates, "G3_crps", False, "no evaluation rows")
@@ -659,6 +795,20 @@ def run_backtest(
         worst_week_penalty <= 2.0,
         f"worst_week_legacy_point_policy_minus_baseline={worst_week_penalty:.3f}",
     )
+    for key in (
+        "realized_wins",
+        "realized_losses",
+        "realized_ties",
+        "win_evaluated_rosters",
+        "forgone_win_evaluated_rosters",
+    ):
+        metrics[key] = {
+            policy_key: int(value) for policy_key, value in realized_totals[key].items()
+        }
+    metrics["forgone_win_regret"] = {
+        policy_key: round(value, 4)
+        for policy_key, value in realized_totals["forgone_win_regret"].items()
+    }
     metrics["live_decision_blocked"] = live_decision_blocked
     metrics["regret_totals"] = {key: round(value, 4) for key, value in regret_totals.items()}
     metrics["weekly_regret"] = weekly_regret

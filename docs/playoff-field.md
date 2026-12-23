@@ -33,6 +33,49 @@ A bye team remains eligible in later rounds unless the caller supplies it as eli
 
 NFL advancement results are supplied by the caller, not predicted by this contract. The module does not simulate games, choose winners, or update brackets. Any workflow using it must pass forward the actual playoff results and eliminated teams from an external source.
 
+## Field-result replay
+
+`domain/field_results.py` replays explicit offline playoff results over a
+`PlayoffField` and returns every round's eligible teams, winners, and losers,
+plus the big-game winner as champion. It does not infer reseeding, home
+advantage, Sleeper keys, or advance brackets: results are supplied per round.
+
+### Models
+
+- `PlayoffGame` holds `away`, `home`, and `winner`, all club codes.
+- `PlayoffRoundResult` keys a round by `PlayoffRound` and holds its games.
+- `FieldResultReplay` holds a `PlayoffField` and exactly four `PlayoffRoundResult`
+  entries in canonical `wild_card`, `divisional`, `conference`, `big_game`
+  order. Duplicate, missing, or reordered rounds are rejected at construction.
+- `FieldResultReplayResult` carries the ordered `RoundOutcome` list and the
+  `champion`. Each `RoundOutcome` exposes `eligible` (a frozenset), `winners`,
+  and `losers` (tuples in game order).
+
+All models are frozen and forbid extra fields, so a stray `actual_points` or any
+undocumented key fails at parse time.
+
+### Rules
+
+`replay_field_results(replay)` validates each round against the field and the
+cumulative eliminated set:
+
+- eligible teams come from `field.round_teams(round, eliminated)`, so wild-card
+  byes and every prior-round loser are excluded;
+- each game must have two distinct eligible teams and a winner equal to the away
+  or home code;
+- a team may not play twice in a round;
+- each round must contain exactly `len(eligible) // 2` games;
+- every eligible team must appear in exactly one game, so `used == eligible`;
+- in `wild_card`, `divisional`, and `conference`, each game must pair two teams
+  from the same conference;
+- in `big_game`, the single game must pair one AFC team and one NFC team;
+- losers are added to the eliminated state before the next round.
+
+Any violation — a duplicate team, a winner outside the game, a wrong game count,
+an unknown or otherwise ineligible team, a bye playing wild card, an early-round
+game crossing conferences, or a same-conference big game — raises `ValueError`.
+The replay never reads actual points and never fetches data.
+
 ## Ingestion limits
 
 No provider adapter or snapshot currently emits conference labels, playoff seeds, or elimination history for the 14 NFL playoff teams. Ingestion must supply all three explicitly before a field can be built. Club code normalization remains in `domain/identity.py`; this contract accepts the explicit codes it is given and does not guess aliases or conference membership.
