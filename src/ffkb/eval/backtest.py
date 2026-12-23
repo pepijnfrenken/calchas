@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 
 from ffkb.config import Policy, load_policy
+from ffkb.decide.lineup import select_lineup
 from ffkb.domain.lineup import legal_lineups
 from ffkb.domain.models import LeagueRules
 from ffkb.eval.metrics import (
@@ -117,10 +118,7 @@ def _projection_values(
     return values
 
 
-def _pick_lineup(
-    lineups: list[Any],
-    values: dict[str, float],
-) -> Any:
+def _pick_legacy_point_policy(lineups: list[Any], values: dict[str, float]) -> Any:
     return max(lineups, key=lambda lineup: _lineup_cost(lineup.player_ids, values))
 
 
@@ -310,8 +308,13 @@ def _evaluate_games(
 def _evaluate_regret(
     snapshot: Snapshot,
     projections: dict[str, Any],
+    model: DistributionModel,
+    seed: int,
 ) -> dict[str, dict[int, float]]:
     actual = snapshot.actual_points
+    player_ids = sorted(snapshot.players)
+    draws = model.sample(snapshot, projections, BACKTEST_SAMPLES, seed)
+    index = {pid: i for i, pid in enumerate(player_ids)}
     means = {pid: projection.mean for pid, projection in projections.items()}
     policy_values = _projection_values(projections)
     sleeper = _projection_values(projections, source="sleeper")
@@ -320,7 +323,8 @@ def _evaluate_regret(
         for pid, projection in projections.items()
     }
     regrets: dict[str, dict[int, float]] = {
-        "policy": {},
+        "legacy_point_policy": {},
+        "live_selector": {},
         "written_rule": {},
         "sleeper_raw": {},
     }
@@ -335,11 +339,61 @@ def _evaluate_regret(
         if not lineups:
             continue
         actual_optimal = max(_lineup_cost(lineup.player_ids, actual) for lineup in all_lineups)
-        policy_lineup = _pick_lineup(lineups, policy_values)
+        matchup = next(
+            (
+                item
+                for item in snapshot.matchups
+                if item.roster_id == roster.roster_id and item.week == snapshot.week
+            ),
+            None,
+        )
+        opponent = next(
+            (
+                item
+                for item in snapshot.matchups
+                if matchup is not None
+                and matchup.matchup_id is not None
+                and item.week == snapshot.week
+                and item.matchup_id == matchup.matchup_id
+                and item.roster_id != roster.roster_id
+            ),
+            None,
+        )
+        opponent_scores = None
+        if opponent is not None:
+            opponent_roster = next(
+                (item for item in snapshot.rosters if item.roster_id == opponent.roster_id), None
+            )
+            if opponent_roster is not None:
+                opponent_eligible = set(
+                    _eligible_player_ids(snapshot, opponent_roster, projections)
+                )
+                opponent_lineups = legal_lineups(
+                    opponent_roster.player_ids, snapshot.players, snapshot.league
+                )
+                available_opponent_lineups = [
+                    lineup
+                    for lineup in opponent_lineups
+                    if all(pid in opponent_eligible for pid in lineup.player_ids)
+                ]
+                if available_opponent_lineups:
+                    opponent_lineups = available_opponent_lineups
+                if opponent_lineups:
+                    opponent_lineup = max(
+                        opponent_lineups,
+                        key=lambda lineup: _lineup_cost(lineup.player_ids, policy_values),
+                    )
+                    columns = [index[pid] for pid in opponent_lineup.player_ids if pid in index]
+                    opponent_scores = draws[:, columns].sum(axis=1)
+        legacy_point_lineup = _pick_legacy_point_policy(lineups, policy_values)
+        live_lineup = select_lineup(lineups, draws, player_ids, opponent_scores)
         rule_lineup = _pick_written_rule(lineups, means, tuple(roster.starters), availability)
         raw_lineup = _pick_sleeper_raw(lineups, sleeper)
-        regrets["policy"][roster.roster_id] = actual_optimal - _lineup_cost(
-            policy_lineup.player_ids, actual
+        regrets["legacy_point_policy"][roster.roster_id] = actual_optimal - _lineup_cost(
+            legacy_point_lineup.player_ids, actual
+        )
+        regrets["live_selector"][roster.roster_id] = actual_optimal - _lineup_cost(
+            live_lineup.player_ids, actual
         )
         regrets["written_rule"][roster.roster_id] = actual_optimal - _lineup_cost(
             rule_lineup.player_ids, actual
@@ -389,7 +443,8 @@ def run_backtest(
     level_rows = 0
     games: list[dict[str, Any]] = []
     regret_totals: dict[str, float] = {
-        "policy": 0.0,
+        "legacy_point_policy": 0.0,
+        "live_selector": 0.0,
         "written_rule": 0.0,
         "sleeper_raw": 0.0,
     }
@@ -432,7 +487,7 @@ def run_backtest(
                 for level_value, covered in player_eval["level_coverage"].items():
                     level_sum[level_value] = level_sum.get(level_value, 0.0) + covered * count
             games.extend(_evaluate_games(snapshot, projections, model, seed + 100))
-            regrets = _evaluate_regret(snapshot, projections)
+            regrets = _evaluate_regret(snapshot, projections, model, seed + 200)
             weekly_regret[week] = {
                 method: round(sum(values.values()), 4) for method, values in regrets.items()
             }
@@ -520,20 +575,26 @@ def run_backtest(
     _check_gate(
         gates,
         "G4_regret_policy_vs_written",
-        regret_totals["policy"] < regret_totals["written_rule"],
-        f"policy={regret_totals['policy']:.3f} written_rule={regret_totals['written_rule']:.3f}",
+        regret_totals["legacy_point_policy"] < regret_totals["written_rule"],
+        (
+            f"legacy_point_policy={regret_totals['legacy_point_policy']:.3f} "
+            f"written_rule={regret_totals['written_rule']:.3f}"
+        ),
     )
     _check_gate(
         gates,
         "G4_regret_policy_vs_sleeper",
-        regret_totals["policy"] < regret_totals["sleeper_raw"],
-        f"policy={regret_totals['policy']:.3f} sleeper_raw={regret_totals['sleeper_raw']:.3f}",
+        regret_totals["legacy_point_policy"] < regret_totals["sleeper_raw"],
+        (
+            f"legacy_point_policy={regret_totals['legacy_point_policy']:.3f} "
+            f"sleeper_raw={regret_totals['sleeper_raw']:.3f}"
+        ),
     )
     worst_week_penalty = max(
         (
             max(
-                values["policy"] - values["written_rule"],
-                values["policy"] - values["sleeper_raw"],
+                values["legacy_point_policy"] - values["written_rule"],
+                values["legacy_point_policy"] - values["sleeper_raw"],
             )
             for values in weekly_regret.values()
         ),
@@ -543,7 +604,7 @@ def run_backtest(
         gates,
         "G4_per_week_regret",
         worst_week_penalty <= 2.0,
-        f"worst_week_policy_minus_baseline={worst_week_penalty:.3f}",
+        f"worst_week_legacy_point_policy_minus_baseline={worst_week_penalty:.3f}",
     )
     metrics["regret_totals"] = {key: round(value, 4) for key, value in regret_totals.items()}
     metrics["weekly_regret"] = weekly_regret

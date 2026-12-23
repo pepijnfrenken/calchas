@@ -13,6 +13,7 @@ from ffkb.decide.trade import evaluate_trade, scan_trades
 from ffkb.decide.waiver import decide_waivers
 from ffkb.decide.weekly import run_weekly
 from ffkb.domain.models import Recommendation
+from ffkb.domain.playoffs import transactions_disabled
 from ffkb.eval.backtest import run_backtest
 from ffkb.ingest.freshness import validate_snapshot
 from ffkb.ingest.http import HttpxClient
@@ -139,6 +140,43 @@ def _parse_ids(values: list[str]) -> list[str]:
     return ids
 
 
+def _blocked_points_transaction(
+    command: str,
+    snapshot: Any,
+    run_id: str,
+) -> Recommendation:
+    snapshot_id = snapshot.manifest.snapshot_id
+    if command == "waiver":
+        return Recommendation(
+            decision_id=f"waiver-{snapshot_id}-w{snapshot.week}",
+            kind="waiver",
+            status="BLOCKED",
+            action="PLAYOFF_POINTS_NO_WAIVERS",
+            player_ids=[],
+            partner_player_ids=[],
+            expected_delta=0.0,
+            ci95=(0.0, 0.0),
+            rationale=["playoff points format disables waivers"],
+            snapshot_id=snapshot_id,
+            run_id=run_id,
+            evidence={"label": "PLAYOFF_POINTS_NO_WAIVERS"},
+        )
+    return Recommendation(
+        decision_id=f"trade-{snapshot_id}-w{snapshot.week}",
+        kind="trade",
+        status="BLOCKED",
+        action="PLAYOFF_POINTS_NO_TRADES",
+        player_ids=[],
+        partner_player_ids=[],
+        expected_delta=0.0,
+        ci95=(0.0, 0.0),
+        rationale=["playoff points format disables trades"],
+        snapshot_id=snapshot_id,
+        run_id=run_id,
+        evidence={"label": "PLAYOFF_POINTS_NO_TRADES"},
+    )
+
+
 def _run_single_decision(
     *,
     root: Path,
@@ -165,11 +203,20 @@ def _run_single_decision(
         print(artifact_dir)
         print(f"run_id={run_id}")
         return 2
-    resolved_model = _resolve_model(root, model_arg)
-    if not resolved_model.exists():
-        raise ConfigError(f"model artifact not found: {resolved_model}")
-    model = DistributionModel.from_file(resolved_model)
-    result = runner(snapshot, model, as_of, sims, seed, run_id)
+    blocked_tx = command in ("waiver", "trade-scan", "trade-evaluate") and transactions_disabled(
+        snapshot.league.playoff_format
+    )
+    if blocked_tx:
+        result: Recommendation | list[Recommendation] = _blocked_points_transaction(
+            command, snapshot, run_id
+        )
+        resolved_model = None
+    else:
+        resolved_model = _resolve_model(root, model_arg)
+        if not resolved_model.exists():
+            raise ConfigError(f"model artifact not found: {resolved_model}")
+        model = DistributionModel.from_file(resolved_model)
+        result = runner(snapshot, model, as_of, sims, seed, run_id)
     decisions: list[Recommendation] = (
         [result] if isinstance(result, Recommendation) else list(result)
     )
@@ -181,8 +228,8 @@ def _run_single_decision(
         season=snapshot.season,
         week=snapshot.week,
         policy=policy,
-        model_artifact_hash=model.artifact.content_hash,
-        model_path=str(resolved_model),
+        model_artifact_hash=(model.artifact.content_hash if not blocked_tx else ""),
+        model_path=str(resolved_model) if not blocked_tx else "",
         seed=seed,
         sims=sims,
         trade_sims=None,

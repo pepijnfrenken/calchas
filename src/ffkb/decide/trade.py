@@ -8,6 +8,7 @@ from ffkb.decide.lineup import is_available, user_roster_id
 from ffkb.decide.objective import RosterPolicy, compare_policies
 from ffkb.decide.waiver import roster_is_legal
 from ffkb.domain.models import Recommendation
+from ffkb.domain.playoffs import transactions_disabled
 from ffkb.ingest.snapshot import Snapshot
 from ffkb.model.distribution import DistributionModel
 from ffkb.model.projection import build_projections
@@ -189,6 +190,21 @@ def evaluate_trade(
 ) -> Recommendation:
     snapshot_id = snapshot.manifest.snapshot_id
     run = run_id or f"trade-evaluate-{snapshot_id}-s{seed}"
+    if transactions_disabled(snapshot.league.playoff_format):
+        return Recommendation(
+            decision_id=f"trade-{snapshot_id}-w{snapshot.week}",
+            kind="trade",
+            status="BLOCKED",
+            action="PLAYOFF_POINTS_NO_TRADES",
+            player_ids=list(dict.fromkeys(give_ids)),
+            partner_player_ids=list(dict.fromkeys(get_ids)),
+            expected_delta=0.0,
+            ci95=(0.0, 0.0),
+            rationale=["playoff points format disables trades"],
+            snapshot_id=snapshot_id,
+            run_id=run,
+            evidence={"label": "PLAYOFF_POINTS_NO_TRADES"},
+        )
     user_id = user_roster_id(snapshot)
     effective_as_of = as_of or snapshot.manifest.created_at
     unavailable = sorted(
@@ -295,6 +311,23 @@ def scan_trades(
 ) -> list[Recommendation]:
     snapshot_id = snapshot.manifest.snapshot_id
     run = run_id or f"trade-scan-{snapshot_id}-s{seed}"
+    if transactions_disabled(snapshot.league.playoff_format):
+        return [
+            Recommendation(
+                decision_id=f"trade-{snapshot_id}-w{snapshot.week}",
+                kind="trade",
+                status="BLOCKED",
+                action="PLAYOFF_POINTS_NO_TRADES",
+                player_ids=[],
+                partner_player_ids=[],
+                expected_delta=0.0,
+                ci95=(0.0, 0.0),
+                rationale=["playoff points format disables trades"],
+                snapshot_id=snapshot_id,
+                run_id=run,
+                evidence={"label": "PLAYOFF_POINTS_NO_TRADES"},
+            )
+        ]
     user_id = user_roster_id(snapshot)
     user_roster = next(r for r in snapshot.rosters if r.roster_id == user_id)
     available_user_ids = [

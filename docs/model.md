@@ -47,3 +47,73 @@ Each `PlayerWeekProjection` records `weather_factor` and `weather_note`, with `m
 ## Season simulation
 
 `simulate_season` starts from the snapshot week and current standings, plays remaining weeks from matchups, chooses each roster's optimal legal lineup from its lineup candidates every simulated week, applies the higher-points-for tie rule using points accumulated through each simulated week, and returns per-team wins, playoff, and title arrays plus per-week player draws. `bracket_mode="constructed_fixed"` is the explicit default; it describes a locally constructed bracket and does not claim to reflect the Sleeper league setting. `fixed` and `reseeded` are accepted bracket mode labels. Supported playoff-team counts are 2, 4, 6, and 8. Unsupported counts raise `UnsupportedLeagueFormat`.
+
+## Playoff format contract
+
+`src/ffkb/domain/playoffs.py` defines the league playoff format as one of `standard`, `chopped`, or
+`points`. `LeagueRules.playoff_format` defaults to `standard`, which preserves the existing
+regular-season fixtures exactly: the league's own `roster_positions`, scoring, and season simulation
+are unchanged.
+
+Chopped survival is encoded as the per-round number of teams eliminated, sourced from Sleeper's
+"Introduction to Playoff Leagues" article (support.sleeper.com article 19072912), for league sizes
+5 through 12:
+
+| Size | Wild Card | Divisional | Conference | Big Game |
+| --- | --- | --- | --- | --- |
+| 12 | 4 | 4 | 2 | 1 |
+| 11 | 4 | 3 | 2 | 1 |
+| 10 | 4 | 2 | 2 | 1 |
+| 9 | 3 | 2 | 2 | 1 |
+| 8 | 3 | 1 | 2 | 1 |
+| 7 | 2 | 1 | 2 | 1 |
+| 6 | 1 | 1 | 2 | 1 |
+| 5 | 1 | 1 | 1 | 1 |
+
+`chop_counts(num_teams)` returns the four-round chop tuple and raises `ValueError` for any size
+outside 5-12.
+
+`default_roster_positions(fmt, num_teams)` returns Sleeper's published default roster shapes.
+Chopped defaults are published for league sizes 5-12 and are `SF, RB, WR, 3 FLEX, 1 BN` for every
+size; Points defaults are published for league sizes 4-12 and are `SF, RB, WR, 2 FLEX` with a bench
+of 4 (sizes 4-8) or 2 (sizes 9-12). Sizes outside the published tables raise `ValueError`. Standard
+has no default; callers use the league's own `roster_positions`. Per the same Sleeper article,
+changing a league's size after creation does not auto-update the default roster; these shapes are
+the creation-time defaults for the listed sizes. `PlayoffContract.default_roster` exposes the same
+defaults for `chopped` and `points` when `num_teams` is set.
+
+Chopped's published $1,000 FAAB budget is carried as `CHOPPED_FAAB_BUDGET` (`chopped_faab_budget()`,
+and `PlayoffContract.default_faab_budget` for chopped leagues sized 5-12; other sizes return
+`None`). It is contract data only; no bidding or FAAB optimization is implemented.
+
+### SF and SUPER_FLEX
+
+The lineup legality rules in `src/ffkb/domain/lineup.py` treat the slot labels `SF` and
+`SUPER_FLEX` identically through `SUPER_FLEX_SLOTS`, so playoff default rosters that use `SF` pass
+through `can_form_legal_lineup`, `legal_lineups`, `projected_lineup_value`, and `validate_lineup`
+exactly as a `SUPER_FLEX` roster would.
+
+### Playoff Points transactions
+
+In `points` format, `transactions_disabled` is true. `decide_waivers`, `evaluate_trade`, and
+`scan_trades` return a single `BLOCKED` recommendation (`PLAYOFF_POINTS_NO_WAIVERS` /
+`PLAYOFF_POINTS_NO_TRADES`) before any projection or simulation work. The CLI `waiver`, `trade-scan`,
+and `trade-evaluate` commands short-circuit to the same `BLOCKED` artifact through the same guard.
+Standard and chopped formats leave transactions unchanged.
+
+### Unresolved contract questions
+
+These are intentionally not guessed and remain open:
+
+- Playoff tie rules past the regular-season higher-points-for rule (chopped round tiebreaks, total
+  tiebreak order) are not modeled; the bracket champion tie in `_playoff_champion` only prefers the
+  higher seed within a single game.
+- Between-round lineup resets for chopped (a chopped team's players returning to the waiver wire with
+  FAAB) are not modeled, and Points has no waivers at all. The $1,000 chopped FAAB budget is recorded
+  as a published default; FAAB bidding and budget spend are out of scope.
+- The numeric Sleeper playoff payload keys (`playoff_type`, `playoff_seed_type`,
+  `playoff_round_type`) and the concrete JSON shape of a playoff league payload are not inferred.
+  The format is set explicitly through the `playoff_format` string key; an unknown key raises.
+- The seed-to-player mapping for reseeding in chopped rounds (which surviving seeds face which
+  others in a resumption) is not implemented; `fixed` and `reseeded` bracket modes cover the
+  standard league only.

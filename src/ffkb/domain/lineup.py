@@ -10,6 +10,7 @@ from ffkb.domain.models import LeagueRules, Player
 
 FLEX_POSITIONS = frozenset({"RB", "WR", "TE"})
 SUPER_FLEX_POSITIONS = frozenset({"QB", "RB", "WR", "TE"})
+SUPER_FLEX_SLOTS = frozenset({"SUPER_FLEX", "SF"})
 BENCH_SLOTS = frozenset({"BN", "IR", "TAXI"})
 STANDARD_SLOTS = frozenset({"QB", "RB", "WR", "TE", "K", "DEF"})
 
@@ -29,7 +30,7 @@ def slot_accepts(slot: str, position: str) -> bool:
         return False
     if slot == "FLEX":
         return position in FLEX_POSITIONS
-    if slot == "SUPER_FLEX":
+    if slot in SUPER_FLEX_SLOTS:
         return position in SUPER_FLEX_POSITIONS
     if slot in STANDARD_SLOTS:
         return position == slot
@@ -74,7 +75,7 @@ def can_form_legal_lineup(
             standard_required[slot] = standard_required.get(slot, 0) + 1
         elif slot == "FLEX":
             flex_count += 1
-        elif slot == "SUPER_FLEX":
+        elif slot in SUPER_FLEX_SLOTS:
             super_flex_count += 1
         else:
             return bool(legal_lineups(player_ids, players, rules))
@@ -112,7 +113,7 @@ def projected_lineup_value(
             standard_required[slot] = standard_required.get(slot, 0) + 1
         elif slot == "FLEX":
             flex_count += 1
-        elif slot == "SUPER_FLEX":
+        elif slot in SUPER_FLEX_SLOTS:
             super_flex_count += 1
         else:
             lineups = legal_lineups(player_ids, players, rules)

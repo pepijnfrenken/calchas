@@ -6,6 +6,7 @@ from typing import Any
 import numpy as np
 import pytest
 
+from ffkb.decide.lineup import select_lineup
 from ffkb.domain.lineup import Lineup
 from ffkb.domain.models import (
     LeagueRules,
@@ -16,10 +17,83 @@ from ffkb.domain.models import (
     Roster,
     SnapshotManifest,
 )
-from ffkb.eval.backtest import _evaluate_games, _evaluate_regret, _pick_written_rule
+from ffkb.eval.backtest import (
+    _evaluate_games,
+    _evaluate_regret,
+    _pick_legacy_point_policy,
+    _pick_written_rule,
+)
 from ffkb.ingest.snapshot import Snapshot
 
 WEEK = 7
+
+
+def test_regret_policy_uses_head_to_head_win_probability() -> None:
+    players = [_make_player("high"), _make_player("low"), _make_player("opponent")]
+    rosters = [
+        Roster(roster_id=1, owner_id="o1", player_ids=["high", "low"], starters=["high"]),
+        Roster(roster_id=2, owner_id="o2", player_ids=["opponent"], starters=["opponent"]),
+    ]
+    snapshot = _make_snapshot(
+        players,
+        rosters,
+        matchups=[
+            Matchup(
+                week=WEEK,
+                roster_id=1,
+                matchup_id=1,
+                players=["high", "low"],
+                starters=["high"],
+                players_points={},
+            ),
+            Matchup(
+                week=WEEK,
+                roster_id=2,
+                matchup_id=1,
+                players=["opponent"],
+                starters=["opponent"],
+                players_points={},
+            ),
+        ],
+        actual_points={"high": 0.0, "low": 20.0, "opponent": 0.0},
+    )
+    projections = {
+        "high": _make_projection("high", 15.0),
+        "low": _make_projection("low", 11.0),
+        "opponent": _make_projection("opponent", 10.0),
+    }
+    draws = np.array([[0.0, 11.0, 10.0], [30.0, 11.0, 10.0]])
+    assert draws[:, 0].mean() > draws[:, 1].mean()
+    model: Any = _FixedDrawsModel(draws)
+    regrets = _evaluate_regret(snapshot, projections, model, 17)
+    assert regrets["legacy_point_policy"][1] == pytest.approx(20.0)
+    assert regrets["live_selector"][1] == pytest.approx(0.0)
+
+
+def test_named_lineup_selectors_use_point_and_win_probability_objectives() -> None:
+    high = Lineup(slot_players=(("QB", "high"),))
+    low = Lineup(slot_players=(("QB", "low"),))
+    lineups = [high, low]
+    draws = np.array([[0.0, 11.0], [30.0, 11.0]])
+    opponent_scores = np.array([10.0, 10.0])
+
+    assert _pick_legacy_point_policy(lineups, {"high": 15.0, "low": 11.0}) == high
+    assert select_lineup(lineups, draws, ["high", "low"], opponent_scores) == low
+
+
+def test_select_lineup_breaks_win_probability_ties_on_expected_points() -> None:
+    higher_points = Lineup(slot_players=(("QB", "higher"),))
+    lower_points = Lineup(slot_players=(("QB", "lower"),))
+    draws = np.array([[12.0, 11.0], [2.0, 1.0], [12.0, 11.0], [2.0, 1.0]])
+    opponent_scores = np.array([10.0, 10.0, 10.0, 10.0])
+    wins = draws > opponent_scores[:, None]
+    assert wins[:, 0].sum() == wins[:, 1].sum()
+    assert draws[:, 0].mean() > draws[:, 1].mean()
+
+    picked = select_lineup(
+        [lower_points, higher_points], draws, ["higher", "lower"], opponent_scores
+    )
+    assert picked == higher_points
 
 
 def _make_rules() -> LeagueRules:
@@ -160,11 +234,13 @@ def test_regret_selection_respects_availability_and_weights_questionable() -> No
         "q_questionable": 20.0,
     }
     snapshot = _make_snapshot(players, rosters, actual_points=actual_points)
-    regrets = _evaluate_regret(snapshot, projections)
+    draws = np.array([[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 10.0, 9.0]])
+    model: Any = _FixedDrawsModel(draws)
+    regrets = _evaluate_regret(snapshot, projections, model, 17)
     for roster_id in (1, 2, 3):
-        for method in ("policy", "written_rule", "sleeper_raw"):
+        for method in ("legacy_point_policy", "live_selector", "written_rule", "sleeper_raw"):
             assert regrets[method][roster_id] == pytest.approx(0.0)
-    for method in ("policy", "written_rule", "sleeper_raw"):
+    for method in ("legacy_point_policy", "live_selector", "written_rule", "sleeper_raw"):
         assert regrets[method][4] == pytest.approx(10.0)
 
 

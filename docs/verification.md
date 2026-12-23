@@ -78,6 +78,10 @@ The report must show `PASS` and exit 0 for coverage, CRPS, Brier, and interval E
 
 `tests/fixtures/backtest_real` holds real league snapshots and is the realistic G4 surface. Its `G4_per_week_regret` gate is currently red and is not a mandatory CI gate (see README). Do not tune code or thresholds to make it pass; record the observed exit code and metrics. The exact training export that produced the shipped model artifact is not in the public repo; see `docs/model-provenance.md`.
 
+The G4 point-regret gates use the `legacy_point_policy`, which selects by availability-adjusted expected points. Backtests also report `live_selector` regret from the shared head-to-head win-probability selector used by live lineup decisions. The backtest builds its own pre-kickoff opponent model and always fields the selector's pick; it does not apply the live `HOLD` rule that keeps the as-set lineup unless the paired delta has `ci95_low > 0`, so `live_selector` is the live selector and not the full live decision rule. Point regret measures actual points left on the table; it is not aligned with the live win-probability objective and does not gate `live_selector`.
+
+The paired bootstrap intervals in decision comparisons quantify Monte Carlo resampling uncertainty in the simulated draws. They do not quantify uncertainty in calibration, projection inputs, or model form.
+
 ## G5 single source of truth
 
 For a fixed snapshot and seed, the `lineup`, `waiver`, and `trade-scan` artifacts must share the same snapshot, model artifact hash, and policy hash, and identical projection means for every shared player. The source tree must contain no hardcoded week paths, absolute `/home` or `/tmp` data paths, `pts_ppr` scoring shortcuts, `RHO = 0.25`, or acceptance thresholds. This is enforced directly in pytest and needs no manual commands.
