@@ -57,6 +57,22 @@ def _load_history(payload: dict[str, Any]) -> list[CalibrationRow]:
     return [CalibrationRow.model_validate(row) for row in payload.get("history", [])]
 
 
+def _pre_kickoff_projections(snapshot: Snapshot) -> Snapshot:
+    eligible = []
+    for record in snapshot.projections:
+        if record.team is None:
+            continue
+        kickoff = snapshot.kickoffs.get(record.team)
+        if kickoff is None:
+            continue
+        if record.fetched_at >= kickoff:
+            continue
+        eligible.append(record)
+    if len(eligible) == len(snapshot.projections):
+        return snapshot
+    return snapshot.model_copy(update={"projections": eligible})
+
+
 def _lineup_cost(
     lineup_player_ids: tuple[str, ...],
     values: dict[str, float],
@@ -389,7 +405,7 @@ def run_backtest(
             snapshot_dir = dataset_path / snapshot_rel
             snapshot_id = f"bt-w{week}"
             store.import_dir(snapshot_dir, snapshot_id)
-            snapshot = store.load(snapshot_id)
+            snapshot = _pre_kickoff_projections(store.load(snapshot_id))
             artifact = calibrate(
                 history,
                 train_seasons=seasons,

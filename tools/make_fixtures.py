@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -294,7 +295,8 @@ def generate_backtest_dataset(dest: Path) -> None:
                 }
             )
         write_json(snap / "schedule.json", {"games": games, "bye_teams": []})
-        fetched = "2026-10-25T12:00:00Z"
+        gameday_dt = datetime(2026, 10, day) if day <= 31 else datetime(2026, 11, 1)
+        fetched = (gameday_dt - timedelta(days=2)).strftime("%Y-%m-%dT12:00:00Z")
         sources = {
             "sleeper_state": {"fetched_at": fetched, "source_week": None},
             "sleeper_league": {"fetched_at": fetched, "source_week": None},

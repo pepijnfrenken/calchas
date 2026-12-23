@@ -207,6 +207,92 @@ def simulate_week(
 EXTRA_DRAW_KEY = -1
 
 
+def _playoff_matchups(
+    seeds: list[int],
+    mode: str,
+    opening_round: bool,
+) -> tuple[list[tuple[int, int]], list[int]]:
+    count = len(seeds)
+    if count not in {2, 4, 6, 8}:
+        raise ValueError(f"unsupported playoff team count: {count}")
+    if mode not in {"fixed", "reseeded"}:
+        raise ValueError(f"unsupported bracket mode: {mode}")
+    ordered = sorted(seeds)
+    byes: list[int] = []
+    if opening_round and count == 6:
+        byes = ordered[:2]
+        ordered = ordered[2:]
+    if mode == "reseeded":
+        pairs = [(ordered[index], ordered[-index - 1]) for index in range(len(ordered) // 2)]
+    elif opening_round and count == 8:
+        pairs = [
+            (ordered[0], ordered[7]),
+            (ordered[3], ordered[4]),
+            (ordered[1], ordered[6]),
+            (ordered[2], ordered[5]),
+        ]
+    elif opening_round and count == 6:
+        pairs = [(ordered[0], ordered[3]), (ordered[1], ordered[2])]
+    elif len(ordered) == 2:
+        pairs = [(ordered[0], ordered[1])]
+    else:
+        pairs = [(ordered[index], ordered[-index - 1]) for index in range(len(ordered) // 2)]
+    return pairs, byes
+
+
+def _playoff_winner(
+    team_a: tuple[int, int],
+    team_b: tuple[int, int],
+    scores: np.ndarray,
+) -> tuple[int, int]:
+    if scores[team_a[0]] > scores[team_b[0]]:
+        return team_a
+    if scores[team_b[0]] > scores[team_a[0]]:
+        return team_b
+    return team_a if team_a[1] < team_b[1] else team_b
+
+
+def _playoff_champion(
+    seeded: list[tuple[int, int]],
+    scores: np.ndarray,
+    mode: str,
+) -> int:
+    count = len(seeded)
+    seed_map = {seed: team for team, seed in seeded}
+    opening_pairs, _ = _playoff_matchups(list(seed_map), mode, True)
+    opening_winners = [
+        _playoff_winner((seed_map[left], left), (seed_map[right], right), scores)
+        for left, right in opening_pairs
+    ]
+    if count == 2:
+        return opening_winners[0][0]
+    if count == 4:
+        return _playoff_winner(opening_winners[0], opening_winners[1], scores)[0]
+    if count == 6:
+        first, second = opening_winners
+        if mode == "reseeded":
+            semifinalists = sorted([seeded[0], seeded[1], first, second], key=lambda item: item[1])
+            semifinal_pairs = [
+                (semifinalists[0], semifinalists[3]),
+                (semifinalists[1], semifinalists[2]),
+            ]
+        else:
+            semifinal_pairs = [(seeded[0], second), (seeded[1], first)]
+        finalists = [_playoff_winner(a, b, scores) for a, b in semifinal_pairs]
+        return _playoff_winner(finalists[0], finalists[1], scores)[0]
+    first, second, third, fourth = opening_winners
+    if mode == "reseeded":
+        semifinalists = sorted([first, second, third, fourth], key=lambda item: item[1])
+        semifinal_pairs = [
+            (semifinalists[0], semifinalists[3]),
+            (semifinalists[1], semifinalists[2]),
+        ]
+    else:
+        semifinal_pairs = [(first, second), (third, fourth)]
+    finalists = [_playoff_winner(a, b, scores) for a, b in semifinal_pairs]
+    return _playoff_winner(finalists[0], finalists[1], scores)[0]
+
+
 def prepare_season_draws(
     snapshot: Snapshot,
     model: DistributionModel,
@@ -232,10 +318,13 @@ def simulate_season(
     n: int = 10000,
     seed: int = 0,
     draws_by_week: dict[int, np.ndarray] | None = None,
+    bracket_mode: str = "constructed_fixed",
 ) -> SeasonSimulation:
     validate_league_format(snapshot)
     if strategy != "optimal":
         raise UnsupportedLeagueFormat(f"unsupported strategy: {strategy}")
+    if bracket_mode not in {"constructed_fixed", "fixed", "reseeded"}:
+        raise UnsupportedLeagueFormat(f"unsupported bracket mode: {bracket_mode}")
     projections = build_projections(snapshot, model.artifact)
     player_ids = sorted_player_ids(snapshot)
     player_index = {pid: i for i, pid in enumerate(player_ids)}
@@ -255,9 +344,6 @@ def simulate_season(
             points_for[:, col] = float(roster.points_for)
     weeks = _remaining_weeks(snapshot)
     week_draws: dict[int, np.ndarray] = {}
-    previous_points_for = {
-        roster.roster_id: float(roster.points_for) for roster in snapshot.rosters
-    }
     for week in weeks:
         if draws_by_week is not None and week in draws_by_week:
             draws = draws_by_week[week]
@@ -277,9 +363,7 @@ def simulate_season(
             score_a = team_scores[roster_a]
             score_b = team_scores[roster_b]
             ties = score_a == score_b
-            tie_goes_a = previous_points_for.get(roster_a, 0.0) >= previous_points_for.get(
-                roster_b, 0.0
-            )
+            tie_goes_a = points_for[:, team_index[roster_a]] >= points_for[:, team_index[roster_b]]
             a_wins = (score_a > score_b) | (ties & tie_goes_a)
             col_a = team_index[roster_a]
             col_b = team_index[roster_b]
@@ -307,19 +391,14 @@ def simulate_season(
             extra_matrix[:, team_index[roster_id]] = extra_draws[:, column_indices].sum(axis=1)
     title_masks = np.zeros((n, team_count), dtype=bool)
     if playoff_count > 0 and n > 0:
-        seeds = top.copy()
-        row_index = np.arange(n)
-        while seeds.shape[1] > 1:
-            half = seeds.shape[1] // 2
-            left = seeds[:, :half]
-            right = seeds[:, seeds.shape[1] - 1 : seeds.shape[1] - 1 - half : -1]
-            left_scores = extra_matrix[row_index[:, None], left]
-            right_scores = extra_matrix[row_index[:, None], right]
-            winners = np.where(left_scores >= right_scores, left, right)
-            if seeds.shape[1] % 2:
-                winners = np.concatenate([winners, seeds[:, half : half + 1]], axis=1)
-            seeds = winners
-        champions = seeds[:, 0]
+        if playoff_count not in {2, 4, 6, 8}:
+            raise UnsupportedLeagueFormat(f"unsupported playoff team count: {playoff_count}")
+        effective_mode = "fixed" if bracket_mode == "constructed_fixed" else bracket_mode
+        champions = np.empty(n, dtype=np.int64)
+        for sim_index in range(n):
+            seeded = [(int(top[sim_index, rank]), rank + 1) for rank in range(playoff_count)]
+            winner = _playoff_champion(seeded, extra_matrix[sim_index], effective_mode)
+            champions[sim_index] = winner
         for col in team_index.values():
             title_masks[:, col] = champions == col
     wins_out = {team: wins[:, team_index[team]].copy() for team in teams}

@@ -65,10 +65,13 @@ uv run ffkb trade scan --snapshot-id test-w7 --as-of 2026-10-25T17:00:00Z
 uv run ffkb trade evaluate --snapshot-id test-w7 --as-of 2026-10-25T17:00:00Z --give ID --get ID
 uv run ffkb calibrate --seasons 2024 2025 2026 --through-week 8 --out models/distribution_v1.json
 uv run ffkb backtest --dataset tests/fixtures/backtest --out reports/backtest.md
+uv run ffkb backtest --dataset tests/fixtures/backtest_real --out reports/backtest-real.md
 uv run ffkb ledger sync --run-id <run-id>
 uv run ffkb settle --season 2026 --week 7 --snapshot-id <next>
 uv run ffkb scorecard --season 2026 --ledger ledger/ --out reports/scorecard-2026.md
 ```
+
+`tests/fixtures/backtest` is generator-matched synthetic smoke evidence (fake players, per-week fetch timestamps written two days before each kickoff); `tests/fixtures/backtest_real` holds real league snapshots. The backtest evaluation path in `src/ffkb/eval/backtest.py` censors post-kickoff projection records before building consensus projections; the `.json` model artifacts themselves are not censoring code. See `docs/verification.md` for the smoke-evidence contract and `docs/model-provenance.md` for artifact hashes. The synthetic fixture is a required CI gate; the real dataset is not yet one.
 
 ## Tests
 

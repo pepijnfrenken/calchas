@@ -299,6 +299,93 @@ def test_simulate_week_and_season_are_deterministic() -> None:
     assert projections["t1_QB0"].projection_status == "consensus"
 
 
+def test_later_week_tie_uses_updated_simulated_points_for() -> None:
+    snapshot = make_snapshot()
+    rosters = [
+        snapshot.rosters[0].model_copy(update={"points_for": 0.0}),
+        snapshot.rosters[1].model_copy(update={"points_for": 100.0}),
+    ]
+    week_eight = [
+        Matchup(
+            week=8,
+            roster_id=roster.roster_id,
+            matchup_id=2,
+            players=roster.player_ids,
+            starters=roster.starters,
+            players_points={},
+        )
+        for roster in rosters
+    ]
+    snapshot = snapshot.model_copy(
+        update={"rosters": rosters, "matchups": [*snapshot.matchups, *week_eight]}
+    )
+    artifact = make_artifact(pools={"default": [0.0]}, sigma_default=0.0)
+    model = DistributionModel(artifact)
+    ids = sorted(snapshot.players)
+    week_seven_draws = np.zeros((1, len(ids)), dtype=np.float64)
+    week_seven_draws[0, ids.index("t1_QB0")] = 200.0
+    draws = {
+        7: week_seven_draws,
+        8: np.zeros_like(week_seven_draws),
+        -1: np.zeros_like(week_seven_draws),
+    }
+    result = simulate_season(snapshot, model, n=1, draws_by_week=draws)
+    assert result.wins[1][0] == 2.0
+    assert result.wins[2][0] == 0.0
+
+
+def test_unpaired_roster_does_not_accumulate_standings_points_for() -> None:
+    snapshot = make_snapshot()
+    roster_one = snapshot.rosters[0].model_copy(update={"points_for": 0.0})
+    roster_two = snapshot.rosters[1].model_copy(update={"points_for": 100.0})
+    roster_three = roster_one.model_copy(update={"roster_id": 3, "points_for": 0.0})
+    roster_three_week_eight = Matchup(
+        week=8,
+        roster_id=3,
+        matchup_id=2,
+        players=roster_three.player_ids,
+        starters=roster_three.starters,
+        players_points={},
+    )
+    roster_two_week_eight = Matchup(
+        week=8,
+        roster_id=2,
+        matchup_id=2,
+        players=roster_two.player_ids,
+        starters=roster_two.starters,
+        players_points={},
+    )
+    snapshot = snapshot.model_copy(
+        update={
+            "rosters": [roster_one, roster_two, roster_three],
+            "matchups": [*snapshot.matchups, roster_two_week_eight, roster_three_week_eight],
+        }
+    )
+    artifact = make_artifact(pools={"default": [0.0]}, sigma_default=0.0)
+    model = DistributionModel(artifact)
+    ids = sorted(snapshot.players)
+    week_seven_draws = np.zeros((1, len(ids)), dtype=np.float64)
+    week_seven_draws[0, ids.index("t1_QB0")] = 200.0
+    draws = {
+        7: week_seven_draws,
+        8: np.zeros_like(week_seven_draws),
+        -1: np.zeros_like(week_seven_draws),
+    }
+    result = simulate_season(snapshot, model, n=1, draws_by_week=draws)
+    assert result.wins[2][0] == 1.0
+    assert result.wins[3][0] == 0.0
+
+
+def test_simulate_season_rejects_unsupported_playoff_count() -> None:
+    rules = make_rules(num_teams=3, playoff_teams=3)
+    snapshot = make_snapshot(rules=rules)
+    third_roster = snapshot.rosters[0].model_copy(update={"roster_id": 3})
+    snapshot = snapshot.model_copy(update={"rosters": [*snapshot.rosters, third_roster]})
+    model = DistributionModel(make_artifact())
+    with pytest.raises(UnsupportedLeagueFormat, match="unsupported playoff team count: 3"):
+        simulate_season(snapshot, model, n=1)
+
+
 def test_simulate_season_rejects_unknown_scoring_keys() -> None:
     bad_rules = make_rules(
         scoring_settings={"rec": 1.0, "mystery_stat": 3.0},

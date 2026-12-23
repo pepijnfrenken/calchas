@@ -4,7 +4,7 @@ import heapq
 from datetime import datetime
 from itertools import combinations
 
-from ffkb.decide.lineup import user_roster_id
+from ffkb.decide.lineup import is_available, user_roster_id
 from ffkb.decide.objective import RosterPolicy, compare_policies
 from ffkb.decide.waiver import roster_is_legal
 from ffkb.domain.models import Recommendation
@@ -185,10 +185,37 @@ def evaluate_trade(
     run_id: str | None = None,
     draws_by_week: dict | None = None,
     baseline_simulation: SeasonSimulation | None = None,
+    as_of: datetime | None = None,
 ) -> Recommendation:
     snapshot_id = snapshot.manifest.snapshot_id
     run = run_id or f"trade-evaluate-{snapshot_id}-s{seed}"
     user_id = user_roster_id(snapshot)
+    effective_as_of = as_of or snapshot.manifest.created_at
+    unavailable = sorted(
+        pid
+        for pid in dict.fromkeys([*give_ids, *get_ids])
+        if pid not in snapshot.players
+        or not is_available(snapshot.players[pid], snapshot, effective_as_of)
+    )
+    if unavailable:
+        return Recommendation(
+            decision_id=(
+                f"trade-{snapshot_id}-w{snapshot.week}-"
+                f"{'-'.join(sorted(set(give_ids)))}--{'-'.join(sorted(set(get_ids)))}"
+            ),
+            kind="trade",
+            status="BLOCKED",
+            action="UNAVAILABLE",
+            player_ids=list(dict.fromkeys(give_ids)),
+            partner_player_ids=list(dict.fromkeys(get_ids)),
+            expected_delta=0.0,
+            ci95=(0.0, 0.0),
+            rationale=[f"players unavailable at as_of: {', '.join(unavailable)}"],
+            snapshot_id=snapshot_id,
+            run_id=run,
+            evidence={"label": "UNAVAILABLE", "unavailable_players": unavailable},
+        )
+
     rival_id = _rival_for_get(snapshot, user_id, list(get_ids))
     if rival_id is None:
         return Recommendation(
@@ -266,11 +293,26 @@ def scan_trades(
     draws_by_week: dict | None = None,
     prefilter: int = MAX_SHAPES_PER_RIVAL,
 ) -> list[Recommendation]:
-    del as_of
     snapshot_id = snapshot.manifest.snapshot_id
     run = run_id or f"trade-scan-{snapshot_id}-s{seed}"
     user_id = user_roster_id(snapshot)
     user_roster = next(r for r in snapshot.rosters if r.roster_id == user_id)
+    available_user_ids = [
+        pid
+        for pid in user_roster.player_ids
+        if pid in snapshot.players and is_available(snapshot.players[pid], snapshot, as_of)
+    ]
+    available_rival_ids = {
+        rival.roster_id: [
+            pid
+            for pid in rival.player_ids
+            if pid in snapshot.players and is_available(snapshot.players[pid], snapshot, as_of)
+        ]
+        for rival in snapshot.rosters
+        if rival.roster_id != user_id
+    }
+    if not available_user_ids or not any(available_rival_ids.values()):
+        return []
     projections = build_projections(snapshot, model.artifact)
     means = {
         pid: (
@@ -288,8 +330,8 @@ def scan_trades(
         if rival.roster_id == user_id:
             continue
         shapes = _candidate_shapes(
-            sorted(user_roster.player_ids),
-            sorted(rival.player_ids),
+            sorted(available_user_ids),
+            sorted(available_rival_ids[rival.roster_id]),
             means,
             prefilter,
         )

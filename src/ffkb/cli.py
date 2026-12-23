@@ -359,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
                 out_arg=args.out,
                 model_arg=args.model,
                 runner=lambda s, m, a, n, sd, rid: evaluate_trade(
-                    s, m, give_ids, get_ids, n, sd, run_id=rid
+                    s, m, give_ids, get_ids, n, sd, run_id=rid, as_of=a if args.as_of else None
                 ),
             )
     except FileNotFoundError as exc:
