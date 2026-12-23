@@ -1,0 +1,1904 @@
+{
+ "format": "chopped",
+ "players": {
+  "alpha-qb": {
+   "player_id": "alpha-qb",
+   "name": "alpha-qb",
+   "team": "T1",
+   "position": "QB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "alpha-rb1": {
+   "player_id": "alpha-rb1",
+   "name": "alpha-rb1",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "alpha-wr1": {
+   "player_id": "alpha-wr1",
+   "name": "alpha-wr1",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "alpha-rb2": {
+   "player_id": "alpha-rb2",
+   "name": "alpha-rb2",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "alpha-wr2": {
+   "player_id": "alpha-wr2",
+   "name": "alpha-wr2",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "alpha-te": {
+   "player_id": "alpha-te",
+   "name": "alpha-te",
+   "team": "T1",
+   "position": "TE",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "bravo-qb": {
+   "player_id": "bravo-qb",
+   "name": "bravo-qb",
+   "team": "T1",
+   "position": "QB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "bravo-rb1": {
+   "player_id": "bravo-rb1",
+   "name": "bravo-rb1",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "bravo-wr1": {
+   "player_id": "bravo-wr1",
+   "name": "bravo-wr1",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "bravo-rb2": {
+   "player_id": "bravo-rb2",
+   "name": "bravo-rb2",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "bravo-wr2": {
+   "player_id": "bravo-wr2",
+   "name": "bravo-wr2",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "bravo-te": {
+   "player_id": "bravo-te",
+   "name": "bravo-te",
+   "team": "T1",
+   "position": "TE",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "charlie-qb": {
+   "player_id": "charlie-qb",
+   "name": "charlie-qb",
+   "team": "T1",
+   "position": "QB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "charlie-rb1": {
+   "player_id": "charlie-rb1",
+   "name": "charlie-rb1",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "charlie-wr1": {
+   "player_id": "charlie-wr1",
+   "name": "charlie-wr1",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "charlie-rb2": {
+   "player_id": "charlie-rb2",
+   "name": "charlie-rb2",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "charlie-wr2": {
+   "player_id": "charlie-wr2",
+   "name": "charlie-wr2",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "charlie-te": {
+   "player_id": "charlie-te",
+   "name": "charlie-te",
+   "team": "T1",
+   "position": "TE",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "delta-qb": {
+   "player_id": "delta-qb",
+   "name": "delta-qb",
+   "team": "T1",
+   "position": "QB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "delta-rb1": {
+   "player_id": "delta-rb1",
+   "name": "delta-rb1",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "delta-wr1": {
+   "player_id": "delta-wr1",
+   "name": "delta-wr1",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "delta-rb2": {
+   "player_id": "delta-rb2",
+   "name": "delta-rb2",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "delta-wr2": {
+   "player_id": "delta-wr2",
+   "name": "delta-wr2",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "delta-te": {
+   "player_id": "delta-te",
+   "name": "delta-te",
+   "team": "T1",
+   "position": "TE",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "echo-qb": {
+   "player_id": "echo-qb",
+   "name": "echo-qb",
+   "team": "T1",
+   "position": "QB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "echo-rb1": {
+   "player_id": "echo-rb1",
+   "name": "echo-rb1",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "echo-wr1": {
+   "player_id": "echo-wr1",
+   "name": "echo-wr1",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "echo-rb2": {
+   "player_id": "echo-rb2",
+   "name": "echo-rb2",
+   "team": "T1",
+   "position": "RB",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "echo-wr2": {
+   "player_id": "echo-wr2",
+   "name": "echo-wr2",
+   "team": "T1",
+   "position": "WR",
+   "status": "ACTIVE",
+   "bye_week": null
+  },
+  "echo-te": {
+   "player_id": "echo-te",
+   "name": "echo-te",
+   "team": "T1",
+   "position": "TE",
+   "status": "ACTIVE",
+   "bye_week": null
+  }
+ },
+ "rules": {
+  "season": 2026,
+  "league_id": "replay_fixture",
+  "num_teams": 5,
+  "roster_positions": [
+   "SF",
+   "RB",
+   "WR",
+   "FLEX",
+   "FLEX",
+   "FLEX",
+   "BN"
+  ],
+  "scoring_settings": {
+   "pass_yd": 0.04,
+   "pass_td": 4.0
+  },
+  "playoff_teams": 5,
+  "playoff_week_start": 15,
+  "trade_deadline": 12,
+  "waiver_type": "faab",
+  "playoff_format": "chopped"
+ },
+ "rosters": {
+  "alpha": [
+   "alpha-qb",
+   "alpha-rb1",
+   "alpha-wr1",
+   "alpha-rb2",
+   "alpha-wr2",
+   "alpha-te"
+  ],
+  "bravo": [
+   "bravo-qb",
+   "bravo-rb1",
+   "bravo-wr1",
+   "bravo-rb2",
+   "bravo-wr2",
+   "bravo-te"
+  ],
+  "charlie": [
+   "charlie-qb",
+   "charlie-rb1",
+   "charlie-wr1",
+   "charlie-rb2",
+   "charlie-wr2",
+   "charlie-te"
+  ],
+  "delta": [
+   "delta-qb",
+   "delta-rb1",
+   "delta-wr1",
+   "delta-rb2",
+   "delta-wr2",
+   "delta-te"
+  ],
+  "echo": [
+   "echo-qb",
+   "echo-rb1",
+   "echo-wr1",
+   "echo-rb2",
+   "echo-wr2",
+   "echo-te"
+  ]
+ },
+ "rounds": [
+  {
+   "round_index": 0,
+   "week": 19,
+   "eligible_player_ids": [
+    "alpha-qb",
+    "alpha-rb1",
+    "alpha-rb2",
+    "alpha-te",
+    "alpha-wr1",
+    "alpha-wr2",
+    "bravo-qb",
+    "bravo-rb1",
+    "bravo-rb2",
+    "bravo-te",
+    "bravo-wr1",
+    "bravo-wr2",
+    "charlie-qb",
+    "charlie-rb1",
+    "charlie-rb2",
+    "charlie-te",
+    "charlie-wr1",
+    "charlie-wr2",
+    "delta-qb",
+    "delta-rb1",
+    "delta-rb2",
+    "delta-te",
+    "delta-wr1",
+    "delta-wr2",
+    "echo-qb",
+    "echo-rb1",
+    "echo-rb2",
+    "echo-te",
+    "echo-wr1",
+    "echo-wr2"
+   ],
+   "projections": {
+    "alpha-qb": {
+     "player_id": "alpha-qb",
+     "week": 19,
+     "mean": 95.0,
+     "source_means": {
+      "p": 95.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb1": {
+     "player_id": "alpha-rb1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr1": {
+     "player_id": "alpha-wr1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb2": {
+     "player_id": "alpha-rb2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr2": {
+     "player_id": "alpha-wr2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-te": {
+     "player_id": "alpha-te",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-qb": {
+     "player_id": "bravo-qb",
+     "week": 19,
+     "mean": 85.0,
+     "source_means": {
+      "p": 85.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb1": {
+     "player_id": "bravo-rb1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr1": {
+     "player_id": "bravo-wr1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb2": {
+     "player_id": "bravo-rb2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr2": {
+     "player_id": "bravo-wr2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-te": {
+     "player_id": "bravo-te",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-qb": {
+     "player_id": "charlie-qb",
+     "week": 19,
+     "mean": 75.0,
+     "source_means": {
+      "p": 75.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb1": {
+     "player_id": "charlie-rb1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr1": {
+     "player_id": "charlie-wr1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb2": {
+     "player_id": "charlie-rb2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr2": {
+     "player_id": "charlie-wr2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-te": {
+     "player_id": "charlie-te",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-qb": {
+     "player_id": "delta-qb",
+     "week": 19,
+     "mean": 65.0,
+     "source_means": {
+      "p": 65.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb1": {
+     "player_id": "delta-rb1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr1": {
+     "player_id": "delta-wr1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb2": {
+     "player_id": "delta-rb2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr2": {
+     "player_id": "delta-wr2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-te": {
+     "player_id": "delta-te",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-qb": {
+     "player_id": "echo-qb",
+     "week": 19,
+     "mean": 55.0,
+     "source_means": {
+      "p": 55.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb1": {
+     "player_id": "echo-rb1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr1": {
+     "player_id": "echo-wr1",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb2": {
+     "player_id": "echo-rb2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr2": {
+     "player_id": "echo-wr2",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-te": {
+     "player_id": "echo-te",
+     "week": 19,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    }
+   }
+  },
+  {
+   "round_index": 1,
+   "week": 20,
+   "eligible_player_ids": [
+    "alpha-qb",
+    "alpha-rb1",
+    "alpha-rb2",
+    "alpha-te",
+    "alpha-wr1",
+    "alpha-wr2",
+    "bravo-qb",
+    "bravo-rb1",
+    "bravo-rb2",
+    "bravo-te",
+    "bravo-wr1",
+    "bravo-wr2",
+    "charlie-qb",
+    "charlie-rb1",
+    "charlie-rb2",
+    "charlie-te",
+    "charlie-wr1",
+    "charlie-wr2",
+    "delta-qb",
+    "delta-rb1",
+    "delta-rb2",
+    "delta-te",
+    "delta-wr1",
+    "delta-wr2",
+    "echo-qb",
+    "echo-rb1",
+    "echo-rb2",
+    "echo-te",
+    "echo-wr1",
+    "echo-wr2"
+   ],
+   "projections": {
+    "alpha-qb": {
+     "player_id": "alpha-qb",
+     "week": 20,
+     "mean": 96.0,
+     "source_means": {
+      "p": 96.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb1": {
+     "player_id": "alpha-rb1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr1": {
+     "player_id": "alpha-wr1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb2": {
+     "player_id": "alpha-rb2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr2": {
+     "player_id": "alpha-wr2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-te": {
+     "player_id": "alpha-te",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-qb": {
+     "player_id": "bravo-qb",
+     "week": 20,
+     "mean": 90.0,
+     "source_means": {
+      "p": 90.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb1": {
+     "player_id": "bravo-rb1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr1": {
+     "player_id": "bravo-wr1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb2": {
+     "player_id": "bravo-rb2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr2": {
+     "player_id": "bravo-wr2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-te": {
+     "player_id": "bravo-te",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-qb": {
+     "player_id": "charlie-qb",
+     "week": 20,
+     "mean": 83.0,
+     "source_means": {
+      "p": 83.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb1": {
+     "player_id": "charlie-rb1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr1": {
+     "player_id": "charlie-wr1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb2": {
+     "player_id": "charlie-rb2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr2": {
+     "player_id": "charlie-wr2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-te": {
+     "player_id": "charlie-te",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-qb": {
+     "player_id": "delta-qb",
+     "week": 20,
+     "mean": 60.0,
+     "source_means": {
+      "p": 60.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb1": {
+     "player_id": "delta-rb1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr1": {
+     "player_id": "delta-wr1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb2": {
+     "player_id": "delta-rb2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr2": {
+     "player_id": "delta-wr2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-te": {
+     "player_id": "delta-te",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-qb": {
+     "player_id": "echo-qb",
+     "week": 20,
+     "mean": -5.0,
+     "source_means": {
+      "p": -5.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb1": {
+     "player_id": "echo-rb1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr1": {
+     "player_id": "echo-wr1",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb2": {
+     "player_id": "echo-rb2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr2": {
+     "player_id": "echo-wr2",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-te": {
+     "player_id": "echo-te",
+     "week": 20,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    }
+   }
+  },
+  {
+   "round_index": 2,
+   "week": 21,
+   "eligible_player_ids": [
+    "alpha-qb",
+    "alpha-rb1",
+    "alpha-rb2",
+    "alpha-te",
+    "alpha-wr1",
+    "alpha-wr2",
+    "bravo-qb",
+    "bravo-rb1",
+    "bravo-rb2",
+    "bravo-te",
+    "bravo-wr1",
+    "bravo-wr2",
+    "charlie-qb",
+    "charlie-rb1",
+    "charlie-rb2",
+    "charlie-te",
+    "charlie-wr1",
+    "charlie-wr2",
+    "delta-qb",
+    "delta-rb1",
+    "delta-rb2",
+    "delta-te",
+    "delta-wr1",
+    "delta-wr2",
+    "echo-qb",
+    "echo-rb1",
+    "echo-rb2",
+    "echo-te",
+    "echo-wr1",
+    "echo-wr2"
+   ],
+   "projections": {
+    "alpha-qb": {
+     "player_id": "alpha-qb",
+     "week": 21,
+     "mean": 94.0,
+     "source_means": {
+      "p": 94.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb1": {
+     "player_id": "alpha-rb1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr1": {
+     "player_id": "alpha-wr1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb2": {
+     "player_id": "alpha-rb2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr2": {
+     "player_id": "alpha-wr2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-te": {
+     "player_id": "alpha-te",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-qb": {
+     "player_id": "bravo-qb",
+     "week": 21,
+     "mean": 91.0,
+     "source_means": {
+      "p": 91.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb1": {
+     "player_id": "bravo-rb1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr1": {
+     "player_id": "bravo-wr1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb2": {
+     "player_id": "bravo-rb2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr2": {
+     "player_id": "bravo-wr2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-te": {
+     "player_id": "bravo-te",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-qb": {
+     "player_id": "charlie-qb",
+     "week": 21,
+     "mean": 85.0,
+     "source_means": {
+      "p": 85.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb1": {
+     "player_id": "charlie-rb1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr1": {
+     "player_id": "charlie-wr1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb2": {
+     "player_id": "charlie-rb2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr2": {
+     "player_id": "charlie-wr2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-te": {
+     "player_id": "charlie-te",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-qb": {
+     "player_id": "delta-qb",
+     "week": 21,
+     "mean": -5.0,
+     "source_means": {
+      "p": -5.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb1": {
+     "player_id": "delta-rb1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr1": {
+     "player_id": "delta-wr1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb2": {
+     "player_id": "delta-rb2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr2": {
+     "player_id": "delta-wr2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-te": {
+     "player_id": "delta-te",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-qb": {
+     "player_id": "echo-qb",
+     "week": 21,
+     "mean": -5.0,
+     "source_means": {
+      "p": -5.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb1": {
+     "player_id": "echo-rb1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr1": {
+     "player_id": "echo-wr1",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb2": {
+     "player_id": "echo-rb2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr2": {
+     "player_id": "echo-wr2",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-te": {
+     "player_id": "echo-te",
+     "week": 21,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    }
+   }
+  },
+  {
+   "round_index": 3,
+   "week": 22,
+   "eligible_player_ids": [
+    "alpha-qb",
+    "alpha-rb1",
+    "alpha-rb2",
+    "alpha-te",
+    "alpha-wr1",
+    "alpha-wr2",
+    "bravo-qb",
+    "bravo-rb1",
+    "bravo-rb2",
+    "bravo-te",
+    "bravo-wr1",
+    "bravo-wr2",
+    "charlie-qb",
+    "charlie-rb1",
+    "charlie-rb2",
+    "charlie-te",
+    "charlie-wr1",
+    "charlie-wr2",
+    "delta-qb",
+    "delta-rb1",
+    "delta-rb2",
+    "delta-te",
+    "delta-wr1",
+    "delta-wr2",
+    "echo-qb",
+    "echo-rb1",
+    "echo-rb2",
+    "echo-te",
+    "echo-wr1",
+    "echo-wr2"
+   ],
+   "projections": {
+    "alpha-qb": {
+     "player_id": "alpha-qb",
+     "week": 22,
+     "mean": 115.0,
+     "source_means": {
+      "p": 115.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb1": {
+     "player_id": "alpha-rb1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr1": {
+     "player_id": "alpha-wr1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-rb2": {
+     "player_id": "alpha-rb2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-wr2": {
+     "player_id": "alpha-wr2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "alpha-te": {
+     "player_id": "alpha-te",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-qb": {
+     "player_id": "bravo-qb",
+     "week": 22,
+     "mean": 105.0,
+     "source_means": {
+      "p": 105.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb1": {
+     "player_id": "bravo-rb1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr1": {
+     "player_id": "bravo-wr1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-rb2": {
+     "player_id": "bravo-rb2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-wr2": {
+     "player_id": "bravo-wr2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "bravo-te": {
+     "player_id": "bravo-te",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-qb": {
+     "player_id": "charlie-qb",
+     "week": 22,
+     "mean": -5.0,
+     "source_means": {
+      "p": -5.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb1": {
+     "player_id": "charlie-rb1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr1": {
+     "player_id": "charlie-wr1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-rb2": {
+     "player_id": "charlie-rb2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-wr2": {
+     "player_id": "charlie-wr2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "charlie-te": {
+     "player_id": "charlie-te",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-qb": {
+     "player_id": "delta-qb",
+     "week": 22,
+     "mean": -5.0,
+     "source_means": {
+      "p": -5.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb1": {
+     "player_id": "delta-rb1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr1": {
+     "player_id": "delta-wr1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-rb2": {
+     "player_id": "delta-rb2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-wr2": {
+     "player_id": "delta-wr2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "delta-te": {
+     "player_id": "delta-te",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-qb": {
+     "player_id": "echo-qb",
+     "week": 22,
+     "mean": -5.0,
+     "source_means": {
+      "p": -5.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb1": {
+     "player_id": "echo-rb1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr1": {
+     "player_id": "echo-wr1",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-rb2": {
+     "player_id": "echo-rb2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-wr2": {
+     "player_id": "echo-wr2",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    },
+    "echo-te": {
+     "player_id": "echo-te",
+     "week": 22,
+     "mean": 1.0,
+     "source_means": {
+      "p": 1.0
+     },
+     "source_count": 1,
+     "agreement_sd": null,
+     "availability_probability": 1.0,
+     "projection_status": "ok"
+    }
+   }
+  }
+ ]
+}

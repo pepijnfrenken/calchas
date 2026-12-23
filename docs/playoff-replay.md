@@ -88,3 +88,55 @@ instead of guessing.
 - Single-round evaluation: `replay_chopped` calls `evaluate_playoff_round` per
   surviving team per played round and ranks on `raw_expected_points`, so
   eliminated teams are never evaluated in later rounds.
+
+## Command-line replay
+
+`ffkb playoff-replay --input <json> --out <md>` loads an explicit constructed
+JSON contract (never a Sleeper payload), replays it through
+`ffkb.model.playoff_replay`, and writes a deterministic Markdown report to
+`--out` (resolved relative to `--root`). It prints the report to stdout and
+exits 0 on success. It makes no provider calls, needs no credentials, reads no
+actual points, and requires no `config/policy.toml`:
+
+```bash
+uv run ffkb playoff-replay --input tests/fixtures/playoff_replay/chopped.json --out reports/playoff-chopped.md
+uv run ffkb playoff-replay --input tests/fixtures/playoff_replay/points.json --out reports/playoff-points.md
+```
+
+### Contract
+
+`src/ffkb/ingest/replay_contract.py` defines `ReplayInput`, a frozen Pydantic
+model with `extra="forbid"`:
+
+- `format`: `"chopped"` or `"points"`.
+- `players`: mapping of player ID to the `Player` record (player_id, name, team,
+  position, status, bye_week).
+- `rules`: a `LeagueRules` record (season, league_id, num_teams,
+  roster_positions, scoring_settings, playoff_teams, playoff_week_start,
+  trade_deadline, waiver_type, playoff_format).
+- `rosters`: mapping of team ID to a list of player IDs. For `chopped` this is
+  the initial league rosters passed to `init_chopped_league`; for `points` it
+  is the fixed frozen rosters passed to `replay_points`.
+- `rounds`: exactly four `PlayoffRoundInput` objects, each with `round_index`
+  `0..3`, strictly increasing `week`, an explicit `eligible_player_ids` list,
+  and a `projections` map of player ID to `PlayerWeekProjection`.
+
+The number of rosters must equal `rules.num_teams`. Every nested model forbids
+extra fields, so a stray `actual_points` or any undocumented key is rejected at
+parse time.
+
+### Errors
+
+Malformed JSON, a schema violation, an invalid replay (e.g. duplicate player
+ownership, missing legal lineup, wrong round count), a Chopped ambiguity, a
+missing input file, or an unwritable output file prints one clear error to
+stderr and exits 2, without a traceback.
+
+### Determinism
+
+The report contains no wall-clock timestamps. It renders the input SHA-256, the
+format, and the replay result: for `chopped`, every round's survivors,
+eliminations, and waiver additions plus the champion; for `points`, the
+deterministic cumulative leaderboard and every tied leader at the top. Built
+from the same input bytes, the output and its SHA-256 line are byte-identical
+across runs.
