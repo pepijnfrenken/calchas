@@ -58,3 +58,22 @@ Before any scoring, `evaluate_playoff_points` validates its inputs and raises `V
 - Unrounded accumulation: Weekly optima are summed without intermediate rounding; rounding to 6 decimal places happens only on reported weekly values and on the final cumulative value.
 - Explicit eligibility: NFL advancement and byes are external inputs; the domain model does not predict or infer NFL bracket progression.
 - No comments or docstrings: Implemented per repo rules in `src/` and `tests/`. Explanations reside exclusively in `docs/`.
+
+## Single-Add Draft Value
+
+`ffkb.decide.points_draft.rank_points_draft_candidates(roster_player_ids, candidate_player_ids, players, rules, rounds)` ranks free-agent picks by their marginal impact on the already-fixed playoff roster. It is a single-add marginal value tool, not a draft optimizer: it evaluates each candidate alone in a roster of `roster + [candidate]`, never combinations, multi-pick package swaps, cut decisions, or transactions. It performs no transactions and touches no actual points or game stats.
+
+For the given roster each candidate contributes one `PointsDraftCandidate` row:
+
+- `player_id`: The candidate.
+- `cumulative_after`: The cumulative for `roster + [candidate]` across all four rounds, kept raw as the unrounded sum of the four weekly `raw_expected_points` optima.
+- `delta_cumulative_points`: `cumulative_after` minus the baseline roster's raw cumulative.
+- `round_raw_deltas`: A tuple of four deltas, one per round, of `raw_expected_points` (before to after). This is the unrounded weekly marginal value so a pick that helps one round specifically is visible.
+
+The enclosing `PointsDraftEvaluation` carries `baseline_cumulative_points` (the unexpanded roster's raw cumulative, again the unrounded sum of weekly `raw_expected_points` optima) and the `candidates` tuple, sorted by descending `delta_cumulative_points` then ascending `player_id` for ties. All cumulative values and deltas are raw: no rounding to reporting precision, matching the domain's unrounded accumulation rule, so ranking preserves sub-1e-6 delta differences instead of letting a rounded tie fall to `player_id`. Candidate IDs are deduplicated deterministically, preserving first-seen order before the final sort; an empty candidate pool returns the baseline with an empty `candidates` tuple.
+
+Validation raises `ValueError` listing every offending ID (deduplicated and sorted) when a candidate is unknown to the player registry or already on the roster; offenders are never silently filtered out.
+
+Consistency note: the draft values stay raw end to end so ranking and deltas agree with `evaluate_playoff_points`' raw weekly optima. A sub-1e-6 difference between two candidates' raw deltas must rank the larger first; rounding the cumulative deltas to 6 decimal places would collapse such a tie and fall through to `player_id`, which is wrong.
+
+Because each candidate triggers a full four-round `evaluate_playoff_points` run, the cost is one baseline evaluation plus one evaluation per distinct candidate. Ranks are exact marginal values under the fixed roster's cup (a candidate's value ignores that two picks can cannibalize the same slot), and tie-breaks to raw lineup optima follow `evaluate_playoff_points` exactly. `round_raw_deltas` is likewise raw. Read `evaluate_playoff_points` for the underlying unrounded accumulation; its reported `cumulative_points` is the rounding of this same raw sum and is not used here.

@@ -76,6 +76,19 @@ an unknown or otherwise ineligible team, a bye playing wild card, an early-round
 game crossing conferences, or a same-conference big game — raises `ValueError`.
 The replay never reads actual points and never fetches data.
 
+## CLI
+
+`ffkb field-replay --input <json> --out <md>` parses a frozen `FieldResultReplay`
+JSON contract, runs `replay_field_results`, and writes deterministic Markdown
+listing the input SHA-256, the champion, and every round's eligible teams,
+winners, and losers. The command dispatches before policy or provider wiring,
+creates missing `--out` parent directories, prints the report to stdout, and
+contains no wall-clock timestamps. Malformed JSON, schema violations, invalid
+schedules or conference pairings, a missing input file, and an unwritable
+output path print a clear error to stderr and exit 2 without a traceback.
+`tests/fixtures/field_results/constructed.json` is a hand-constructed legal
+14-team field with same-conference early rounds and a cross-conference final.
+
 ## Ingestion limits
 
 No provider adapter or snapshot currently emits conference labels, playoff seeds, or elimination history for the 14 NFL playoff teams. Ingestion must supply all three explicitly before a field can be built. Club code normalization remains in `domain/identity.py`; this contract accepts the explicit codes it is given and does not guess aliases or conference membership.

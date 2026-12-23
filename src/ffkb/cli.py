@@ -15,9 +15,11 @@ from ffkb.decide.lineup import decide_lineup
 from ffkb.decide.trade import evaluate_trade, scan_trades
 from ffkb.decide.waiver import decide_waivers
 from ffkb.decide.weekly import run_weekly
+from ffkb.domain.field_results import replay_field_results
 from ffkb.domain.models import Recommendation
 from ffkb.domain.playoffs import transactions_disabled
 from ffkb.eval.backtest import run_backtest
+from ffkb.ingest.field_results import parse_field_replay
 from ffkb.ingest.freshness import validate_snapshot
 from ffkb.ingest.http import HttpxClient
 from ffkb.ingest.replay_contract import parse_replay
@@ -33,6 +35,7 @@ from ffkb.report.artifacts import (
     write_manifest,
     write_report,
 )
+from ffkb.report.field_results import render_field_results
 from ffkb.report.markdown import render_weekly_report
 from ffkb.report.replay import render_replay
 
@@ -115,6 +118,10 @@ def build_parser() -> Any:
     replay_cmd = subparsers.add_parser("playoff-replay")
     replay_cmd.add_argument("--input", required=True)
     replay_cmd.add_argument("--out", required=True)
+
+    field_cmd = subparsers.add_parser("field-replay")
+    field_cmd.add_argument("--input", required=True)
+    field_cmd.add_argument("--out", required=True)
     return parser
 
 
@@ -300,12 +307,58 @@ def _run_playoff_replay(root: Path, input_arg: str, out_arg: str) -> int:
     return 0
 
 
+def _run_field_replay(root: Path, input_arg: str, out_arg: str) -> int:
+    input_path = Path(input_arg)
+    if not input_path.is_absolute():
+        input_path = root / input_path
+    try:
+        payload = input_path.read_bytes()
+    except FileNotFoundError:
+        print(f"field replay input file not found: {input_path}", file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(f"field replay input file error: {exc}", file=sys.stderr)
+        return 2
+    sha256 = hashlib.sha256(payload).hexdigest()
+    try:
+        replay = parse_field_replay(payload.decode("utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"malformed field replay JSON: {exc}", file=sys.stderr)
+        return 2
+    except UnicodeDecodeError:
+        print("field replay input is not valid UTF-8 JSON", file=sys.stderr)
+        return 2
+    except ValidationError as exc:
+        print(f"invalid field replay schema: {exc}", file=sys.stderr)
+        return 2
+    except ValueError as exc:
+        print(f"invalid field replay: {exc}", file=sys.stderr)
+        return 2
+    try:
+        result = replay_field_results(replay)
+    except ValueError as exc:
+        print(f"invalid field replay: {exc}", file=sys.stderr)
+        return 2
+    text = render_field_results(result, sha256)
+    try:
+        out_path = _resolve_out(root, out_arg)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text)
+    except OSError as exc:
+        print(f"field replay output file error: {exc}", file=sys.stderr)
+        return 2
+    print(text, end="")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     if args.command == "playoff-replay":
         return _run_playoff_replay(root, args.input, args.out)
+    if args.command == "field-replay":
+        return _run_field_replay(root, args.input, args.out)
     try:
         policy = load_policy(root / "config" / "policy.toml")
         store = SnapshotStore(root, policy)
