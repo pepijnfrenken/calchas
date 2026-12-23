@@ -1,12 +1,15 @@
 from __future__ import annotations
 
+import json
+import shutil
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pytest
 
-from ffkb.decide.lineup import select_lineup
+from ffkb.decide.lineup import decide_lineup, select_lineup
 from ffkb.domain.lineup import Lineup
 from ffkb.domain.models import (
     LeagueRules,
@@ -14,18 +17,25 @@ from ffkb.domain.models import (
     Player,
     PlayerStatus,
     PlayerWeekProjection,
+    ProviderProjection,
     Roster,
     SnapshotManifest,
 )
 from ffkb.eval.backtest import (
+    BACKTEST_SAMPLES,
     _evaluate_games,
+    _evaluate_live_decision,
     _evaluate_regret,
     _pick_legacy_point_policy,
     _pick_written_rule,
+    run_backtest,
 )
 from ffkb.ingest.snapshot import Snapshot
+from ffkb.model.distribution import DistributionModel
+from tests.unit.model.test_model import make_artifact
 
 WEEK = 7
+CREATED_AT = datetime(2026, 10, 25, 12, 0, tzinfo=UTC)
 
 
 def test_regret_policy_uses_head_to_head_win_probability() -> None:
@@ -254,6 +264,224 @@ def test_pick_written_rule_weights_availability() -> None:
         {"questionable": 0.75, "active": 1.0},
     )
     assert picked == active_lineup
+
+
+def _live_projection(player_id: str, points: float, team: str) -> ProviderProjection:
+    return ProviderProjection(
+        provider="sleeper",
+        provider_id=player_id,
+        name=player_id,
+        team=team,
+        position="QB",
+        week=WEEK,
+        points=points,
+        scoring_note=None,
+        fetched_at=CREATED_AT,
+    )
+
+
+def _make_live_fixture(
+    *,
+    set_points: float,
+    bench_points: float,
+    opp_points: float,
+    matchup_starters: list[str],
+    set_status: PlayerStatus = "ACTIVE",
+    bench_status: PlayerStatus = "ACTIVE",
+    actual_points: dict[str, float],
+) -> Snapshot:
+    players = [
+        _make_player("q_set", status=set_status),
+        _make_player("q_bench", status=bench_status),
+        _make_player("opp_q", team="BBB"),
+    ]
+    projections = [
+        _live_projection("q_set", set_points, "AAA"),
+        _live_projection("q_bench", bench_points, "AAA"),
+        _live_projection("opp_q", opp_points, "BBB"),
+    ]
+    manifest = SnapshotManifest(
+        snapshot_id="backtest-live",
+        season=2026,
+        week=WEEK,
+        created_at=CREATED_AT,
+        league=_make_rules(),
+        source_files={},
+        complete=True,
+        blocked_reasons=[],
+    )
+    return Snapshot(
+        manifest=manifest,
+        players={player.player_id: player for player in players},
+        rosters=[
+            Roster(
+                roster_id=1,
+                owner_id="o1",
+                player_ids=["q_set", "q_bench"],
+                starters=["q_set"],
+            ),
+            Roster(roster_id=2, owner_id="o2", player_ids=["opp_q"], starters=["opp_q"]),
+        ],
+        matchups=[
+            Matchup(
+                week=WEEK,
+                roster_id=1,
+                matchup_id=1,
+                players=["q_set", "q_bench"],
+                starters=matchup_starters,
+                players_points={},
+            ),
+            Matchup(
+                week=WEEK,
+                roster_id=2,
+                matchup_id=1,
+                players=["opp_q"],
+                starters=["opp_q"],
+                players_points={},
+            ),
+        ],
+        actual_points=dict(actual_points),
+        projections=projections,
+    )
+
+
+def _deterministic_model() -> DistributionModel:
+    return DistributionModel(make_artifact(pools={"default": [0.0]}, sigma_default=0.0))
+
+
+def test_live_decision_executes_recommend_pick_through_decide_lineup() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    model = _deterministic_model()
+    live = _evaluate_live_decision(snapshot, model, 99)
+    direct = decide_lineup(
+        snapshot.model_copy(update={"user_roster_id": 1}),
+        model,
+        as_of=CREATED_AT,
+        n=BACKTEST_SAMPLES,
+        seed=99,
+    )[0]
+    assert live.statuses[1] == "RECOMMEND"
+    assert live.executed[1] == direct.player_ids == ["q_bench"]
+    assert live.regrets[1] == pytest.approx(2.0)
+    assert live.regrets[2] == pytest.approx(0.0)
+    assert live.blocked_rosters == []
+
+
+def test_live_decision_hold_executes_as_set_lineup() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=0.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 2.0, "q_bench": 0.0, "opp_q": 0.0},
+    )
+    live = _evaluate_live_decision(snapshot, _deterministic_model(), 99)
+    assert live.statuses[1] == "HOLD"
+    assert live.executed[1] == ["q_set"]
+    assert live.regrets[1] == pytest.approx(0.0)
+
+
+def test_live_decision_omits_and_counts_blocked_rosters() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        set_status="OUT",
+        bench_status="OUT",
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    live = _evaluate_live_decision(snapshot, _deterministic_model(), 99)
+    assert live.statuses[1] == "BLOCKED"
+    assert live.blocked_rosters == [1]
+    assert 1 not in live.regrets
+    assert 1 not in live.executed
+    assert live.statuses[2] == "HOLD"
+    assert live.regrets[2] == pytest.approx(0.0)
+
+
+def test_live_decision_executed_lineup_ignores_actual_points() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    model = _deterministic_model()
+    first = _evaluate_live_decision(snapshot, model, 99)
+    other = snapshot.model_copy(
+        update={"actual_points": {"q_set": -50.0, "q_bench": 500.0, "opp_q": 12.0}}
+    )
+    second = _evaluate_live_decision(other, model, 99)
+    assert second.statuses == first.statuses
+    assert second.executed == first.executed
+
+
+def test_live_decision_is_deterministic() -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    model = _deterministic_model()
+    first = _evaluate_live_decision(snapshot, model, 99)
+    second = _evaluate_live_decision(snapshot, model, 99)
+    assert first == second
+
+
+def test_live_decision_calls_real_decide_lineup_with_live_inputs(monkeypatch: Any) -> None:
+    snapshot = _make_live_fixture(
+        set_points=10.0,
+        bench_points=25.0,
+        opp_points=15.0,
+        matchup_starters=["q_set"],
+        actual_points={"q_set": 3.0, "q_bench": 1.0, "opp_q": 0.0},
+    )
+    model = _deterministic_model()
+    real = decide_lineup
+    calls: list[tuple[int, datetime, int, int]] = []
+
+    def spy(
+        live_snapshot: Snapshot,
+        lineup_model: Any,
+        *,
+        as_of: datetime,
+        n: int,
+        seed: int,
+    ) -> Any:
+        assert live_snapshot.user_roster_id is not None
+        calls.append((live_snapshot.user_roster_id, as_of, n, seed))
+        return real(live_snapshot, lineup_model, as_of=as_of, n=n, seed=seed)
+
+    monkeypatch.setattr("ffkb.eval.backtest.decide_lineup", spy)
+    live = _evaluate_live_decision(snapshot, model, 99)
+    assert calls == [
+        (1, CREATED_AT, BACKTEST_SAMPLES, 99),
+        (2, CREATED_AT, BACKTEST_SAMPLES, 99),
+    ]
+    assert live.statuses[1] == "RECOMMEND"
+
+
+def test_run_backtest_reports_live_decision(tmp_path: Path) -> None:
+    fixture = Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "backtest"
+    payload = json.loads((fixture / "dataset.json").read_text())
+    payload["evaluation_weeks"] = [5]
+    payload["snapshots"] = {"5": "snapshots/week5"}
+    (tmp_path / "dataset.json").write_text(json.dumps(payload))
+    shutil.copytree(fixture / "snapshots" / "week5", tmp_path / "snapshots" / "week5")
+    result = run_backtest(tmp_path)
+    assert "live_decision" in result.metrics["regret_totals"]
+    assert "live_decision" in result.metrics["weekly_regret"][5]
+    assert "live_decision_blocked" in result.metrics
 
 
 class _FixedDrawsModel:

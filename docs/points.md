@@ -20,7 +20,11 @@ Module: `src/ffkb/domain/points.py`
 - `round_index: int`: Playoff round index.
 - `week: int`: NFL week number.
 - `lineup: Lineup`: Chosen starting lineup maximizing availability-adjusted expected points.
-- `expected_points: float`: Sum of availability-adjusted expected points for starters in this round.
+- `expected_points: float`: Sum of availability-adjusted expected points for starters in this round, rounded to 6 decimal places for reporting only.
+- `raw_expected_points: float`: The unrounded sum (the exact optimal weekly score) that `expected_points` is rounded from. Kept so bracket advancement can rank on the full precision rather than the reporting value.
+
+### `evaluate_playoff_round`
+`evaluate_playoff_round(roster_player_ids, players, rules, round_input)` is the public single-round evaluator. It validates one roster and one round's projections, applies the same eligibility exclusions, selects the same raw-score-optimal lineup with the same tie-break, and returns a single `PlayoffRoundResult` without touching actual points. `evaluate_playoff_points` validates the four-round schedule and delegates each round to it.
 
 ### `PlayoffPointsEvaluation`
 - `round_results: tuple[PlayoffRoundResult, ...]`: Sequence of 4 round outcomes.
@@ -34,7 +38,7 @@ For each round:
 3. **Missing Lineup Handling**: If no legal lineup can be formed for any round, `evaluate_playoff_points` raises `ValueError`. It never silently scores zero.
 4. **Scoring Objective**: Lineup expected points equal $\sum_{p \in \text{lineup}} \text{mean}(p) \times \max(\text{availability\_probability}(p), 0.0)$.
 5. **Optimality and Tie-Break**: Candidates are compared on their unrounded raw scores. Ties in raw score are broken by choosing, with `min`, the lexicographically smallest `tuple(sorted(player_ids))` sequence (preferring smaller player IDs; a sequence that is a proper prefix of another compares as smaller).
-6. **Rounding Arithmetic**: Each `PlayoffRoundResult.expected_points` is the unrounded weekly optimum rounded to 6 decimal places for reporting only. The accumulation across rounds uses the unrounded weekly optima; `cumulative_points` is `round(sum of the four unrounded weekly optima, 6)`. It is therefore not, in general, the sum of the four rounded weekly values.
+6. **Rounding Arithmetic**: Each `PlayoffRoundResult.expected_points` is the unrounded weekly optimum rounded to 6 decimal places for reporting only; the same value is carried unrounded as `raw_expected_points`. The accumulation across rounds uses the unrounded weekly optima; `cumulative_points` is `round(sum of the four unrounded weekly optima, 6)`. It is therefore not, in general, the sum of the four rounded weekly values.
 
 ## Input Validation
 

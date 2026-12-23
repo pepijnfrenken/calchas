@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 
 from ffkb.config import Policy, load_policy
-from ffkb.decide.lineup import select_lineup
+from ffkb.decide.lineup import decide_lineup, select_lineup
 from ffkb.domain.lineup import legal_lineups
 from ffkb.domain.models import LeagueRules
 from ffkb.eval.metrics import (
@@ -36,6 +36,14 @@ class GateResult:
     name: str
     passed: bool
     detail: str
+
+
+@dataclass
+class LiveDecisionResult:
+    regrets: dict[int, float] = field(default_factory=dict)
+    statuses: dict[int, str] = field(default_factory=dict)
+    executed: dict[int, list[str]] = field(default_factory=dict)
+    blocked_rosters: list[int] = field(default_factory=list)
 
 
 @dataclass
@@ -404,6 +412,46 @@ def _evaluate_regret(
     return regrets
 
 
+def _evaluate_live_decision(
+    snapshot: Snapshot,
+    model: DistributionModel,
+    seed: int,
+) -> LiveDecisionResult:
+    statuses: dict[int, str] = {}
+    executed: dict[int, list[str]] = {}
+    for roster in snapshot.rosters:
+        live_snapshot = snapshot.model_copy(update={"user_roster_id": roster.roster_id})
+        recs = decide_lineup(
+            live_snapshot,
+            model,
+            as_of=snapshot.manifest.created_at,
+            n=BACKTEST_SAMPLES,
+            seed=seed,
+        )
+        rec = recs[0]
+        statuses[roster.roster_id] = rec.status
+        if rec.status == "BLOCKED":
+            continue
+        if rec.status == "RECOMMEND":
+            executed[roster.roster_id] = list(rec.player_ids)
+        else:
+            executed[roster.roster_id] = list(rec.partner_player_ids)
+    actual = snapshot.actual_points
+    regrets: dict[int, float] = {}
+    for roster_id, lineup_ids in executed.items():
+        roster = next(item for item in snapshot.rosters if item.roster_id == roster_id)
+        all_lineups = legal_lineups(roster.player_ids, snapshot.players, snapshot.league)
+        actual_optimal = max(_lineup_cost(lineup.player_ids, actual) for lineup in all_lineups)
+        regrets[roster_id] = actual_optimal - _lineup_cost(tuple(lineup_ids), actual)
+    blocked = [roster_id for roster_id, status in statuses.items() if status == "BLOCKED"]
+    return LiveDecisionResult(
+        regrets=regrets,
+        statuses=statuses,
+        executed=executed,
+        blocked_rosters=blocked,
+    )
+
+
 def _render_report(result: BacktestResult) -> str:
     lines = ["# Backtest report", ""]
     for gate in result.gates:
@@ -445,10 +493,12 @@ def run_backtest(
     regret_totals: dict[str, float] = {
         "legacy_point_policy": 0.0,
         "live_selector": 0.0,
+        "live_decision": 0.0,
         "written_rule": 0.0,
         "sleeper_raw": 0.0,
     }
     weekly_regret: dict[int, dict[str, float]] = {}
+    live_decision_blocked = 0
     snapshot_root_policy = policy or load_policy()
     with tempfile.TemporaryDirectory() as tmp:
         tmp_root = Path(tmp)
@@ -488,6 +538,9 @@ def run_backtest(
                     level_sum[level_value] = level_sum.get(level_value, 0.0) + covered * count
             games.extend(_evaluate_games(snapshot, projections, model, seed + 100))
             regrets = _evaluate_regret(snapshot, projections, model, seed + 200)
+            live = _evaluate_live_decision(snapshot, model, seed + 300)
+            regrets["live_decision"] = live.regrets
+            live_decision_blocked += len(live.blocked_rosters)
             weekly_regret[week] = {
                 method: round(sum(values.values()), 4) for method, values in regrets.items()
             }
@@ -606,6 +659,7 @@ def run_backtest(
         worst_week_penalty <= 2.0,
         f"worst_week_legacy_point_policy_minus_baseline={worst_week_penalty:.3f}",
     )
+    metrics["live_decision_blocked"] = live_decision_blocked
     metrics["regret_totals"] = {key: round(value, 4) for key, value in regret_totals.items()}
     metrics["weekly_regret"] = weekly_regret
     result = BacktestResult(gates=gates, metrics=metrics)

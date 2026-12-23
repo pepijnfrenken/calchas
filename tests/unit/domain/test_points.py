@@ -8,6 +8,7 @@ from ffkb.domain.models import LeagueRules, Player, PlayerWeekProjection, Positi
 from ffkb.domain.points import (
     PlayoffRoundInput,
     evaluate_playoff_points,
+    evaluate_playoff_round,
 )
 
 
@@ -751,3 +752,76 @@ def test_cumulative_rounds_only_the_sum() -> None:
     assert all(r.expected_points == round(weekly_raw, 6) for r in result.round_results)
     assert result.cumulative_points == round(4 * weekly_raw, 6)
     assert result.cumulative_points != sum(r.expected_points for r in result.round_results)
+
+
+def test_raw_expected_points_is_unrounded_optimum() -> None:
+    rules = LeagueRules(
+        season=2024,
+        league_id="test_raw_fractional",
+        num_teams=12,
+        roster_positions=["QB", "WR"],
+        scoring_settings={"pass_yd": 0.04, "pass_td": 4.0},
+        playoff_teams=6,
+        playoff_week_start=15,
+        trade_deadline=12,
+        waiver_type="faab",
+    )
+    players = {
+        "QB1": make_player("QB1", "QB"),
+        "WR1": make_player("WR1", "WR"),
+    }
+    roster_ids = ["QB1", "WR1"]
+    mean = 1 / 3
+    round_in = PlayoffRoundInput(
+        round_index=0,
+        week=19,
+        eligible_player_ids=frozenset(roster_ids),
+        projections={
+            "QB1": make_projection("QB1", 19, mean),
+            "WR1": make_projection("WR1", 19, mean),
+        },
+    )
+    result = evaluate_playoff_points(
+        roster_player_ids=roster_ids,
+        players=players,
+        rules=rules,
+        rounds=valid_rounds(round_in),
+    )
+    raw = 2 * mean
+    assert result.round_results[0].raw_expected_points == raw
+    assert result.round_results[0].expected_points == round(raw, 6)
+    assert result.round_results[0].raw_expected_points != result.round_results[0].expected_points
+
+
+def test_evaluate_playoff_round_matches_playoff_points_round_zero() -> None:
+    rules = make_rules()
+    players = make_standard_pool()
+    roster_ids = ["QB1", "RB1", "RB2", "WR1", "WR2", "TE1"]
+    round_in = PlayoffRoundInput(
+        round_index=0,
+        week=19,
+        eligible_player_ids=frozenset(roster_ids),
+        projections={
+            "QB1": make_projection("QB1", 19, 20.0),
+            "RB1": make_projection("RB1", 19, 15.0),
+            "RB2": make_projection("RB2", 19, 10.0),
+            "WR1": make_projection("WR1", 19, 12.0),
+            "WR2": make_projection("WR2", 19, 8.0),
+            "TE1": make_projection("TE1", 19, 10.0),
+        },
+    )
+    full = evaluate_playoff_points(
+        roster_player_ids=roster_ids,
+        players=players,
+        rules=rules,
+        rounds=valid_rounds(round_in),
+    )
+    single = evaluate_playoff_round(
+        roster_player_ids=roster_ids,
+        players=players,
+        rules=rules,
+        round_input=reindexed_round(round_in, 0, 19),
+    )
+    assert single.lineup == full.round_results[0].lineup
+    assert single.raw_expected_points == full.round_results[0].raw_expected_points
+    assert single.expected_points == full.round_results[0].expected_points
