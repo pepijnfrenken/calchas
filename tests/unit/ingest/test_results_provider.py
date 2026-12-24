@@ -133,6 +133,42 @@ def test_unsupported_schema_and_boolean_manifest_season_refetch(tmp_path: Path) 
     assert len(http.calls) == 12
 
 
+def test_validation_failure_preserves_cached_bundle_and_hit_runs_validation(tmp_path: Path) -> None:
+    http = FakeHttp()
+    load_nfl_results(2025, http, tmp_path, NOW, 3600)
+    season_dir = tmp_path / "nfl_results/2025"
+    before = {path.name: path.read_bytes() for path in season_dir.iterdir()}
+    validated: list[str] = []
+
+    def reject(bundle: object) -> None:
+        validated.append("called")
+        raise ValueError("invalid bundle")
+
+    with pytest.raises(ValueError, match="invalid bundle"):
+        load_nfl_results(2025, http, tmp_path, NOW + timedelta(seconds=1), 3600, reject)
+    assert validated == ["called"]
+    assert {path.name: path.read_bytes() for path in season_dir.iterdir()} == before
+
+    class InvalidHttp(FakeHttp):
+        def get_text(
+            self,
+            url: str,
+            params: Mapping[str, str | int | float] | None = None,
+            headers: Mapping[str, str] | None = None,
+            timeout: float | None = None,
+        ) -> str:
+            self.calls.append(("text", url))
+            if url == GAMES_URL:
+                return "invalid new bundle"
+            return {TEAMS_URL: RAW["teams"], STANDINGS_URL: RAW["standings"]}[url]
+
+    http = InvalidHttp()
+    with pytest.raises(ValueError, match="invalid bundle"):
+        load_nfl_results(2025, http, tmp_path, NOW + timedelta(seconds=2), 0, reject)
+    assert {path.name: path.read_bytes() for path in season_dir.iterdir()} == before
+    assert not list(season_dir.parent.glob(".nfl-results-*"))
+
+
 def test_fetch_error_preserves_valid_cache_and_removes_temporary_files(tmp_path: Path) -> None:
     http = FakeHttp()
     load_nfl_results(2025, http, tmp_path, NOW, 3600)

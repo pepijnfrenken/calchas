@@ -6,6 +6,7 @@ import math
 import os
 import shutil
 import tempfile
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Any
@@ -155,6 +156,7 @@ def load_nfl_results(
     cache_dir: str | Path,
     now: datetime,
     max_age_seconds: int | float,
+    validate_bundle: Callable[[NflResultsBundle], object] | None = None,
 ) -> NflResultsBundle:
     validated_season = _validate_season(season)
     validated_now = _validate_now(now)
@@ -162,6 +164,8 @@ def load_nfl_results(
     directory = Path(cache_dir) / "nfl_results" / str(validated_season)
     cached = _load_cache(directory, validated_season, validated_now, max_age)
     if cached is not None:
+        if validate_bundle is not None:
+            validate_bundle(cached)
         return cached
     stamp = http.get_json(NFLVERSE_STAMP)
     last_updated: Any = stamp.get("last_updated") if isinstance(stamp, dict) else None
@@ -185,5 +189,7 @@ def load_nfl_results(
         teams_csv=teams,
         standings_csv=standings,
     )
+    if validate_bundle is not None:
+        validate_bundle(bundle)
     _write_cache(directory, bundle)
     return bundle

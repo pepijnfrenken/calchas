@@ -1,12 +1,28 @@
 from __future__ import annotations
 
 from ffkb.ingest.nfl_results import NflFieldReplayBuild
+from ffkb.ingest.providers.results import NflResultsProvenance
 
 
-def render_nfl_field_replay(build: NflFieldReplayBuild, hashes: dict[str, str]) -> str:
+def render_nfl_field_replay(
+    build: NflFieldReplayBuild,
+    hashes: dict[str, str],
+    provenance: NflResultsProvenance | None = None,
+) -> str:
     lines = ["# NFL field results", ""]
     for name in ("schedule", "teams", "standings"):
         lines.append(f"- {name}_sha256: {hashes[name]}")
+    if provenance is not None:
+        lines.append("")
+        lines.append("## Provenance")
+        lines.append("")
+        lines.append(f"- retrieved_at: {provenance.retrieved_at.isoformat()}")
+        lines.append(f"- source_last_updated: {provenance.source_last_updated}")
+        lines.append(f"- schema_version: {provenance.schema_version}")
+        for name, url in sorted(provenance.source_urls.items()):
+            lines.append(f"- {name}_source_url: {url}")
+        for name, digest in sorted(provenance.content_sha256.items()):
+            lines.append(f"- {name}_raw_sha256: {digest}")
     lines.append("")
     lines.append("## Field")
     lines.append("")

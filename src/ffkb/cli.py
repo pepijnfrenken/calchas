@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,7 +23,8 @@ from ffkb.eval.backtest import run_backtest
 from ffkb.ingest.field_results import parse_field_replay
 from ffkb.ingest.freshness import validate_snapshot
 from ffkb.ingest.http import HttpxClient
-from ffkb.ingest.nfl_results import build_nfl_field_replay
+from ffkb.ingest.nfl_results import NflFieldReplayBuild, build_nfl_field_replay
+from ffkb.ingest.providers.results import NflResultsBundle, load_nfl_results
 from ffkb.ingest.replay_contract import parse_replay
 from ffkb.ingest.snapshot import SnapshotStore, parse_datetime
 from ffkb.ledger import build_scorecard, settle, sync_ledger
@@ -59,6 +61,16 @@ def _positive_season(value: str) -> int:
     if season <= 0:
         raise argparse.ArgumentTypeError("season must be a positive integer")
     return season
+
+
+def _nonnegative_finite(value: str) -> float:
+    try:
+        age = float(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("max age must be a nonnegative finite number") from exc
+    if not math.isfinite(age) or age < 0:
+        raise argparse.ArgumentTypeError("max age must be a nonnegative finite number")
+    return age
 
 
 def build_parser() -> Any:
@@ -136,9 +148,12 @@ def build_parser() -> Any:
     field_cmd.add_argument("--out", required=True)
 
     nfl_field_replay = subparsers.add_parser("nfl-field-replay")
-    nfl_field_replay.add_argument("--schedule", required=True)
-    nfl_field_replay.add_argument("--teams", required=True)
-    nfl_field_replay.add_argument("--standings", required=True)
+    nfl_field_replay.add_argument("--schedule")
+    nfl_field_replay.add_argument("--teams")
+    nfl_field_replay.add_argument("--standings")
+    nfl_field_replay.add_argument("--fetch", action="store_true")
+    nfl_field_replay.add_argument("--cache-dir")
+    nfl_field_replay.add_argument("--max-age-seconds", type=_nonnegative_finite, default=3600.0)
     nfl_field_replay.add_argument("--season", type=_positive_season, required=True)
     nfl_field_replay.add_argument("--out", required=True)
     return parser
@@ -371,34 +386,99 @@ def _run_field_replay(root: Path, input_arg: str, out_arg: str) -> int:
 
 
 def _run_nfl_field_replay(
-    root: Path, schedule_arg: str, teams_arg: str, standings_arg: str, season: int, out_arg: str
+    root: Path,
+    schedule_arg: str | None,
+    teams_arg: str | None,
+    standings_arg: str | None,
+    season: int,
+    out_arg: str,
+    fetch: bool = False,
+    cache_dir: str | None = None,
+    max_age_seconds: float = 3600.0,
 ) -> int:
-    payloads: dict[str, bytes] = {}
-    for name, argument in (
-        ("schedule", schedule_arg),
-        ("teams", teams_arg),
-        ("standings", standings_arg),
-    ):
-        path = Path(argument)
-        if not path.is_absolute():
-            path = root / path
-        try:
-            payloads[name] = path.read_bytes()
-        except OSError as exc:
-            print(f"NFL {name} input file error: {exc}", file=sys.stderr)
+    inputs = (schedule_arg, teams_arg, standings_arg)
+    if fetch:
+        if any(inputs):
+            print("NFL results file inputs cannot be combined with --fetch", file=sys.stderr)
             return 2
-    hashes = {name: hashlib.sha256(payload).hexdigest() for name, payload in payloads.items()}
-    try:
-        build = build_nfl_field_replay(
-            payloads["schedule"].decode("utf-8"),
-            payloads["teams"].decode("utf-8"),
-            payloads["standings"].decode("utf-8"),
-            season,
-        )
-        text = render_nfl_field_replay(build, hashes)
-    except (UnicodeDecodeError, ValueError) as exc:
-        print(f"invalid NFL results input: {exc}", file=sys.stderr)
-        return 2
+        if not cache_dir:
+            print("NFL fetch mode requires --cache-dir", file=sys.stderr)
+            return 2
+        cache_path = Path(cache_dir)
+        if not cache_path.is_absolute():
+            cache_path = root / cache_path
+        http: HttpxClient | None = None
+        fetch_error = False
+        try:
+            http = HttpxClient()
+            validated_build: list[NflFieldReplayBuild] = []
+
+            def validate_bundle(bundle: NflResultsBundle) -> None:
+                validated_build.append(
+                    build_nfl_field_replay(
+                        bundle.schedule_csv, bundle.teams_csv, bundle.standings_csv, season
+                    )
+                )
+
+            bundle = load_nfl_results(
+                season,
+                http,
+                cache_path,
+                datetime.now(UTC),
+                max_age_seconds,
+                validate_bundle=validate_bundle,
+            )
+            payload_text = {
+                "schedule": bundle.schedule_csv,
+                "teams": bundle.teams_csv,
+                "standings": bundle.standings_csv,
+            }
+            hashes = {
+                name: hashlib.sha256(value.encode("utf-8")).hexdigest()
+                for name, value in payload_text.items()
+            }
+            text = render_nfl_field_replay(validated_build[0], hashes, bundle.provenance)
+        except (OSError, RuntimeError, UnicodeDecodeError, ValueError) as exc:
+            print(f"NFL results fetch error: {exc}", file=sys.stderr)
+            fetch_error = True
+        if http is not None:
+            try:
+                http.client.close()
+            except OSError as exc:
+                print(f"NFL results HTTP client close error: {exc}", file=sys.stderr)
+                return 2
+        if fetch_error:
+            return 2
+    else:
+        if not all(inputs):
+            print(
+                "offline NFL results mode requires --schedule, --teams, and --standings",
+                file=sys.stderr,
+            )
+            return 2
+        payloads: dict[str, bytes] = {}
+        for name, argument in zip(("schedule", "teams", "standings"), inputs, strict=True):
+            assert argument is not None
+            path = Path(argument)
+            if not path.is_absolute():
+                path = root / path
+            try:
+                payloads[name] = path.read_bytes()
+            except OSError as exc:
+                print(f"NFL {name} input file error: {exc}", file=sys.stderr)
+                return 2
+        hashes = {name: hashlib.sha256(payload).hexdigest() for name, payload in payloads.items()}
+        try:
+            build = build_nfl_field_replay(
+                payloads["schedule"].decode("utf-8"),
+                payloads["teams"].decode("utf-8"),
+                payloads["standings"].decode("utf-8"),
+                season,
+            )
+            text = render_nfl_field_replay(build, hashes)
+        except (UnicodeDecodeError, ValueError) as exc:
+            print(f"invalid NFL results input: {exc}", file=sys.stderr)
+            return 2
     try:
         out_path = _resolve_out(root, out_arg)
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -420,7 +500,15 @@ def main(argv: list[str] | None = None) -> int:
         return _run_field_replay(root, args.input, args.out)
     if args.command == "nfl-field-replay":
         return _run_nfl_field_replay(
-            root, args.schedule, args.teams, args.standings, args.season, args.out
+            root,
+            args.schedule,
+            args.teams,
+            args.standings,
+            args.season,
+            args.out,
+            args.fetch,
+            args.cache_dir,
+            args.max_age_seconds,
         )
     try:
         policy = load_policy(root / "config" / "policy.toml")
