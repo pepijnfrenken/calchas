@@ -89,6 +89,28 @@ output path print a clear error to stderr and exit 2 without a traceback.
 `tests/fixtures/field_results/constructed.json` is a hand-constructed legal
 14-team field with same-conference early rounds and a cross-conference final.
 
+## Official NFL results adapter
+
+`ingest/nfl_results.py` accepts CSV text and a season. `parse_nfl_schedule` requires the documented schedule
+columns, ignores extra columns, keeps target-season postseason games, and maps `WC`, `DIV`, `CON`, and `SB`
+to the four replay rounds. For 2021 and later it enforces NFL weeks 19 through 22. Blank scores and tied
+scores remain unresolved. It never invents a winner.
+
+`build_nfl_field` joins the exact `team_abbr` values to `team_conf`, then selects target-season standings rows
+with integer seeds 1 through 7. The `playoff` value is optional metadata because it records elimination
+rounds and can be blank for the champion. It does not normalize aliases or infer a conference. `PlayoffField`
+enforces 14 unique teams and complete seeds in each conference.
+
+`build_nfl_field_replay` validates each scheduled pairing against current round eligibility. It returns a
+frozen `NflFieldReplayBuild` containing the field, complete round prefix, pending game IDs and reasons, and a
+full replay result only after all four rounds complete. Missing rows and unresolved games stop processing
+before later rounds. Unknown or ineligible teams and invalid conference pairings fail the input.
+
+The offline command is `ffkb nfl-field-replay --schedule <csv> --teams <csv> --standings <csv> --season
+<int> --out <md>`. Its report includes all three input hashes, the seeded field, complete rounds, and either
+the champion or pending reasons. It uses no timestamps or provider calls and exits 0 for valid pending data.
+The real 2025 fixture and retrieval provenance are in `tests/fixtures/nfl_results/`.
+
 ## Ingestion limits
 
 No provider adapter or snapshot currently emits conference labels, playoff seeds, or elimination history for the 14 NFL playoff teams. Ingestion must supply all three explicitly before a field can be built. Club code normalization remains in `domain/identity.py`; this contract accepts the explicit codes it is given and does not guess aliases or conference membership.

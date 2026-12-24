@@ -72,6 +72,7 @@ uv run ffkb scorecard --season 2026 --ledger ledger/ --out reports/scorecard-202
 uv run ffkb playoff-replay --input tests/fixtures/playoff_replay/chopped.json --out reports/playoff-chopped.md
 uv run ffkb playoff-replay --input tests/fixtures/playoff_replay/points.json --out reports/playoff-points.md
 uv run ffkb field-replay --input tests/fixtures/field_results/constructed.json --out reports/field-results.md
+uv run ffkb nfl-field-replay --schedule tests/fixtures/nfl_results/schedule.csv --teams tests/fixtures/nfl_results/teams.csv --standings tests/fixtures/nfl_results/standings.csv --season 2025 --out reports/nfl-field-results.md
 ```
 
 `ffkb playoff-replay` replays a reviewed Chopped or Points contest from an explicit constructed JSON contract
@@ -87,6 +88,13 @@ to `--out`, and exits 2 with a clear error (no traceback) on malformed JSON, a s
 schedule or conference pairing, a missing input file, or an unwritable output. It dispatches before policy or
 provider wiring, makes no provider calls, and reads no actual points. The fixture under
 `tests/fixtures/field_results/` is the smoke example; see `docs/playoff-field.md` for the contract.
+
+`ffkb nfl-field-replay` builds a 14-team field from explicit team and standings CSVs, then replays official
+schedule results through each completed round. It writes deterministic Markdown with a SHA-256 for each input,
+the field, all complete round outcomes, and either the champion or pending game IDs and reasons. Pending games
+exit 0; malformed files, schemas, joins, schedules, or output paths exit 2 without a traceback. The command
+runs before policy or provider wiring and never reads actual points. See `docs/playoff-field.md` and the
+fixture provenance in `tests/fixtures/nfl_results/provenance.md`.
 
 `tests/fixtures/backtest` is generator-matched synthetic smoke evidence (fake players, per-week fetch timestamps written two days before each kickoff); `tests/fixtures/backtest_real` holds real league snapshots. The backtest evaluation path in `src/ffkb/eval/backtest.py` censors post-kickoff projection records before building consensus projections; the `.json` model artifacts themselves are not censoring code. See `docs/verification.md` for the smoke-evidence contract and `docs/model-provenance.md` for artifact hashes. The synthetic fixture is a required CI gate; the real dataset is not yet one.
 

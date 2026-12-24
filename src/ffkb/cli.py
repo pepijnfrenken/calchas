@@ -22,6 +22,7 @@ from ffkb.eval.backtest import run_backtest
 from ffkb.ingest.field_results import parse_field_replay
 from ffkb.ingest.freshness import validate_snapshot
 from ffkb.ingest.http import HttpxClient
+from ffkb.ingest.nfl_results import build_nfl_field_replay
 from ffkb.ingest.replay_contract import parse_replay
 from ffkb.ingest.snapshot import SnapshotStore, parse_datetime
 from ffkb.ledger import build_scorecard, settle, sync_ledger
@@ -37,6 +38,7 @@ from ffkb.report.artifacts import (
 )
 from ffkb.report.field_results import render_field_results
 from ffkb.report.markdown import render_weekly_report
+from ffkb.report.nfl_results import render_nfl_field_replay
 from ffkb.report.replay import render_replay
 
 
@@ -47,6 +49,16 @@ def _add_decision_args(parser: Any) -> None:
     parser.add_argument("--sims", type=int, default=None)
     parser.add_argument("--out", default="runs")
     parser.add_argument("--model", default=None)
+
+
+def _positive_season(value: str) -> int:
+    try:
+        season = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("season must be a positive integer") from exc
+    if season <= 0:
+        raise argparse.ArgumentTypeError("season must be a positive integer")
+    return season
 
 
 def build_parser() -> Any:
@@ -122,6 +134,13 @@ def build_parser() -> Any:
     field_cmd = subparsers.add_parser("field-replay")
     field_cmd.add_argument("--input", required=True)
     field_cmd.add_argument("--out", required=True)
+
+    nfl_field_replay = subparsers.add_parser("nfl-field-replay")
+    nfl_field_replay.add_argument("--schedule", required=True)
+    nfl_field_replay.add_argument("--teams", required=True)
+    nfl_field_replay.add_argument("--standings", required=True)
+    nfl_field_replay.add_argument("--season", type=_positive_season, required=True)
+    nfl_field_replay.add_argument("--out", required=True)
     return parser
 
 
@@ -351,6 +370,46 @@ def _run_field_replay(root: Path, input_arg: str, out_arg: str) -> int:
     return 0
 
 
+def _run_nfl_field_replay(
+    root: Path, schedule_arg: str, teams_arg: str, standings_arg: str, season: int, out_arg: str
+) -> int:
+    payloads: dict[str, bytes] = {}
+    for name, argument in (
+        ("schedule", schedule_arg),
+        ("teams", teams_arg),
+        ("standings", standings_arg),
+    ):
+        path = Path(argument)
+        if not path.is_absolute():
+            path = root / path
+        try:
+            payloads[name] = path.read_bytes()
+        except OSError as exc:
+            print(f"NFL {name} input file error: {exc}", file=sys.stderr)
+            return 2
+    hashes = {name: hashlib.sha256(payload).hexdigest() for name, payload in payloads.items()}
+    try:
+        build = build_nfl_field_replay(
+            payloads["schedule"].decode("utf-8"),
+            payloads["teams"].decode("utf-8"),
+            payloads["standings"].decode("utf-8"),
+            season,
+        )
+        text = render_nfl_field_replay(build, hashes)
+    except (UnicodeDecodeError, ValueError) as exc:
+        print(f"invalid NFL results input: {exc}", file=sys.stderr)
+        return 2
+    try:
+        out_path = _resolve_out(root, out_arg)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text, encoding="utf-8")
+    except OSError as exc:
+        print(f"NFL results output file error: {exc}", file=sys.stderr)
+        return 2
+    print(text, end="")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -359,6 +418,10 @@ def main(argv: list[str] | None = None) -> int:
         return _run_playoff_replay(root, args.input, args.out)
     if args.command == "field-replay":
         return _run_field_replay(root, args.input, args.out)
+    if args.command == "nfl-field-replay":
+        return _run_nfl_field_replay(
+            root, args.schedule, args.teams, args.standings, args.season, args.out
+        )
     try:
         policy = load_policy(root / "config" / "policy.toml")
         store = SnapshotStore(root, policy)
