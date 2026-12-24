@@ -1,21 +1,31 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+from pydantic import ValidationError
 
 from ffkb.config import ConfigError, Policy, load_policy
 from ffkb.decide.lineup import decide_lineup
 from ffkb.decide.trade import evaluate_trade, scan_trades
 from ffkb.decide.waiver import decide_waivers
 from ffkb.decide.weekly import run_weekly
+from ffkb.domain.field_results import replay_field_results
 from ffkb.domain.models import Recommendation
+from ffkb.domain.playoffs import transactions_disabled
 from ffkb.eval.backtest import run_backtest
+from ffkb.ingest.field_results import parse_field_replay
 from ffkb.ingest.freshness import validate_snapshot
 from ffkb.ingest.http import HttpxClient
+from ffkb.ingest.nfl_results import NflFieldReplayBuild, build_nfl_field_replay
+from ffkb.ingest.providers.results import NflResultsBundle, load_nfl_results
+from ffkb.ingest.replay_contract import parse_replay
 from ffkb.ingest.snapshot import SnapshotStore, parse_datetime
 from ffkb.ledger import build_scorecard, settle, sync_ledger
 from ffkb.model.calibrate import CalibrationRow, calibrate
@@ -28,7 +38,10 @@ from ffkb.report.artifacts import (
     write_manifest,
     write_report,
 )
+from ffkb.report.field_results import render_field_results
 from ffkb.report.markdown import render_weekly_report
+from ffkb.report.nfl_results import render_nfl_field_replay
+from ffkb.report.replay import render_replay
 
 
 def _add_decision_args(parser: Any) -> None:
@@ -38,6 +51,26 @@ def _add_decision_args(parser: Any) -> None:
     parser.add_argument("--sims", type=int, default=None)
     parser.add_argument("--out", default="runs")
     parser.add_argument("--model", default=None)
+
+
+def _positive_season(value: str) -> int:
+    try:
+        season = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("season must be a positive integer") from exc
+    if season <= 0:
+        raise argparse.ArgumentTypeError("season must be a positive integer")
+    return season
+
+
+def _nonnegative_finite(value: str) -> float:
+    try:
+        age = float(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("max age must be a nonnegative finite number") from exc
+    if not math.isfinite(age) or age < 0:
+        raise argparse.ArgumentTypeError("max age must be a nonnegative finite number")
+    return age
 
 
 def build_parser() -> Any:
@@ -105,6 +138,24 @@ def build_parser() -> Any:
     scorecard_cmd.add_argument("--season", type=int, required=True)
     scorecard_cmd.add_argument("--ledger", default="ledger/")
     scorecard_cmd.add_argument("--out", default=None)
+
+    replay_cmd = subparsers.add_parser("playoff-replay")
+    replay_cmd.add_argument("--input", required=True)
+    replay_cmd.add_argument("--out", required=True)
+
+    field_cmd = subparsers.add_parser("field-replay")
+    field_cmd.add_argument("--input", required=True)
+    field_cmd.add_argument("--out", required=True)
+
+    nfl_field_replay = subparsers.add_parser("nfl-field-replay")
+    nfl_field_replay.add_argument("--schedule")
+    nfl_field_replay.add_argument("--teams")
+    nfl_field_replay.add_argument("--standings")
+    nfl_field_replay.add_argument("--fetch", action="store_true")
+    nfl_field_replay.add_argument("--cache-dir")
+    nfl_field_replay.add_argument("--max-age-seconds", type=_nonnegative_finite, default=3600.0)
+    nfl_field_replay.add_argument("--season", type=_positive_season, required=True)
+    nfl_field_replay.add_argument("--out", required=True)
     return parser
 
 
@@ -139,6 +190,43 @@ def _parse_ids(values: list[str]) -> list[str]:
     return ids
 
 
+def _blocked_points_transaction(
+    command: str,
+    snapshot: Any,
+    run_id: str,
+) -> Recommendation:
+    snapshot_id = snapshot.manifest.snapshot_id
+    if command == "waiver":
+        return Recommendation(
+            decision_id=f"waiver-{snapshot_id}-w{snapshot.week}",
+            kind="waiver",
+            status="BLOCKED",
+            action="PLAYOFF_POINTS_NO_WAIVERS",
+            player_ids=[],
+            partner_player_ids=[],
+            expected_delta=0.0,
+            ci95=(0.0, 0.0),
+            rationale=["playoff points format disables waivers"],
+            snapshot_id=snapshot_id,
+            run_id=run_id,
+            evidence={"label": "PLAYOFF_POINTS_NO_WAIVERS"},
+        )
+    return Recommendation(
+        decision_id=f"trade-{snapshot_id}-w{snapshot.week}",
+        kind="trade",
+        status="BLOCKED",
+        action="PLAYOFF_POINTS_NO_TRADES",
+        player_ids=[],
+        partner_player_ids=[],
+        expected_delta=0.0,
+        ci95=(0.0, 0.0),
+        rationale=["playoff points format disables trades"],
+        snapshot_id=snapshot_id,
+        run_id=run_id,
+        evidence={"label": "PLAYOFF_POINTS_NO_TRADES"},
+    )
+
+
 def _run_single_decision(
     *,
     root: Path,
@@ -165,11 +253,20 @@ def _run_single_decision(
         print(artifact_dir)
         print(f"run_id={run_id}")
         return 2
-    resolved_model = _resolve_model(root, model_arg)
-    if not resolved_model.exists():
-        raise ConfigError(f"model artifact not found: {resolved_model}")
-    model = DistributionModel.from_file(resolved_model)
-    result = runner(snapshot, model, as_of, sims, seed, run_id)
+    blocked_tx = command in ("waiver", "trade-scan", "trade-evaluate") and transactions_disabled(
+        snapshot.league.playoff_format
+    )
+    if blocked_tx:
+        result: Recommendation | list[Recommendation] = _blocked_points_transaction(
+            command, snapshot, run_id
+        )
+        resolved_model = None
+    else:
+        resolved_model = _resolve_model(root, model_arg)
+        if not resolved_model.exists():
+            raise ConfigError(f"model artifact not found: {resolved_model}")
+        model = DistributionModel.from_file(resolved_model)
+        result = runner(snapshot, model, as_of, sims, seed, run_id)
     decisions: list[Recommendation] = (
         [result] if isinstance(result, Recommendation) else list(result)
     )
@@ -181,8 +278,8 @@ def _run_single_decision(
         season=snapshot.season,
         week=snapshot.week,
         policy=policy,
-        model_artifact_hash=model.artifact.content_hash,
-        model_path=str(resolved_model),
+        model_artifact_hash=(model.artifact.content_hash if not blocked_tx else ""),
+        model_path=str(resolved_model) if not blocked_tx else "",
         seed=seed,
         sims=sims,
         trade_sims=None,
@@ -205,10 +302,214 @@ def _run_single_decision(
     return 0
 
 
+def _run_playoff_replay(root: Path, input_arg: str, out_arg: str) -> int:
+    input_path = Path(input_arg)
+    if not input_path.is_absolute():
+        input_path = root / input_path
+    try:
+        payload = input_path.read_bytes()
+    except FileNotFoundError:
+        print(f"replay input file not found: {input_path}", file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(f"replay input file error: {exc}", file=sys.stderr)
+        return 2
+    sha256 = hashlib.sha256(payload).hexdigest()
+    try:
+        _, result = parse_replay(payload.decode("utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"malformed replay JSON: {exc}", file=sys.stderr)
+        return 2
+    except UnicodeDecodeError:
+        print("replay input is not valid UTF-8 JSON", file=sys.stderr)
+        return 2
+    except ValidationError as exc:
+        print(f"invalid replay schema: {exc}", file=sys.stderr)
+        return 2
+    except ValueError as exc:
+        print(f"invalid replay: {exc}", file=sys.stderr)
+        return 2
+    text = render_replay(result, sha256)
+    try:
+        out_path = _resolve_out(root, out_arg)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text)
+    except OSError as exc:
+        print(f"replay output file error: {exc}", file=sys.stderr)
+        return 2
+    print(text, end="")
+    return 0
+
+
+def _run_field_replay(root: Path, input_arg: str, out_arg: str) -> int:
+    input_path = Path(input_arg)
+    if not input_path.is_absolute():
+        input_path = root / input_path
+    try:
+        payload = input_path.read_bytes()
+    except FileNotFoundError:
+        print(f"field replay input file not found: {input_path}", file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(f"field replay input file error: {exc}", file=sys.stderr)
+        return 2
+    sha256 = hashlib.sha256(payload).hexdigest()
+    try:
+        replay = parse_field_replay(payload.decode("utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"malformed field replay JSON: {exc}", file=sys.stderr)
+        return 2
+    except UnicodeDecodeError:
+        print("field replay input is not valid UTF-8 JSON", file=sys.stderr)
+        return 2
+    except ValidationError as exc:
+        print(f"invalid field replay schema: {exc}", file=sys.stderr)
+        return 2
+    except ValueError as exc:
+        print(f"invalid field replay: {exc}", file=sys.stderr)
+        return 2
+    try:
+        result = replay_field_results(replay)
+    except ValueError as exc:
+        print(f"invalid field replay: {exc}", file=sys.stderr)
+        return 2
+    text = render_field_results(result, sha256)
+    try:
+        out_path = _resolve_out(root, out_arg)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text)
+    except OSError as exc:
+        print(f"field replay output file error: {exc}", file=sys.stderr)
+        return 2
+    print(text, end="")
+    return 0
+
+
+def _run_nfl_field_replay(
+    root: Path,
+    schedule_arg: str | None,
+    teams_arg: str | None,
+    standings_arg: str | None,
+    season: int,
+    out_arg: str,
+    fetch: bool = False,
+    cache_dir: str | None = None,
+    max_age_seconds: float = 3600.0,
+) -> int:
+    inputs = (schedule_arg, teams_arg, standings_arg)
+    if fetch:
+        if any(inputs):
+            print("NFL results file inputs cannot be combined with --fetch", file=sys.stderr)
+            return 2
+        if not cache_dir:
+            print("NFL fetch mode requires --cache-dir", file=sys.stderr)
+            return 2
+        cache_path = Path(cache_dir)
+        if not cache_path.is_absolute():
+            cache_path = root / cache_path
+        http: HttpxClient | None = None
+        fetch_error = False
+        try:
+            http = HttpxClient()
+            validated_build: list[NflFieldReplayBuild] = []
+
+            def validate_bundle(bundle: NflResultsBundle) -> None:
+                validated_build.append(
+                    build_nfl_field_replay(
+                        bundle.schedule_csv, bundle.teams_csv, bundle.standings_csv, season
+                    )
+                )
+
+            bundle = load_nfl_results(
+                season,
+                http,
+                cache_path,
+                datetime.now(UTC),
+                max_age_seconds,
+                validate_bundle=validate_bundle,
+            )
+            payload_text = {
+                "schedule": bundle.schedule_csv,
+                "teams": bundle.teams_csv,
+                "standings": bundle.standings_csv,
+            }
+            hashes = {
+                name: hashlib.sha256(value.encode("utf-8")).hexdigest()
+                for name, value in payload_text.items()
+            }
+            text = render_nfl_field_replay(validated_build[0], hashes, bundle.provenance)
+        except (OSError, RuntimeError, UnicodeDecodeError, ValueError) as exc:
+            print(f"NFL results fetch error: {exc}", file=sys.stderr)
+            fetch_error = True
+        if http is not None:
+            try:
+                http.client.close()
+            except OSError as exc:
+                print(f"NFL results HTTP client close error: {exc}", file=sys.stderr)
+                return 2
+        if fetch_error:
+            return 2
+    else:
+        if not all(inputs):
+            print(
+                "offline NFL results mode requires --schedule, --teams, and --standings",
+                file=sys.stderr,
+            )
+            return 2
+        payloads: dict[str, bytes] = {}
+        for name, argument in zip(("schedule", "teams", "standings"), inputs, strict=True):
+            assert argument is not None
+            path = Path(argument)
+            if not path.is_absolute():
+                path = root / path
+            try:
+                payloads[name] = path.read_bytes()
+            except OSError as exc:
+                print(f"NFL {name} input file error: {exc}", file=sys.stderr)
+                return 2
+        hashes = {name: hashlib.sha256(payload).hexdigest() for name, payload in payloads.items()}
+        try:
+            build = build_nfl_field_replay(
+                payloads["schedule"].decode("utf-8"),
+                payloads["teams"].decode("utf-8"),
+                payloads["standings"].decode("utf-8"),
+                season,
+            )
+            text = render_nfl_field_replay(build, hashes)
+        except (UnicodeDecodeError, ValueError) as exc:
+            print(f"invalid NFL results input: {exc}", file=sys.stderr)
+            return 2
+    try:
+        out_path = _resolve_out(root, out_arg)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text, encoding="utf-8")
+    except OSError as exc:
+        print(f"NFL results output file error: {exc}", file=sys.stderr)
+        return 2
+    print(text, end="")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
+    if args.command == "playoff-replay":
+        return _run_playoff_replay(root, args.input, args.out)
+    if args.command == "field-replay":
+        return _run_field_replay(root, args.input, args.out)
+    if args.command == "nfl-field-replay":
+        return _run_nfl_field_replay(
+            root,
+            args.schedule,
+            args.teams,
+            args.standings,
+            args.season,
+            args.out,
+            args.fetch,
+            args.cache_dir,
+            args.max_age_seconds,
+        )
     try:
         policy = load_policy(root / "config" / "policy.toml")
         store = SnapshotStore(root, policy)
@@ -359,7 +660,7 @@ def main(argv: list[str] | None = None) -> int:
                 out_arg=args.out,
                 model_arg=args.model,
                 runner=lambda s, m, a, n, sd, rid: evaluate_trade(
-                    s, m, give_ids, get_ids, n, sd, run_id=rid
+                    s, m, give_ids, get_ids, n, sd, run_id=rid, as_of=a if args.as_of else None
                 ),
             )
     except FileNotFoundError as exc:

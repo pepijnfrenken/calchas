@@ -24,6 +24,7 @@ from ffkb.domain.models import (
     TeamStatsRow,
     WeatherForecast,
 )
+from ffkb.domain.playoffs import PLAYOFF_FORMATS, PlayoffFormat
 from ffkb.ingest.http import HttpClient
 from ffkb.ingest.providers import SourceResult
 from ffkb.ingest.providers import bookmakers as bookmakers_provider
@@ -157,6 +158,13 @@ def normalize_league(raw: dict[str, Any]) -> LeagueRules:
         waiver_type = "faab"
     else:
         waiver_type = "rolling"
+    format_raw = raw.get("playoff_format")
+    if format_raw is None:
+        playoff_format: PlayoffFormat = "standard"
+    elif isinstance(format_raw, str) and format_raw in PLAYOFF_FORMATS:
+        playoff_format = cast(PlayoffFormat, format_raw)
+    else:
+        raise ValueError(f"unknown playoff format: {format_raw}")
     return LeagueRules(
         season=int(raw.get("season") or settings.get("season") or 0),
         league_id=str(raw.get("league_id") or ""),
@@ -167,6 +175,7 @@ def normalize_league(raw: dict[str, Any]) -> LeagueRules:
         playoff_week_start=int(settings.get("playoff_week_start") or 0),
         trade_deadline=(int(trade_deadline_raw) if trade_deadline_raw is not None else None),
         waiver_type=waiver_type,
+        playoff_format=playoff_format,
     )
 
 

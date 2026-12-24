@@ -20,6 +20,15 @@ league-not-found provider error, which is the intended rejection point.
 `config/policy.example.toml` is the annotated template; copy it over
 `config/policy.toml` and fill in your values.
 
+## Playoff format
+
+The league payload parser (`src/ffkb/ingest/snapshot.py:normalize_league`) reads one explicit top
+level `playoff_format` string key, one of `standard`, `chopped`, or `points`, and rejects an unknown
+value. When the key is absent, the format defaults to `standard`, which keeps every current fixture
+behaviour unchanged. The concrete Sleeper playoff payload keys and their numeric values are not
+inferred; set this key explicitly if you run a Chopped or Points playoff league. `docs/model.md`
+documents the format contract and the unresolved playoff rules.
+
 Where to find yours:
 
 - `league_id`: the 19-digit number in your league page URL,

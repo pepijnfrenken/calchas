@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 
 import numpy as np
 
@@ -16,6 +17,32 @@ from ffkb.model.distribution import DistributionModel, sorted_player_ids
 from ffkb.model.projection import build_projections
 
 INACTIVE_STATUSES = frozenset({"OUT", "IR", "PUP", "SUSPENDED", "DOUBTFUL", "UNKNOWN"})
+
+
+def select_lineup(
+    lineups: list[Any],
+    draws: np.ndarray,
+    player_ids: list[str],
+    opponent_scores: np.ndarray | None,
+) -> Any:
+    index = {pid: i for i, pid in enumerate(player_ids)}
+    best_lineup = lineups[0]
+    best_key = (-1.0, -1e18)
+    for lineup in lineups:
+        columns = [index[pid] for pid in lineup.player_ids if pid in index]
+        scores = draws[:, columns].sum(axis=1) if columns else np.zeros(draws.shape[0])
+        expected_points = float(scores.mean())
+        if opponent_scores is None:
+            win_probability = expected_points
+        else:
+            win_probability = float(
+                np.mean(scores > opponent_scores) + 0.5 * np.mean(scores == opponent_scores)
+            )
+        key = (win_probability, expected_points)
+        if key > best_key:
+            best_key = key
+            best_lineup = lineup
+    return best_lineup
 
 
 def user_roster_id(snapshot: Snapshot) -> int:
@@ -155,22 +182,7 @@ def decide_lineup(
     if opponent_lineup_ids is not None:
         opponent_cols = [index[pid] for pid in opponent_lineup_ids if pid in index]
         opponent_scores = draws[:, opponent_cols].sum(axis=1)
-    best_lineup = lineups[0]
-    best_key: tuple[float, float] = (-1.0, -1e18)
-    for lineup in lineups:
-        cols = [index[pid] for pid in lineup.player_ids if pid in index]
-        scores = draws[:, cols].sum(axis=1) if cols else np.zeros(n)
-        expected_points = float(scores.mean())
-        if opponent_scores is not None:
-            win_probability = float(
-                np.mean(scores > opponent_scores) + 0.5 * np.mean(scores == opponent_scores)
-            )
-        else:
-            win_probability = expected_points
-        key = (win_probability, expected_points)
-        if key > best_key:
-            best_key = key
-            best_lineup = lineup
+    best_lineup = select_lineup(lineups, draws, all_ids, opponent_scores)
     as_set_cols = [index[pid] for pid in as_set if pid in index]
     as_set_scores = draws[:, as_set_cols].sum(axis=1) if as_set_cols else np.zeros(n)
     as_set_expected_points = float(as_set_scores.mean())

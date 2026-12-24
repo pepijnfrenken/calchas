@@ -1,0 +1,57 @@
+{
+ "field": {
+  "afc": [
+   {"team": "AFC1", "seed": 1},
+   {"team": "AFC2", "seed": 2},
+   {"team": "AFC3", "seed": 3},
+   {"team": "AFC4", "seed": 4},
+   {"team": "AFC5", "seed": 5},
+   {"team": "AFC6", "seed": 6},
+   {"team": "AFC7", "seed": 7}
+  ],
+  "nfc": [
+   {"team": "NFC1", "seed": 1},
+   {"team": "NFC2", "seed": 2},
+   {"team": "NFC3", "seed": 3},
+   {"team": "NFC4", "seed": 4},
+   {"team": "NFC5", "seed": 5},
+   {"team": "NFC6", "seed": 6},
+   {"team": "NFC7", "seed": 7}
+  ]
+ },
+ "rounds": [
+  {
+   "round": "wild_card",
+   "games": [
+    {"away": "AFC2", "home": "AFC7", "winner": "AFC2"},
+    {"away": "AFC3", "home": "AFC6", "winner": "AFC3"},
+    {"away": "AFC4", "home": "AFC5", "winner": "AFC4"},
+    {"away": "NFC2", "home": "NFC7", "winner": "NFC7"},
+    {"away": "NFC3", "home": "NFC6", "winner": "NFC6"},
+    {"away": "NFC4", "home": "NFC5", "winner": "NFC4"}
+   ]
+  },
+  {
+   "round": "divisional",
+   "games": [
+    {"away": "AFC1", "home": "AFC4", "winner": "AFC1"},
+    {"away": "AFC2", "home": "AFC3", "winner": "AFC3"},
+    {"away": "NFC1", "home": "NFC7", "winner": "NFC7"},
+    {"away": "NFC4", "home": "NFC6", "winner": "NFC6"}
+   ]
+  },
+  {
+   "round": "conference",
+   "games": [
+    {"away": "AFC1", "home": "AFC3", "winner": "AFC1"},
+    {"away": "NFC6", "home": "NFC7", "winner": "NFC7"}
+   ]
+  },
+  {
+   "round": "big_game",
+   "games": [
+    {"away": "NFC7", "home": "AFC1", "winner": "AFC1"}
+   ]
+  }
+ ]
+}

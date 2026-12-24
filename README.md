@@ -65,10 +65,45 @@ uv run ffkb trade scan --snapshot-id test-w7 --as-of 2026-10-25T17:00:00Z
 uv run ffkb trade evaluate --snapshot-id test-w7 --as-of 2026-10-25T17:00:00Z --give ID --get ID
 uv run ffkb calibrate --seasons 2024 2025 2026 --through-week 8 --out models/distribution_v1.json
 uv run ffkb backtest --dataset tests/fixtures/backtest --out reports/backtest.md
+uv run ffkb backtest --dataset tests/fixtures/backtest_real --out reports/backtest-real.md
 uv run ffkb ledger sync --run-id <run-id>
 uv run ffkb settle --season 2026 --week 7 --snapshot-id <next>
 uv run ffkb scorecard --season 2026 --ledger ledger/ --out reports/scorecard-2026.md
+uv run ffkb playoff-replay --input tests/fixtures/playoff_replay/chopped.json --out reports/playoff-chopped.md
+uv run ffkb playoff-replay --input tests/fixtures/playoff_replay/points.json --out reports/playoff-points.md
+uv run ffkb field-replay --input tests/fixtures/field_results/constructed.json --out reports/field-results.md
+uv run ffkb nfl-field-replay --schedule tests/fixtures/nfl_results/schedule.csv --teams tests/fixtures/nfl_results/teams.csv --standings tests/fixtures/nfl_results/standings.csv --season 2025 --out reports/nfl-field-results.md
+uv run ffkb nfl-field-replay --fetch --cache-dir .cache/nfl --max-age-seconds 3600 --season 2026 --out reports/nfl-field-live.md
 ```
+
+`ffkb playoff-replay` replays a reviewed Chopped or Points contest from an explicit constructed JSON contract
+(`src/ffkb/ingest/replay_contract.py`), writes a deterministic Markdown report to `--out`, and exits 2 with a
+clear error (no traceback) on malformed JSON, a schema violation, an invalid replay, a Chopped ambiguity, or a
+missing input file. It makes no provider calls and reads no actual points. The two fixture inputs under
+`tests/fixtures/playoff_replay/` are the smoke examples; see `docs/playoff-replay.md` for the contract.
+
+`ffkb field-replay` replays an explicit 14-team playoff field from a frozen JSON contract
+(`src/ffkb/domain/field_results.py`, parsed in `src/ffkb/ingest/field_results.py`), writes a deterministic
+Markdown report with the input SHA-256, the champion, and every round's eligible teams, winners, and losers
+to `--out`, and exits 2 with a clear error (no traceback) on malformed JSON, a schema violation, an invalid
+schedule or conference pairing, a missing input file, or an unwritable output. It dispatches before policy or
+provider wiring, makes no provider calls, and reads no actual points. The fixture under
+`tests/fixtures/field_results/` is the smoke example; see `docs/playoff-field.md` for the contract.
+
+`ffkb nfl-field-replay` builds a 14-team field from explicit team and standings CSVs, then replays official
+schedule results through each completed round. It writes deterministic Markdown with a SHA-256 for each input,
+the field, all complete round outcomes, and either the champion or pending game IDs and reasons. Pending games
+exit 0; malformed files, schemas, joins, schedules, or output paths exit 2 without a traceback. The command
+runs before policy or provider wiring and never reads actual points. See `docs/playoff-field.md` and the
+fixture provenance in `tests/fixtures/nfl_results/provenance.md`.
+
+`--fetch` makes network use explicit. It reuses a fresh season cache, refreshes on expiry or hash mismatch,
+reports source and retrieval provenance, and exits 2 instead of silently returning stale data after a fetch
+error. Offline mode never constructs an HTTP client. See `docs/production.md` for cache layout, exit codes,
+mutable-source handling, verification, and rollback. The deterministic NFL tools are separate from the
+experimental predictive model; the real-data G4 per-week regret gate remains red.
+
+`tests/fixtures/backtest` is generator-matched synthetic smoke evidence (fake players, per-week fetch timestamps written two days before each kickoff); `tests/fixtures/backtest_real` holds real league snapshots. The backtest evaluation path in `src/ffkb/eval/backtest.py` censors post-kickoff projection records before building consensus projections; the `.json` model artifacts themselves are not censoring code. See `docs/verification.md` for the smoke-evidence contract and `docs/model-provenance.md` for artifact hashes. The synthetic fixture is a required CI gate; the real dataset is not yet one.
 
 ## Tests
 

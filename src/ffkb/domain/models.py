@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ffkb.domain.playoffs import PlayoffFormat
+
 Position = Literal["QB", "RB", "WR", "TE", "K", "DEF"]
 PlayerStatus = Literal[
     "ACTIVE",
@@ -34,6 +36,7 @@ class LeagueRules(FrozenModel):
     playoff_week_start: int
     trade_deadline: int | None
     waiver_type: str
+    playoff_format: PlayoffFormat = "standard"
 
 
 class Player(FrozenModel):

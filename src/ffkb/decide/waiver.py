@@ -7,6 +7,7 @@ from ffkb.decide.lineup import is_available, user_roster_id
 from ffkb.decide.objective import RosterPolicy, compare_policies
 from ffkb.domain.lineup import can_form_legal_lineup, projected_lineup_value
 from ffkb.domain.models import PlayerWeekProjection, Recommendation
+from ffkb.domain.playoffs import transactions_disabled
 from ffkb.ingest.snapshot import Snapshot
 from ffkb.model.distribution import DistributionModel
 from ffkb.model.projection import build_projections
@@ -38,6 +39,23 @@ def decide_waivers(
 ) -> list[Recommendation]:
     snapshot_id = snapshot.manifest.snapshot_id
     run = run_id or f"waiver-{snapshot_id}-s{seed}"
+    if transactions_disabled(snapshot.league.playoff_format):
+        return [
+            Recommendation(
+                decision_id=f"waiver-{snapshot_id}-w{snapshot.week}",
+                kind="waiver",
+                status="BLOCKED",
+                action="PLAYOFF_POINTS_NO_WAIVERS",
+                player_ids=[],
+                partner_player_ids=[],
+                expected_delta=0.0,
+                ci95=(0.0, 0.0),
+                rationale=["playoff points format disables waivers"],
+                snapshot_id=snapshot_id,
+                run_id=run,
+                evidence={"label": "PLAYOFF_POINTS_NO_WAIVERS"},
+            )
+        ]
     user_id = user_roster_id(snapshot)
     user_roster = next((r for r in snapshot.rosters if r.roster_id == user_id), None)
     if user_roster is None:
