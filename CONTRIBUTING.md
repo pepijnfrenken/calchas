@@ -47,4 +47,4 @@ Regenerate goldens only for intentional decision-contract changes. Name the gate
 
 ## Licence
 
-Contributions are accepted under the same MITNC-1.0 licence as the project, inbound = outbound. By opening a pull request you agree your contribution is licensed on those terms. See [LICENSE](./LICENSE).
+Contributions are accepted under the same MITNC-1.1 licence as the project, inbound = outbound. By opening a pull request you agree your contribution is licensed on those terms. See [LICENSE](./LICENSE).

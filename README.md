@@ -2,7 +2,7 @@
 
 # calchas
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE) [![Python](https://img.shields.io/badge/python-%3E%3D3.12-blue.svg)](./pyproject.toml) [![CI](https://img.shields.io/github/actions/workflow/status/pepijnfrenken/calchas/ci.yml?branch=main)](https://github.com/pepijnfrenken/calchas/actions/workflows/ci.yml)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](./LICENSE) [![Python](https://img.shields.io/badge/python-%3E%3D3.12-blue.svg)](./pyproject.toml) [![CI](https://img.shields.io/github/actions/workflow/status/pepijnfrenken/calchas/ci.yml?branch=main)](https://github.com/pepijnfrenken/calchas/actions/workflows/ci.yml)
 
 calchas is a typed weekly decision system for one fantasy football league. The package and CLI are called `ffkb`.
 
@@ -147,7 +147,7 @@ The legacy scripts, exploratory reports, and historical week outputs live under 
 
 ## License
 
-MIT plus the NO CLAUDE License (MITNC-1.0), SPDX identifier `LicenseRef-MITNC-1.0`. Source-available, not OSI-approved. See [LICENSE](./LICENSE) and the licence text at https://github.com/the-shop/mitnc.
+MIT plus the No Capture License (MITNC-1.1), SPDX identifier `LicenseRef-MITNC-1.1`. Source-available, not OSI-approved. See [LICENSE](./LICENSE) and the licence text at https://github.com/the-shop/mitnc.
 
 ## Contributing
 
